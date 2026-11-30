@@ -208,6 +208,10 @@ tr.total td{ font-weight:700; border-top:2px solid var(--ink); border-bottom:non
   .dr-err[hidden], .cov[hidden]{ display:none; }
   .cov{ font-size:13px; line-height:1.5; color:var(--ink-soft); background:var(--paper-warm); border-radius:var(--r-tight); padding:10px 14px; margin:0 0 8px; }
   .cov .leak{ color:var(--ink-mute); border-color:var(--rule-strong); margin:0 6px 0 0; }
+  tr.kwgrp td{ font-family:var(--font-mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--purple); background:var(--purple-soft); padding:8px 14px; }
+  tr.kwdead td{ color:var(--ink-faint); }
+  tr.kwdead td.c{ color:var(--ink-mute); }
+  table.kwtbl td.c{ white-space:normal; min-width:220px; }
   iframe.snap{ display:block; width:100%; border:0; min-height:600px; }
   @media (max-width:640px){ .drbar{ position:static; } }
   @media print{ .drbar{ position:static; border:0; padding:0; } .dr-presets, .dr-custom{ display:none; } }
@@ -308,6 +312,18 @@ tr.total td{ font-weight:700; border-top:2px solid var(--ink); border-bottom:non
           <tbody id="t-attr"></tbody>
         </table>
       </div>
+    </section>
+
+    <section class="block avoid-break">
+      <span class="capsule">B2B · Google keywords</span>
+      <h2 class="display-md">Keyword <em>scorecard</em></h2>
+      <div class="tbl-scroll">
+        <table class="kwtbl">
+          <thead><tr><th>Keyword</th><th class="num">Spend</th><th class="num">Clicks</th><th class="num">CRM leads</th><th class="num">Rejected</th><th class="num">Cost per lead</th><th class="num">Booked deals</th><th class="num">Revenue</th><th class="num">ROAS</th></tr></thead>
+          <tbody id="t-kw"></tbody>
+        </table>
+      </div>
+      <p class="note">Spend, clicks, deals and revenue cover the selected range; leads, rejections and cost per lead use <span id="kwwin"></span>. Keyword rows combine all match types. Leads and deals are tied to a keyword through the lead's last ad tag, so deals whose lead carried no tag are not counted here. Red rejection marks 60% or more of 3+ leads; faded rows spent $500+ with no booked deal and at most one lead.</p>
     </section>
 
     <section class="block avoid-break">

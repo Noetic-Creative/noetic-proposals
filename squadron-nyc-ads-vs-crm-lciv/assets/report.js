@@ -52,7 +52,7 @@
     setK("k-roas",xr(div(rev,spend)),"On "+usd(spend)+" B2B ad spend");
     setK("k-cpl",crmOk?usd(div(gC.s,lB2B.length)):"–",crmOk?lB2B.length+" B2B CRM leads · "+niceR(a,cb):"No leads data for this range");
     setK("k-b2c",xr(div(c.y,c.s)),usd(c.y)+" tracked sales on "+usd(c.s));
-    funnel(); attributed(a,b); cpl(a,cb,crmOk); quality(a,cb,crmOk); b2c(a,b);
+    funnel(); attributed(a,b); cpl(a,cb,crmOk); quality(a,cb,crmOk); keywords(a,b,cb,crmOk); b2c(a,b);
     try{var u=new URL(location.href); u.searchParams.set("from",a); u.searchParams.set("to",b); history.replaceState(null,"",u.pathname+u.search+location.hash);}catch(e){}
     [].forEach.call(document.querySelectorAll(".dr-presets button"),function(btn){btn.setAttribute("aria-pressed",btn.dataset.f===a&&btn.dataset.t===b)});
     $("dr-from").value=a; $("dr-to").value=b;
@@ -98,6 +98,38 @@
     $("t-cpl").innerHTML=rows; $("cplwin").textContent=ok?niceR(a,b):"no lead data in range";
   }
 
+  var AG={FB:"196757588871",TB:"180225353887",CEE:"201575995660",HOL:"181839968770",TW:"174752288043",BR:"192508409662"};
+  var KWROWS=[
+    {grp:"Non-branded search"},
+    {label:"fun activities for company events",ag:AG.FB,kw:"fun activities for company events",s:[["K_FUNACT",1]]},
+    {label:"Other Fun Building keywords",ag:AG.FB,other:["fun activities for company events"],s:[["AG_FB",1],["K_FUNACT",-1]]},
+    {label:"team building nyc",ag:AG.TB,kw:"team building nyc",s:[["K_TBNYC",1]]},
+    {label:"team building activities nyc",ag:AG.TB,kw:"team building activities nyc",s:[["K_TBANYC",1]]},
+    {label:"team building activities new york",ag:AG.TB,kw:"team building activities new york",s:[["K_TBANY",1]]},
+    {label:"Other Team Building NYC keywords",ag:AG.TB,other:["team building nyc","team building activities nyc","team building activities new york"],s:[["AG_TB",1],["K_TBNYC",-1],["K_TBANYC",-1],["K_TBANY",-1]]},
+    {label:"Corporate Events Evergreen · all keywords",ag:AG.CEE,s:[["AG_CEE",1]]},
+    {label:"Holiday Events · all keywords",ag:AG.HOL,s:[["AG_HOL",1]]},
+    {label:"teamwork workshops · all keywords",ag:AG.TW,s:[["@NB",1],["AG_FB",-1],["AG_TB",-1],["AG_CEE",-1],["AG_HOL",-1]]},
+    {grp:"Branded search"},
+    {label:"the squadron nyc",ag:AG.BR,kw:"the squadron nyc",s:[["K_SQNYC",1]]},
+    {label:"nyc squadron",ag:AG.BR,kw:"nyc squadron",s:[["K_NYCSQ",1]]},
+    {label:"Other branded keywords",ag:AG.BR,other:["the squadron nyc","nyc squadron"],s:[["@BR",1],["K_SQNYC",-1],["K_NYCSQ",-1]]}
+  ];
+  function kwSpend(r,a,b){var o={c:0,s:0}; if(a>b) return o; var i0=Math.max(0,idx(a)),i1=Math.min(D.days-1,idx(b));
+    r.s.forEach(function(p){var rows=p[0].charAt(0)==="@"?D.ads[p[0].slice(1)]:D.kw[p[0]]; if(!rows) return; for(var i=i0;i<=i1;i++){var x=rows[i]; if(x){o.c+=p[1]*x[0]; o.s+=p[1]*x[1];}}});
+    o.c=Math.max(0,o.c); o.s=Math.max(0,o.s); return o;}
+  function kwHit(r,kw,ag){if(ag!==r.ag) return false; if(r.kw) return kw===r.kw; if(r.other) return r.other.indexOf(kw)<0; return true;}
+  function keywords(a,b,cb,ok){
+    var rows="";
+    KWROWS.forEach(function(r){
+      if(r.grp){rows+='<tr class="kwgrp"><td colspan="9">'+r.grp+"</td></tr>"; return;}
+      var sp=kwSpend(r,a,b), spC=ok?kwSpend(r,a,cb):{s:0};
+      var L=ok?leads(a,cb,function(l){return l[1]==="B2B"&&kwHit(r,l[6],l[7])}):[], rj=L.filter(function(l){return l[4]===REJ}).length, rr=div(rj,L.length);
+      var bk=deals(a,b,function(x){return x[2]==="B"&&kwHit(r,x[6],x[7])}), rev=sum(bk,1);
+      var flag=(L.length>=3&&rr>=0.6)?"neg":"", dead=sp.s>=500&&!bk.length&&L.length<=1;
+      rows+='<tr'+(dead?' class="kwdead"':"")+'><td class="c">'+r.label+"</td>"+cell(usd(sp.s))+cell(n0(sp.c))+cell(n0(L.length))+cell(L.length?n0(rj)+" ("+Math.round(rr*100)+"%)":"–",flag)+cell(usd(div(spC.s,L.length)))+cell(n0(bk.length),bk.length?"hl":"")+cell(usd(rev))+cell(xr(div(rev,sp.s)))+"</tr>";});
+    $("t-kw").innerHTML=rows; $("kwwin").textContent=ok?niceR(a,cb):"no lead data in range";
+  }
   function quality(a,b,ok){
     var groups=[["BR","Google · Branded"],["RTG","Google · PMax retargeting"],["NB","Google · Non-branded"],["MB2B","Meta · B2B lead gen"],["_","No paid ad tag"]], rows="";
     groups.forEach(function(gp){
