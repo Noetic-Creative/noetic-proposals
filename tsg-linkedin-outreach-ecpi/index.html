@@ -563,7 +563,7 @@ tr.total td{background:var(--paper);font-weight:600;color:var(--ink)}
     return rows.map(function (o) {
       return { bot: o['Bot'] || '', campaign: o['Campaign'] || '', type: o['Type'] || '', language: o['Language'] || '',
         start: parseDate(o['Start date']), end: parseDate(o['End date']), status: o['Status'] || '', notes: o['Notes'] || '',
-        excluded: String(o['Excluded countries'] || '').split(',').map(function (x) { return x.trim().toLowerCase(); }).filter(Boolean) };
+        expandi: String(o['Expandi campaign'] || '').trim().toLowerCase() };
     }).filter(function (b) { return b.bot && b.campaign; });
   }
 
@@ -618,14 +618,17 @@ tr.total td{background:var(--paper);font-weight:600;color:var(--ink)}
     // (e.g. from people who connected in the previous campaign) stay with the previous one.
     function hasConnections(camp) { return state.snaps.some(function (s) { return s.campaign === camp && s.connected > 0; }); }
     var pick = c[0];
-    // A newer campaign also skips replies from countries its audience excludes (e.g. US contacts from an earlier list).
-    var ctry = String(country || '').toLowerCase();
-    c.forEach(function (b) {
-      if ((!b.start || b.start <= d) && (b === c[0] || (hasConnections(b.campaign) && b.excluded.indexOf(ctry) < 0))) pick = b;
-    });
+    c.forEach(function (b) { if ((!b.start || b.start <= d) && (b === c[0] || hasConnections(b.campaign))) pick = b; });
     return pick.campaign;
   }
 
+  // Sheet1 "Campaign" column (Expandi campaign name, filled by the Zap) decides the campaign when present.
+  function campaignFromColumn(bot, val) {
+    var v = String(val || '').trim().toLowerCase();
+    if (!v) return null;
+    var hit = state.bots.filter(function (b) { return b.bot === bot && (b.expandi === v || b.campaign.toLowerCase() === v); })[0];
+    return hit ? hit.campaign : null;
+  }
   function normReplies(rows) {
     var out = [];
     rows.forEach(function (o) {
@@ -637,7 +640,7 @@ tr.total td{background:var(--paper);font-weight:600;color:var(--ink)}
       var company = o['Company Name'] || '';
       var key = profile ? profile.toLowerCase().replace(/\/+$/, '') : (first + ' ' + last + '|' + company).toLowerCase();
       out.push({
-        date: d, ts: parseStamp(o['Date']), bot: bot, campaign: campaignFor(bot, d, countryOf(o['Company Location'] || o['Contact Location'])), key: key,
+        date: d, ts: parseStamp(o['Date']), bot: bot, campaign: campaignFromColumn(bot, o['Campaign']) || campaignFor(bot, d), key: key,
         first: first, last: last, name: (first + ' ' + last).trim() || 'Unknown',
         company: company || 'Unknown', title: o['Job Title'] || '', seniority: seniorityOf(o['Job Title']),
         country: countryOf(o['Company Location'] || o['Contact Location']),
