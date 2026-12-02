@@ -1,0 +1,641 @@
+<script defer data-domain="proposals.noetic.io" src="https://plausible.io/js/script.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Noetic Cases · KPI Edition</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: KPI-first cases index — oversized headline + live results marquee, dark cinematic featured slider, sticky glass filter rail, number-led card grid, reel band, closing CTA bar. Single light look over the Noetic lava field. */
+@font-face { font-family: "Uni Sans"; src: url("assets/fonts/UniSans-Regular.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Uni Sans"; src: url("assets/fonts/UniSans-SemiBold.woff") format("woff"); font-weight: 600; font-style: normal; font-display: swap; }
+:root {
+  color-scheme: light;
+  --bg: #f6f6f8;
+  --surface: #ffffff;
+  --ink: #1d1b26;
+  --ink-2: #4a4858;
+  --muted: #8a8898;
+  --line: #e3e2ea;
+  --purple: #5443be;
+  --purple-dk: #4335a3;
+  --lav: #bab0ff;
+  --mint: #2ed6c7;
+  --night: #14112a;
+  --white: #ffffff;
+  --display: "Uni Sans", "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+.wrap { max-width: 1332px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font: 700 12px/1 var(--font); letter-spacing: .14em; text-transform: uppercase; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- Lava field ---------- */
+.lava { position: fixed; top: -60px; left: -60px; width: calc(100% + 120px); height: calc(100% + 120px); z-index: 0; pointer-events: none; filter: blur(30px); }
+main, .foot { position: relative; z-index: 1; }
+
+/* ---------- Nav ---------- */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--bg); }
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: rgba(246,246,248,.72); backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); }
+.nav.scrolled { box-shadow: 0 1px 0 var(--line); }
+.nav .wrap { height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 24px; transition: height .25s; }
+.nav.scrolled .wrap { height: 68px; }
+.nav-logo img { height: 38px; width: auto; display: block; }
+.menu { display: flex; gap: 38px; font: 400 15px/1 var(--display); text-transform: uppercase; letter-spacing: .03em; }
+.menu a { position: relative; padding: 6px 0; }
+.menu a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--purple); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+.menu a:hover::after, .menu a[aria-current="page"]::after { transform: scaleX(1); }
+.menu a[aria-current="page"] { color: var(--purple); }
+.btn-pill { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 11px 22px; font: 700 13px/1 var(--font); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; transition: background .2s, color .2s, transform .2s; }
+.btn-line { border: 1.5px solid var(--ink); }
+.btn-line:hover { background: var(--ink); color: var(--white); }
+.burger { display: none; width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid var(--line); align-items: center; justify-content: center; }
+.burger span, .burger span::before, .burger span::after { display: block; width: 18px; height: 2px; background: var(--ink); position: relative; content: ""; }
+.burger span::before { position: absolute; top: -6px; } .burger span::after { position: absolute; top: 6px; }
+.mobile-menu { display: none; }
+
+/* ---------- Hero ---------- */
+.hero { padding-block: 56px 40px; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 48px; align-items: end; }
+.hero .eyebrow { color: var(--purple); display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
+.hero .eyebrow b { display: inline-grid; place-items: center; min-width: 26px; height: 22px; padding: 0 7px; border-radius: 999px; background: var(--purple); color: var(--white); font-size: 11px; letter-spacing: 0; }
+.hero h1 { margin: 0; font: 600 clamp(56px, 8.4vw, 124px)/.92 var(--display); letter-spacing: -.025em; text-wrap: balance; }
+.hero h1 em { font-style: normal; color: var(--purple); }
+.hero-side { display: flex; flex-direction: column; gap: 28px; padding-bottom: 10px; }
+.hero-side p { margin: 0; font-size: 19px; line-height: 1.5; color: var(--ink-2); max-width: 420px; }
+.totals { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 28px; border-top: 1px solid var(--line); padding-top: 22px; }
+.totals div { display: flex; flex-direction: column; gap: 4px; }
+.totals strong { font: 600 34px/1 var(--display); letter-spacing: -.01em; }
+.totals span { font-size: 13px; color: var(--muted); line-height: 1.3; }
+
+/* Results marquee */
+.ticker { position: relative; overflow: hidden; border-block: 1px solid var(--line); background: rgba(255,255,255,.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.ticker-track { display: flex; width: max-content; animation: marquee 60s linear infinite; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.tick { display: flex; align-items: center; gap: 14px; padding: 16px 34px; border-right: 1px solid var(--line); white-space: nowrap; }
+.tick strong { font: 600 24px/1 var(--display); color: var(--purple); }
+.tick span { font-size: 14px; color: var(--ink-2); }
+.tick img { height: 16px; width: auto; opacity: .75; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ---------- Featured slider ---------- */
+.featured { padding-top: 56px; }
+.sec-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.sec-head h2 { margin: 0; font: 600 34px/1.05 var(--display); letter-spacing: -.01em; }
+.sec-head .eyebrow { color: var(--muted); }
+.stage { position: relative; }
+.viewport { overflow: hidden; border-radius: 28px; touch-action: pan-y; }
+.track { display: flex; gap: 24px; transition: transform .8s cubic-bezier(.65,0,.2,1); }
+.slide { flex: 0 0 100%; position: relative; min-height: 600px; border-radius: 28px; overflow: hidden; background: var(--night); color: var(--white); display: grid; grid-template-columns: minmax(0, 520px) 1fr; isolation: isolate; }
+.slide::before { content: ""; position: absolute; width: 520px; height: 520px; left: -160px; bottom: -220px; border-radius: 50%; background: var(--purple); filter: blur(120px); opacity: .7; z-index: -1; }
+.slide-media { position: absolute; inset: 0 0 0 34%; z-index: -1; }
+.slide-media img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 7s linear; }
+.slide.is-active .slide-media img { transform: scale(1); }
+.slide-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--night) 0%, rgba(20,17,42,.85) 18%, rgba(20,17,42,0) 55%); }
+.slide-copy { display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 56px 40px 56px 60px; min-width: 0; }
+.slide-meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.slide-meta .logo-box { height: 34px; display: flex; align-items: center; padding: 0 14px; border-radius: 10px; background: rgba(255,255,255,.94); }
+.slide-meta .ind { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--lav); }
+.slide h3 { margin: 0; font: 600 clamp(30px, 3vw, 44px)/1.05 var(--display); letter-spacing: -.01em; }
+.kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; padding-top: 4px; }
+.kpi { display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.16); }
+.kpi strong { font: 600 44px/1 var(--display); letter-spacing: -.01em; color: var(--white); }
+.kpi:first-child strong { color: var(--mint); }
+.kpi span { font-size: 14px; line-height: 1.35; color: rgba(255,255,255,.68); }
+.slide-cta { display: flex; gap: 12px; padding-top: 8px; }
+.btn-solid { background: var(--purple); color: var(--white); }
+.btn-solid:hover { background: var(--purple-dk); }
+.btn-solid::after, .btn-white::after { content: "→"; font-size: 15px; transition: transform .2s; }
+.btn-solid:hover::after, .btn-white:hover::after { transform: translateX(3px); }
+.btn-white { background: var(--white); color: var(--ink); }
+.arrow { width: 44px; height: 44px; border-radius: 999px; display: inline-grid; place-items: center; font-size: 18px; font-weight: 600; background: var(--white); border: 1px solid var(--line); transition: background .2s, color .2s, border-color .2s, opacity .2s; }
+.arrow:hover { border-color: var(--ink); }
+.arrow.solid { background: var(--purple); border-color: var(--purple); color: var(--white); }
+.arrow.solid:hover { background: var(--purple-dk); }
+.arrow:disabled { opacity: .35; cursor: default; }
+.stage > .arrow { position: absolute; top: 50%; margin-top: -22px; z-index: 3; box-shadow: 0 8px 22px -10px rgba(20,17,42,.5); }
+.stage > .prev { left: -56px; } .stage > .next { right: -56px; }
+.dots { display: flex; justify-content: center; gap: 8px; margin-top: 22px; }
+.dot { width: 8px; height: 8px; border-radius: 4px; background: #d6d5de; overflow: hidden; position: relative; transition: width .35s; }
+.dot::before { content: ""; position: absolute; inset: -8px -4px; }
+.dot .fill { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--purple); }
+.dot[aria-selected="true"] { width: 34px; }
+
+/* ---------- Filters ---------- */
+.all { padding-top: 88px; }
+.rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 68px); z-index: 20; margin: 0 -12px; padding: 10px 12px; border-radius: 999px; display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,.7); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); box-shadow: 0 1px 0 var(--line), 0 14px 30px -24px rgba(20,17,42,.35); }
+.chips-view { position: relative; flex: 1; min-width: 0; }
+.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; padding: 2px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 80px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 80px), transparent); }
+.chips::-webkit-scrollbar { display: none; }
+.chips-view.at-end .chips { -webkit-mask-image: none; mask-image: none; }
+.chip { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); font-size: 14px; font-weight: 600; white-space: nowrap; transition: background .2s, color .2s, border-color .2s; }
+.chip .count { font-size: 12px; color: var(--muted); }
+.chip:hover { border-color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.chip[aria-pressed="true"] .count { color: rgba(255,255,255,.6); }
+.rail .arrows { display: flex; gap: 8px; flex: none; }
+.rail .arrow { width: 38px; height: 38px; }
+.result-line { margin: 22px 4px 0; color: var(--muted); font-size: 14px; }
+.result-line strong { color: var(--ink); font-weight: 600; }
+.result-line button { color: var(--purple); font-weight: 600; margin-left: 10px; }
+
+/* ---------- Grid ---------- */
+.grid { margin-top: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.card { position: relative; display: flex; flex-direction: column; background: var(--surface); border-radius: 24px; padding: 22px 22px 20px; gap: 18px; box-shadow: 0 1px 0 rgba(20,17,42,.04), 0 18px 40px -32px rgba(20,17,42,.4); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; animation: rise .5s both; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 1px 0 rgba(20,17,42,.04), 0 30px 60px -34px rgba(84,67,190,.55); }
+@keyframes rise { from { opacity: .001; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 30px; }
+.card-head .logo { display: flex; align-items: center; height: 30px; }
+.card-head .logo img { display: block; }
+.card-head .ind { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-align: right; line-height: 1.25; max-width: 52%; }
+.card-kpi { display: flex; flex-direction: column; gap: 4px; }
+.card-kpi strong { font: 600 64px/.95 var(--display); letter-spacing: -.02em; color: var(--ink); transition: color .3s; }
+.card:hover .card-kpi strong { color: var(--purple); }
+.card-kpi span { font-size: 15px; color: var(--ink-2); line-height: 1.35; }
+.card-kpi small { font-size: 13px; color: var(--muted); }
+.card-kpi small b { color: var(--purple); font-weight: 700; }
+.card-img { position: relative; aspect-ratio: 423 / 230; border-radius: 16px; overflow: hidden; }
+.card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.card:hover .card-img img { transform: scale(1.06); }
+.card h3 { margin: 0; font: 600 23px/1.2 var(--display); letter-spacing: -.005em; }
+.card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 24px; }
+.card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+.tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.tags li { white-space: nowrap; font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); line-height: 16px; }
+.tags li.sep { color: var(--muted); letter-spacing: 0; }
+.tags li.sep.hide { visibility: hidden; width: 0; margin-left: -6px; }
+.go { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--ink); font-size: 17px; transition: background .3s, color .3s, transform .3s; }
+.card:hover .go { background: var(--purple); color: var(--white); transform: rotate(-45deg); }
+.more { display: flex; justify-content: center; margin-top: 30px; }
+.more .btn-pill { border: 1.5px solid var(--ink); background: rgba(255,255,255,.6); }
+.more .btn-pill:hover { background: var(--ink); color: var(--white); }
+
+/* ---------- Reel ---------- */
+.reel { margin-top: 110px; }
+.reel-panel { position: relative; overflow: hidden; border-radius: 28px; background: var(--night); color: var(--white); display: grid; grid-template-columns: 1fr 588px; gap: 48px; align-items: center; padding: 72px; min-height: 540px; isolation: isolate; }
+.reel-panel::before, .reel-panel::after { content: ""; position: absolute; border-radius: 50%; filter: blur(110px); z-index: -1; pointer-events: none; }
+.reel-panel::before { width: 640px; height: 520px; right: -100px; top: -260px; background: var(--purple); opacity: .9; }
+.reel-panel::after { width: 520px; height: 360px; left: 45%; bottom: -200px; background: var(--mint); opacity: .35; }
+.reel-copy { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.reel-kicker { display: flex; align-items: center; gap: 10px; color: var(--lav); }
+.reel-kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--mint); }
+.reel h2 { margin: 0; font: 600 clamp(40px, 4.4vw, 60px)/1.03 var(--display); letter-spacing: -.02em; max-width: 470px; }
+.reel p { margin: 0; font-size: 20px; line-height: 30px; color: rgba(255,255,255,.72); max-width: 420px; }
+.btn-watch { align-self: flex-start; margin-top: 12px; display: inline-flex; align-items: center; gap: 12px; background: var(--white); color: var(--ink); border-radius: 999px; padding: 8px 22px 8px 8px; font: 700 14px/1 var(--font); letter-spacing: .04em; text-transform: uppercase; transition: transform .2s; }
+.btn-watch:hover { transform: translateY(-2px); }
+.play-dot { width: 32px; height: 32px; border-radius: 50%; background: var(--purple); display: inline-grid; place-items: center; }
+.play-dot svg { width: 12px; height: 14px; margin-left: 2px; }
+.reel-stage { position: relative; }
+.video-card { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #0d0a1a; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+.frames { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.frames span { position: relative; overflow: hidden; }
+.frames img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s; }
+.frames span:not(:nth-child(2))::after { content: ""; position: absolute; inset: 0; background: rgba(20,17,42,.35); }
+.video-card:hover .frames img { transform: scale(1.04); }
+.video-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,17,42,0) 55%, rgba(20,17,42,.85)); z-index: 1; }
+.big-play { position: absolute; z-index: 2; left: 50%; top: calc(50% - 10px); width: 88px; height: 88px; margin: -44px 0 0 -44px; border-radius: 50%; background: var(--white); display: grid; place-items: center; box-shadow: 0 10px 30px rgba(84,67,190,.5); transition: transform .25s; }
+.big-play svg { width: 26px; height: 30px; margin-left: 5px; }
+.video-card:hover .big-play { transform: scale(1.08); }
+.vc-label { position: absolute; z-index: 2; left: 24px; bottom: 40px; font-weight: 600; font-size: 15px; }
+.scrub { position: absolute; z-index: 2; left: 24px; right: 24px; bottom: 21px; height: 3px; border-radius: 2px; background: rgba(255,255,255,.25); overflow: hidden; }
+.scrub i { display: block; height: 100%; width: 28%; background: var(--mint); animation: scrub 9s linear infinite; }
+@keyframes scrub { from { width: 0; } to { width: 100%; } }
+.cursor { position: absolute; z-index: 3; pointer-events: none; animation: float 6s ease-in-out infinite; }
+.cursor svg { display: block; width: 18px; height: 20px; }
+.cursor b { display: inline-block; margin: 2px 0 0 14px; padding: 4px 8px; border-radius: 4px; color: var(--white); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.cursor.c1 { left: -52px; top: -24px; } .cursor.c2 { right: -6px; top: -48px; animation-delay: -1.5s; }
+.cursor.c3 { right: -66px; top: 44%; animation-delay: -3s; } .cursor.c4 { left: -40px; bottom: -36px; animation-delay: -4.5s; }
+@keyframes float { 0%,100% { transform: translate(0,0); } 50% { transform: translate(6px,-8px); } }
+
+/* ---------- Closing CTA ---------- */
+.cta { margin-block: 28px 96px; }
+.cta-bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 34px 40px; border-radius: 28px; background: var(--ink); color: var(--white); }
+.cta-bar h2 { margin: 0; font: 600 clamp(28px, 3vw, 40px)/1.05 var(--display); letter-spacing: -.01em; }
+.cta-bar h2 em { font-style: normal; color: var(--mint); }
+
+/* ---------- Footer ---------- */
+.foot { border-top: 1px solid var(--line); }
+.foot .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-block: 28px; color: var(--muted); font-size: 14px; }
+.foot img { height: 28px; width: auto; display: block; }
+.foot a:hover { color: var(--purple); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1419px) { .stage > .prev { left: 16px; } .stage > .next { right: 16px; } }
+@media (max-width: 1180px) {
+  .menu { gap: 24px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reel-panel { grid-template-columns: 1fr; padding: 56px 48px 72px; }
+  .reel-stage { max-width: 588px; width: 100%; justify-self: center; }
+  .hero { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 980px) {
+  .menu, .nav .btn-line { display: none; }
+  .burger { display: inline-flex; }
+  .mobile-menu:not([hidden]) { display: flex; flex-direction: column; gap: 4px; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 20px max(16px, env(safe-area-inset-left, 0px)); border-top: 1px solid var(--line); background: var(--bg); }
+  .mobile-menu a { padding: 12px 0; font: 400 17px/1.2 var(--display); text-transform: uppercase; letter-spacing: .04em; }
+  .mobile-menu a[aria-current="page"] { color: var(--purple); }
+  .slide { grid-template-columns: 1fr; min-height: 0; }
+  .slide-media { position: relative; inset: auto; aspect-ratio: 16 / 10; order: -1; }
+  .slide-media::after { background: linear-gradient(0deg, var(--night) 0%, rgba(20,17,42,0) 45%); }
+  .slide-copy { padding: 8px 28px 36px; }
+  .stage > .arrow { top: calc((100vw - 32px) * .3125); }
+  .stage > .prev { left: 12px; } .stage > .next { right: 12px; }
+  .rail { top: calc(env(safe-area-inset-top, 0px) + 68px); }
+}
+@media (max-width: 640px) {
+  .nav .wrap { height: 70px; }
+  .nav-logo img { height: 32px; }
+  .hero { padding-block: 28px 28px; }
+  .totals { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .totals strong { font-size: 26px; }
+  .sec-head h2 { font-size: 26px; }
+  .slide-copy { padding: 4px 20px 28px; }
+  .kpi strong { font-size: 34px; }
+  .all { padding-top: 64px; }
+  .rail { margin: 0; border-radius: 22px; }
+  .rail .arrows { display: none; }
+  .grid { grid-template-columns: 1fr; }
+  .card-kpi strong { font-size: 56px; }
+  .reel { margin-top: 72px; }
+  .reel-panel { padding: 40px 22px 56px; gap: 56px; }
+  .reel p { font-size: 18px; line-height: 27px; }
+  .cursor.c1 { left: -4px; top: -32px; } .cursor.c2 { right: 0; top: -40px; }
+  .cursor.c3 { display: none; } .cursor.c4 { left: 4px; bottom: -40px; }
+  .cta-bar { padding: 28px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+
+<canvas class="lava" id="lava" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="nav-logo" href="https://noetic.io/" aria-label="Noetic home"><img src="assets/logos/noetic.svg" alt="Noetic" width="141" height="38"></a>
+    <nav class="menu" aria-label="Main">
+      <a href="https://noetic.io/about-us/">About us</a>
+      <a href="https://noetic.io/services/">Services</a>
+      <a href="https://noetic.io/case-studies/" aria-current="page">Cases</a>
+      <a href="https://noetic.io/our-team/">Our team</a>
+      <a href="https://noetic.io/careers/">Careers</a>
+      <a href="https://noetic.io/contact/">Contact us</a>
+    </nav>
+    <a class="btn-pill btn-line" href="https://noetic.io/contact/">Get started</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile" hidden>
+    <a href="https://noetic.io/about-us/">About us</a>
+    <a href="https://noetic.io/services/">Services</a>
+    <a href="https://noetic.io/case-studies/" aria-current="page">Cases</a>
+    <a href="https://noetic.io/our-team/">Our team</a>
+    <a href="https://noetic.io/careers/">Careers</a>
+    <a href="https://noetic.io/contact/">Contact us</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap" aria-labelledby="heroTitle">
+    <div>
+      <div class="eyebrow">Cases <b id="caseCount">18</b></div>
+      <h1 id="heroTitle">The work, and what it <em>moved.</em></h1>
+    </div>
+    <div class="hero-side">
+      <p>Every case below leads with the number it changed. Pick one, see the KPI, then read how we got there.</p>
+      <div class="totals">
+        <div><strong class="num">$24.9M+</strong><span>Pipeline influenced<br>AudioCodes + TSG</span></div>
+        <div><strong class="num">5x</strong><span>Top return on<br>investment, Animalia</span></div>
+        <div><strong class="num" id="indCount">18</strong><span>Industries<br>we've moved</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-label="Results across cases">
+    <div class="ticker-track" id="ticker"></div>
+  </div>
+
+  <section class="featured wrap" aria-roledescription="carousel" aria-label="Featured cases">
+    <div class="sec-head">
+      <h2>Featured cases</h2>
+      <span class="eyebrow" id="slideCount">01 / 05</span>
+    </div>
+    <div class="stage">
+      <div class="viewport" id="viewport"><div class="track" id="track"></div></div>
+      <button class="arrow prev" id="prev" aria-label="Previous case">←</button>
+      <button class="arrow solid next" id="next" aria-label="Next case">→</button>
+    </div>
+    <div class="dots" id="dots" role="tablist" aria-label="Choose a featured case"></div>
+  </section>
+
+  <section class="all wrap" aria-label="All cases" id="all">
+    <div class="sec-head">
+      <h2>All cases</h2>
+      <span class="eyebrow">Filter by service</span>
+    </div>
+    <div class="rail">
+      <div class="chips-view" id="chipsView"><div class="chips" id="chips" role="group" aria-label="Filter by service"></div></div>
+      <div class="arrows">
+        <button class="arrow" id="chipsPrev" aria-label="Scroll filters left">←</button>
+        <button class="arrow solid" id="chipsNext" aria-label="Scroll filters right">→</button>
+      </div>
+    </div>
+    <p class="result-line" id="resultLine" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+    <div class="more" id="moreWrap"><button class="btn-pill" id="moreBtn" type="button">Show all cases</button></div>
+  </section>
+
+  <section class="reel wrap" aria-label="2025 highlight reel">
+    <div class="reel-panel">
+      <div class="reel-copy">
+        <div class="reel-kicker eyebrow">2025 Highlight reel</div>
+        <h2>Build What You’re Proud Of</h2>
+        <p>Highlights from a big year at Noetic—and an invitation to help shape what’s next.</p>
+        <a class="btn-watch" href="https://www.linkedin.com/posts/tamiralush_an-eoy-reel-cant-capture-the-late-nights-activity-7412119543189270528-9Qwd" target="_blank" rel="noopener">
+          <span class="play-dot"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.2v11.6c0 .6.7 1 1.2.7l9.2-5.8c.5-.3.5-1.1 0-1.4L2.2.5C1.7.2 1 .6 1 1.2z" fill="#fff"/></svg></span>
+          Watch 2025 reel
+        </a>
+      </div>
+      <div class="reel-stage">
+        <a class="video-card" href="https://www.linkedin.com/posts/tamiralush_an-eoy-reel-cant-capture-the-late-nights-activity-7412119543189270528-9Qwd" target="_blank" rel="noopener" aria-label="Watch the 2025 highlight reel on LinkedIn">
+          <span class="frames" aria-hidden="true">
+            <span><img src="assets/img/reel-top-performing.jpg" alt=""></span>
+            <span><img src="assets/img/reel-paid-media.jpg" alt=""></span>
+            <span><img src="assets/img/reel-ai-adoption.jpg" alt=""></span>
+          </span>
+          <span class="big-play"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.2v11.6c0 .6.7 1 1.2.7l9.2-5.8c.5-.3.5-1.1 0-1.4L2.2.5C1.7.2 1 .6 1 1.2z" fill="#5443BE"/></svg></span>
+          <span class="vc-label">Noetic · 2025 reel</span>
+          <span class="scrub"><i></i></span>
+        </a>
+        <div class="cursor c1" aria-hidden="true"><svg viewBox="0 0 18 20"><path d="M2 2L16 9.5L9.6 11.2L6.4 17.5Z" fill="#2FA4E7" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><b style="background:#2FA4E7">Daniel, Video Editor</b></div>
+        <div class="cursor c2" aria-hidden="true"><svg viewBox="0 0 18 20"><path d="M2 2L16 9.5L9.6 11.2L6.4 17.5Z" fill="#E0907A" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><b style="background:#E0907A">Pau, Account Manager</b></div>
+        <div class="cursor c3" aria-hidden="true"><svg viewBox="0 0 18 20"><path d="M2 2L16 9.5L9.6 11.2L6.4 17.5Z" fill="#22B07D" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><b style="background:#22B07D">Maggie, Designer</b></div>
+        <div class="cursor c4" aria-hidden="true"><svg viewBox="0 0 18 20"><path d="M2 2L16 9.5L9.6 11.2L6.4 17.5Z" fill="#8B6BE0" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><b style="background:#8B6BE0">Jose, Senior Designer</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta wrap" aria-label="Get started">
+    <div class="cta-bar">
+      <h2>Have a number you want <em>moved?</em></h2>
+      <a class="btn-pill btn-white" href="https://noetic.io/contact/">Get started</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="assets/logos/noetic.svg" alt="Noetic" width="104" height="28">
+    <span>© 2026 Noetic Creative · <a href="https://www.linkedin.com/company/noetic-creative/">LinkedIn</a> · <a href="https://noetic.io/contact/">Contact us</a></span>
+  </div>
+</footer>
+
+<script>
+/* Every KPI and industry below comes from the live case page at noetic.io/cases/<url>/ */
+const CASES = [
+  { id: "lumenis", name: "Lumenis", url: "lumenis", ind: "Health Tech & Medical Devices", title: "Expertise, made social.", kpi: ["25%", "LinkedIn engagement rate"], sub: ["12×", "the 2% industry benchmark"], kpis: [["25%", "LinkedIn engagement rate, 12× the benchmark"], ["+179%", "Growth in TikTok reach"], ["96%", "Lower cost per engagement"], ["2×", "Event leads at 34% lower CPL"]], tags: ["Content Strategy", "On Site Production", "Paid Media", "Organic Social"] },
+  { id: "tsg", name: "TSG", url: "tsg", ind: "DefenseTech · Homeland Security", title: "DefenseTech ABM: From Awareness to Tier‑1 Demos.", kpi: ["$20M+", "Pipeline influenced"], sub: ["+71%", "Tier‑1 demo requests"], kpis: [["$20M+", "Pipeline influenced"], ["+71%", "Tier‑1 demo requests"], ["60%", "Response rate on targeted outreach"], ["25%", "Of replies converted to demo calls"]], tags: ["ABM", "LinkedIn Outreach", "Paid Search", "Paid Social"] },
+  { id: "audiocodes", name: "AudioCodes", url: "audiocodes", ind: "Enterprise Communications", title: "ABM Action: Scaling AudioCodes", kpi: ["$4.9M", "Pipeline influenced"], sub: ["+88%", "Demo meetings booked"], kpis: [["$4.9M", "Pipeline influenced"], ["+88%", "Demo meetings booked"], ["−22%", "Cost per lead vs benchmark"]], tags: ["ABM", "Lead Acquisition", "Paid Media"] },
+  { id: "wsc", name: "WSC Sports", url: "wsc-sports", ind: "Sports Content Technology", title: "Game-winning demand.", kpi: ["300+", "Qualified leads from LinkedIn document ads"], sub: ["25%", "Lead-to-demo conversion"], kpis: [["300+", "Qualified leads from LinkedIn document ads"], ["20%", "Engagement rate on the ads"], ["25%", "Conversion from lead to booked demo"], ["3", "Channels working as one journey"]], tags: ["ABM"] },
+  { id: "sapiens", name: "Sapiens", url: "sapiens", ind: "Insurance Software", title: "From one-off webinars to a standing pipeline.", kpi: ["+30%", "Webinar attendance rate"], sub: ["+25%", "Qualified leads"], kpis: [["+30%", "Webinar attendance rate"], ["+25%", "Qualified leads generated"], ["46%", "Registrants attending live"], ["38%", "Attendees becoming leads"]], tags: ["Webinar Operations"] },
+  { id: "noemie", name: "Noémie", url: "noemie", ind: "DTC Luxury & Aesthetics", title: "Demand Gen that Converts.", kpi: ["3.7x", "ROAS, up from around 2.5x"], sub: ["+48%", "Revenue in six months"], tags: ["Paid Search", "Paid Social", "UGC"] },
+  { id: "animalia", name: "Animalia", url: "animalia", ind: "Pet Insurance · B2C", title: "Animalia always beats out the competition, dog-gone it.", kpi: ["5x", "Return on investment"], sub: ["−32%", "Customer acquisition cost"], tags: ["Affiliate Marketing", "Landing Pages"] },
+  { id: "priority", name: "Priority", url: "priority", ind: "ERP · Business Software", title: "Helping Priority Scale Agilely.", kpi: ["4.4X", "Estimated ROI"], sub: ["−32%", "Customer acquisition cost"], tags: ["Landing Pages", "Paid Search"] },
+  { id: "tabit", name: "Tabit", url: "tabit", ind: "Hospitality Tech · POS", title: "Nothing tastes better than profit with Tabit", kpi: ["3X", "New customers from the zero-touch funnel"], sub: ["+28%", "Qualified inbound leads"], tags: ["Email Marketing", "Landing Pages", "Paid Social"] },
+  { id: "hazera", name: "Hazera", url: "hazera", ind: "Agriculture · Seed Development", title: "Through seeds of passion and innovation.", kpi: ["+121%", "New customers from the zero-touch funnel"], sub: ["+55%", "Regional sales"], tags: ["Display", "Landing Pages", "Paid Search", "Paid Social"] },
+  { id: "tipa", name: "TIPA", url: "tipa", ind: "Compostable Packaging · B2B", title: "Tipa does packaging, We do marketing.", kpi: ["+49%", "Spend efficiency"], sub: ["7×", "searches use a term other than TIPA’s"], tags: ["Landing Pages", "Paid Search"] },
+  { id: "iac", name: "IAC", url: "iac", ind: "Nonprofit · Community", title: "Connecting Israeli-Americans Nationwide.", kpi: ["+46%", "More SQLs, on a lower ad spend"], sub: ["+19%", "Average order value"], tags: ["Automations", "Email Marketing", "Paid Social"] },
+  { id: "datumate", name: "Datumate", url: "datumate", ind: "Construction & Civil Engineering", title: "LinkedIn Ads Fuel Datumate’s ABM.", kpi: ["+31%", "Converted leads"], sub: ["−11%", "Acquisition cost"], tags: ["ABM", "LinkedIn Ads", "LinkedIn Bots"] },
+  { id: "interlight", name: "Interlight", url: "interlight", ind: "eCommerce · Bulbs & Batteries", title: "Where bright ideas begin.", kpi: ["50%+", "Email open rate, held consistently"], sub: ["+25.6%", "Conversion rate"], tags: ["Email Marketing", "Paid Search"] },
+  { id: "sorbet", name: "Sorbet", url: "sorbet", ind: "Fintech · Consumer Lending", title: "Adaptive learning in action.", kpi: ["−20%", "Client acquisition cost"], sub: ["8", "state campaigns unified"], tags: ["Paid Search", "Paid Social", "UGC"] },
+  { id: "oneclub", name: "One Club", url: "oneclub", ind: "Creative Nonprofit", title: "The creative community, connected.", kpi: ["99.8%", "Data accuracy after migration"], sub: ["+25%", "Email engagement"], tags: ["CRM Optimization", "HubSpot", "UGC"] },
+  { id: "payton", name: "Payton", url: "payton", ind: "Power Electronics", title: "Niche engineers. Scalable conversations.", kpi: ["22", "Qualified leads in 30 days"], sub: ["19%", "Reply rate"], tags: ["Automations", "LinkedIn Outreach"] },
+  { id: "nice", name: "NICE", url: "nice", ind: "CX · Enterprise Software", title: "How NICE turned Olympic excellence into ‘CX Gold’.", kpi: ["4", "Channels, one Olympic concept"], sub: ["1", "campaign across web, paid and social"], tags: ["Creative Services", "Visual Concept"] },
+];
+const FEATURED = ["lumenis", "tsg", "audiocodes", "wsc", "sapiens"];
+const FIRST_PAGE = 9;
+const caseUrl = c => `https://noetic.io/cases/${c.url}/`;
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+const pad = n => String(n).padStart(2, "0");
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const tagList = tags => `<ul class="tags">${tags.map(t => `<li>${esc(t)}</li>`).join(`<li class="sep" aria-hidden="true">·</li>`)}</ul>`;
+
+function fixSeps(root = document) {
+  root.querySelectorAll(".tags .sep").forEach(s => s.classList.remove("hide"));
+  root.querySelectorAll(".tags .sep").forEach(s => {
+    const p = s.previousElementSibling, n = s.nextElementSibling;
+    if (p && n && (Math.abs(p.offsetTop - s.offsetTop) > 2 || Math.abs(n.offsetTop - s.offsetTop) > 2)) s.classList.add("hide");
+  });
+}
+/* Logos at one optical size: equal area, clamped */
+function sizeLogo(img, k = 1, area = 2300) {
+  const fit = () => {
+    const ar = (img.naturalWidth / img.naturalHeight) || 4;
+    let h = Math.max(11, Math.min(28, Math.sqrt(area / ar))), w = h * ar;
+    if (w > 124) { w = 124; h = w / ar; }
+    img.style.height = (h * k).toFixed(1) + "px"; img.style.width = (w * k).toFixed(1) + "px";
+  };
+  img.complete && img.naturalWidth ? fit() : img.addEventListener("load", fit, { once: true });
+}
+/* Count a KPI up from zero, keeping its prefix, suffix and decimals */
+function countUp(el) {
+  const raw = el.dataset.v, m = raw.match(/^([^\d]*)([\d,.]+)(.*)$/);
+  if (!m || reduceMotion) { el.textContent = raw; return; }
+  const [, pre, n, post] = m, target = parseFloat(n.replace(/,/g, "")), dec = (n.split(".")[1] || "").length;
+  const t0 = performance.now(), D = 1100;
+  (function step(now) {
+    const p = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = pre + (target * e).toFixed(dec) + post;
+    if (p < 1) requestAnimationFrame(step); else el.textContent = raw;
+  })(t0);
+}
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { countUp(e.target); io.unobserve(e.target); }
+}), { threshold: .6 }) : null;
+const watchCount = el => io ? io.observe(el) : (el.textContent = el.dataset.v);
+
+/* ---------- Lava field ---------- */
+try { (() => {
+  const cv = document.getElementById("lava"), ctx = cv.getContext("2d");
+  const BLOBS = [
+    { c: [46, 214, 199], x: .04, y: .14, ax: .06, ay: .20, sx: .05, sy: .07, r: .15, p: 0 },
+    { c: [150, 128, 240], x: .90, y: .64, ax: .07, ay: .26, sx: .04, sy: .06, r: .17, p: 1.7 },
+    { c: [118, 96, 226], x: .80, y: .96, ax: .09, ay: .16, sx: .06, sy: .05, r: .11, p: 3.1 },
+    { c: [140, 200, 245], x: .26, y: .92, ax: .12, ay: .20, sx: .045, sy: .08, r: .09, p: 4.2 },
+    { c: [110, 228, 212], x: .62, y: .04, ax: .14, ay: .12, sx: .07, sy: .05, r: .07, p: 2.4 },
+    { c: [196, 168, 250], x: .10, y: .66, ax: .05, ay: .30, sx: .05, sy: .09, r: .08, p: 5.3 },
+  ];
+  const W = 160, MAX_A = 0.42;
+  let H, img;
+  function size() {
+    const vw = innerWidth || 1440, vh = innerHeight || 900;
+    H = Math.min(240, Math.max(60, Math.round(W * vh / vw) || 90));
+    cv.width = W; cv.height = H; img = ctx.createImageData(W, H);
+  }
+  function frame(t) {
+    const asp = H / W, d = img.data;
+    const pos = BLOBS.map(b => { const r = b.r * (1 + .18 * Math.sin(t * .3 + b.p)); return [b.x + b.ax * Math.sin(t * b.sx * 6 + b.p), b.y + b.ay * Math.sin(t * b.sy * 6 + b.p * 1.3), r * r, b.c]; });
+    for (let j = 0, k = 0; j < H; j++) {
+      const v = j / H;
+      for (let i = 0; i < W; i++, k += 4) {
+        const u = i / W; let F = 0, R = 0, G = 0, B = 0;
+        for (const [px, py, rr, c] of pos) { const dx = u - px, dy = (v - py) * asp, w = rr / (dx * dx + dy * dy + 1e-4); F += w; R += w * c[0]; G += w * c[1]; B += w * c[2]; }
+        const s = Math.min(1, Math.max(0, (F - .8) / 1.8));
+        d[k] = R / F; d[k + 1] = G / F; d[k + 2] = B / F; d[k + 3] = 255 * MAX_A * s * s * (3 - 2 * s);
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+  size(); addEventListener("resize", size);
+  if (reduceMotion) { frame(12); return; }
+  let last = 0;
+  (function loop(now) { if (now - last > 33) { frame(now / 1000); last = now; } requestAnimationFrame(loop); })(0);
+})(); } catch (e) { console.warn("lava background off:", e); }
+
+/* ---------- Nav ---------- */
+const nav = document.getElementById("nav");
+addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 8), { passive: true });
+const burger = document.getElementById("burger"), mobileMenu = document.getElementById("mobileMenu");
+burger.addEventListener("click", () => {
+  const open = mobileMenu.hidden;
+  mobileMenu.hidden = !open;
+  burger.setAttribute("aria-expanded", String(open));
+  burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+});
+
+/* ---------- Hero totals + ticker ---------- */
+document.getElementById("caseCount").textContent = CASES.length;
+document.getElementById("indCount").textContent = new Set(CASES.map(c => c.ind)).size;
+const tickHTML = CASES.map(c => `<div class="tick"><strong class="num">${esc(c.kpi[0])}</strong><span>${esc(c.kpi[1])}</span><img src="assets/logos/${c.id}.svg" alt="${esc(c.name)}"></div>`).join("");
+document.getElementById("ticker").innerHTML = tickHTML + tickHTML.replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"');
+
+/* ---------- Featured slider ---------- */
+const track = document.getElementById("track"), dotsEl = document.getElementById("dots"), viewport = document.getElementById("viewport");
+const featured = FEATURED.map(id => CASES.find(c => c.id === id));
+track.innerHTML = featured.map((c, i) => `
+  <article class="slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${featured.length}: ${esc(c.name)}" id="slide-${i}">
+    <div class="slide-media"><img src="assets/img/${c.id}-feature.jpg" alt="" ${i ? 'loading="lazy"' : ""}></div>
+    <div class="slide-copy">
+      <div class="slide-meta"><span class="logo-box"><img class="slide-logo" src="assets/logos/${c.id}.svg" alt="${esc(c.name)}"></span><span class="ind">${esc(c.ind)}</span></div>
+      <h3>${esc(c.title)}</h3>
+      <div class="kpis">${(c.kpis || [c.kpi, c.sub]).slice(0, 4).map(k => `<div class="kpi"><strong class="num" data-v="${esc(k[0])}">${esc(k[0])}</strong><span>${esc(k[1])}</span></div>`).join("")}</div>
+      <div class="slide-cta"><a class="btn-pill btn-white" href="${caseUrl(c)}" target="_blank" rel="noopener" tabindex="-1">Read the case</a></div>
+    </div>
+  </article>`).join("");
+track.querySelectorAll(".slide-logo").forEach(img => sizeLogo(img, .82));
+dotsEl.innerHTML = featured.map((c, i) => `<button class="dot" role="tab" aria-controls="slide-${i}" aria-selected="false" aria-label="${esc(c.name)}"><span class="fill"></span></button>`).join("");
+const slides = [...track.children], dots = [...dotsEl.children], slideCount = document.getElementById("slideCount");
+const DUR = 7000;
+let current = 0, elapsed = 0, last = performance.now(), paused = false;
+function go(n) {
+  current = (n + slides.length) % slides.length;
+  track.style.transform = `translateX(calc(${-current} * (100% + 24px)))`;
+  slides.forEach((s, i) => {
+    const on = i === current;
+    s.classList.toggle("is-active", on);
+    s.setAttribute("aria-hidden", String(!on));
+    s.querySelectorAll("a").forEach(a => a.tabIndex = on ? 0 : -1);
+    if (on) s.querySelectorAll(".kpi strong").forEach(countUp);
+  });
+  dots.forEach((d, i) => { d.setAttribute("aria-selected", String(i === current)); d.tabIndex = i === current ? 0 : -1; d.querySelector(".fill").style.width = reduceMotion && i === current ? "100%" : "0%"; });
+  slideCount.textContent = `${pad(current + 1)} / ${pad(slides.length)}`;
+  elapsed = 0;
+}
+(function tick(now) {
+  const dt = now - last; last = now;
+  if (!paused && !reduceMotion && !document.hidden) {
+    elapsed += dt;
+    dots[current].querySelector(".fill").style.width = Math.min(100, elapsed / DUR * 100) + "%";
+    if (elapsed >= DUR) go(current + 1);
+  }
+  requestAnimationFrame(tick);
+})(last);
+document.getElementById("prev").addEventListener("click", () => go(current - 1));
+document.getElementById("next").addEventListener("click", () => go(current + 1));
+dots.forEach((d, i) => {
+  d.addEventListener("click", () => go(i));
+  d.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); go(current + (e.key === "ArrowRight" ? 1 : -1)); dots[current].focus(); } });
+});
+const stage = document.querySelector(".featured");
+stage.addEventListener("mouseenter", () => paused = true);
+stage.addEventListener("mouseleave", () => paused = false);
+stage.addEventListener("focusin", () => paused = true);
+stage.addEventListener("focusout", () => paused = false);
+let sx = null, sy = null;
+viewport.addEventListener("pointerdown", e => { sx = e.clientX; sy = e.clientY; });
+viewport.addEventListener("pointerup", e => {
+  if (sx === null) return;
+  const dx = e.clientX - sx, dy = e.clientY - sy;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(current + (dx < 0 ? 1 : -1));
+  sx = null;
+});
+go(0);
+
+/* ---------- Filters + grid ---------- */
+const grid = document.getElementById("grid"), chipsEl = document.getElementById("chips"), chipsView = document.getElementById("chipsView"), resultLine = document.getElementById("resultLine");
+const moreWrap = document.getElementById("moreWrap"), moreBtn = document.getElementById("moreBtn");
+const counts = {};
+CASES.forEach(c => c.tags.forEach(t => counts[t] = (counts[t] || 0) + 1));
+const allTags = Object.keys(counts).sort((a, b) => a.localeCompare(b));
+chipsEl.innerHTML = [["All", CASES.length], ...allTags.map(t => [t, counts[t]])]
+  .map(([t, n], i) => `<button class="chip" aria-pressed="${i === 0}" data-tag="${esc(t)}">${esc(t)} <span class="count">${n}</span></button>`).join("");
+let active = "All", expanded = false;
+
+function renderGrid() {
+  const list = active === "All" ? CASES : CASES.filter(c => c.tags.includes(active));
+  const shown = expanded || active !== "All" ? list : list.slice(0, FIRST_PAGE);
+  grid.innerHTML = shown.map((c, i) => `
+    <article class="card" style="animation-delay:${Math.min(i, 8) * 45}ms">
+      <div class="card-head">
+        <div class="logo"><img src="assets/logos/${c.id}.svg" alt="${esc(c.name)}"></div>
+        <div class="ind">${esc(c.ind)}</div>
+      </div>
+      <div class="card-kpi">
+        <strong class="num" data-v="${esc(c.kpi[0])}">${esc(c.kpi[0])}</strong>
+        <span>${esc(c.kpi[1])}</span>
+        ${c.sub ? `<small><b>${esc(c.sub[0])}</b> ${esc(c.sub[1])}</small>` : ""}
+      </div>
+      <div class="card-img"><img src="assets/img/${c.id}-card.jpg" alt="" loading="lazy"></div>
+      <h3><a href="${caseUrl(c)}" target="_blank" rel="noopener">${esc(c.title)}</a></h3>
+      <div class="card-foot">${tagList(c.tags)}<span class="go" aria-hidden="true">→</span></div>
+    </article>`).join("");
+  grid.querySelectorAll(".card-head img").forEach(img => sizeLogo(img));
+  grid.querySelectorAll(".card-kpi strong").forEach(watchCount);
+  moreWrap.hidden = shown.length >= list.length;
+  moreBtn.textContent = `Show all ${list.length} cases`;
+  resultLine.innerHTML = active === "All"
+    ? `Showing <strong>${shown.length}</strong> of <strong>${list.length}</strong> cases`
+    : `Showing <strong>${list.length}</strong> ${list.length === 1 ? "case" : "cases"} for <strong>${esc(active)}</strong><button type="button" id="clearFilter">Clear filter</button>`;
+  const clear = document.getElementById("clearFilter");
+  if (clear) clear.addEventListener("click", () => setFilter("All"));
+  requestAnimationFrame(() => fixSeps(grid));
+}
+function setFilter(t) {
+  active = t;
+  [...chipsEl.children].forEach(ch => ch.setAttribute("aria-pressed", String(ch.dataset.tag === t)));
+  renderGrid();
+}
+chipsEl.addEventListener("click", e => { const ch = e.target.closest(".chip"); if (ch) setFilter(ch.dataset.tag); });
+moreBtn.addEventListener("click", () => { expanded = true; renderGrid(); });
+const chipsPrev = document.getElementById("chipsPrev"), chipsNext = document.getElementById("chipsNext");
+function updateChipArrows() {
+  const max = chipsEl.scrollWidth - chipsEl.clientWidth - 2;
+  chipsPrev.disabled = chipsEl.scrollLeft <= 2;
+  chipsNext.disabled = chipsEl.scrollLeft >= max;
+  chipsView.classList.toggle("at-end", chipsEl.scrollLeft >= max);
+}
+chipsPrev.addEventListener("click", () => chipsEl.scrollBy({ left: -360 }));
+chipsNext.addEventListener("click", () => chipsEl.scrollBy({ left: 360 }));
+chipsEl.addEventListener("scroll", updateChipArrows, { passive: true });
+addEventListener("resize", () => { updateChipArrows(); fixSeps(); });
+if (document.fonts) document.fonts.ready.then(() => fixSeps());
+renderGrid();
+updateChipArrows();
+</script>
