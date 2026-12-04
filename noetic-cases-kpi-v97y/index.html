@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
-/* Layout: KPI-first cases index — oversized headline + live results marquee, dark cinematic featured slider, sticky glass filter rail, number-led card grid, reel band, closing CTA bar. Single light look over the Noetic lava field. */
+/* Layout: KPI-first cases index — oversized headline with result totals, dark cinematic featured slider, sticky glass filter rail, number-led card grid, reel band, closing CTA bar. Single light look over the Noetic lava field. */
 @font-face { font-family: "Uni Sans"; src: url("assets/fonts/UniSans-Regular.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Uni Sans"; src: url("assets/fonts/UniSans-SemiBold.woff") format("woff"); font-weight: 600; font-style: normal; font-display: swap; }
 :root {
@@ -63,7 +63,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .mobile-menu { display: none; }
 
 /* ---------- Hero ---------- */
-.hero { padding-block: 56px 40px; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 48px; align-items: end; }
+.hero { padding-block: 56px 16px; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 48px; align-items: end; }
 .hero .eyebrow { color: var(--purple); display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
 .hero .eyebrow b { display: inline-grid; place-items: center; min-width: 26px; height: 22px; padding: 0 7px; border-radius: 999px; background: var(--purple); color: var(--white); font-size: 11px; letter-spacing: 0; }
 .hero h1 { margin: 0; font: 600 clamp(56px, 8.4vw, 124px)/.92 var(--display); letter-spacing: -.025em; text-wrap: balance; }
@@ -75,15 +75,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .totals strong { font: 600 34px/1 var(--display); letter-spacing: -.01em; }
 .totals span { font-size: 13px; color: var(--muted); line-height: 1.3; }
 
-/* Results marquee */
-.ticker { position: relative; overflow: hidden; border-block: 1px solid var(--line); background: rgba(255,255,255,.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-.ticker-track { display: flex; width: max-content; animation: marquee 60s linear infinite; }
-.ticker:hover .ticker-track { animation-play-state: paused; }
-.tick { display: flex; align-items: center; gap: 14px; padding: 16px 34px; border-right: 1px solid var(--line); white-space: nowrap; }
-.tick strong { font: 600 24px/1 var(--display); color: var(--purple); }
-.tick span { font-size: 14px; color: var(--ink-2); }
-.tick img { height: 16px; width: auto; opacity: .75; }
-@keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ---------- Featured slider ---------- */
 .featured { padding-top: 56px; }
@@ -316,9 +307,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     </div>
   </section>
 
-  <div class="ticker" aria-label="Results across cases">
-    <div class="ticker-track" id="ticker"></div>
-  </div>
 
   <section class="featured wrap" aria-roledescription="carousel" aria-label="Featured cases">
     <div class="sec-head">
@@ -508,11 +496,9 @@ burger.addEventListener("click", () => {
   burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
 });
 
-/* ---------- Hero totals + ticker ---------- */
+/* ---------- Hero totals ---------- */
 document.getElementById("caseCount").textContent = CASES.length;
 document.getElementById("indCount").textContent = new Set(CASES.map(c => c.ind)).size;
-const tickHTML = CASES.map(c => `<div class="tick"><strong class="num">${esc(c.kpi[0])}</strong><span>${esc(c.kpi[1])}</span><img src="assets/logos/${c.id}.svg" alt="${esc(c.name)}"></div>`).join("");
-document.getElementById("ticker").innerHTML = tickHTML + tickHTML.replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"');
 
 /* ---------- Featured slider ---------- */
 const track = document.getElementById("track"), dotsEl = document.getElementById("dots"), viewport = document.getElementById("viewport");
