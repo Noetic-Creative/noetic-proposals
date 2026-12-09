@@ -391,11 +391,10 @@ section{position:relative}
 .filters button{height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);font-size:14px;font-weight:500;transition:all .3s}
 .filters button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .team{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.mem.sum{grid-column:span 2}
 .mem{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px 16px 20px;transition:opacity .45s,transform .5s var(--ease),filter .45s,border-color .3s;position:relative}
 .mem.fade{opacity:.22;filter:grayscale(1)}
 .mem:hover{transform:translateY(-4px);border-color:rgba(0,153,255,.3)}
-.mem .av{aspect-ratio:1/1;border-radius:14px;background:var(--ice);overflow:hidden;position:relative;margin-bottom:16px;display:grid;place-items:center}
+.mem .av{aspect-ratio:1/1;border-radius:50%;background:var(--ice);overflow:hidden;position:relative;margin-bottom:16px;display:grid;place-items:center}
 .mem .av::before{content:attr(data-i);font-family:var(--display);font-weight:600;font-size:44px;color:var(--faint);letter-spacing:-.04em}
 .mem .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;transition:transform .8s var(--ease)}
 .mem:hover .av img{transform:scale(1.05)}
@@ -604,7 +603,7 @@ tr.li.sel .cbx{background:var(--sky);border-color:var(--sky)}tr.li.sel .cbx svg{
   .ap-fig{position:relative;top:0}
   .steps .step,.steps .step:first-child{min-height:auto;padding:36px 0}
   .steps .step:not(.act) h3{color:var(--ink)}
-  .team{grid-template-columns:repeat(3,1fr)}.mem.sum{grid-column:span 2}
+  .team{grid-template-columns:repeat(3,1fr)}
   .price-layout{grid-template-columns:1fr}
   .cats{position:relative;top:0}
 }
@@ -901,8 +900,8 @@ tr.li.sel .cbx{background:var(--sky);border-color:var(--sky)}tr.li.sel .cbx svg{
   <div class="wrap">
     <div class="sec-head">
       <div><span class="eyebrow mono rv"><span class="glyph"><i></i><i></i><i></i><i></i></span><b>04</b> Team</span>
-      <h2 class="d-lg split">Thirteen specialists, named and accountable.</h2></div>
-      <p class="lede rv d2">Thirteen people, each doing the one thing they are best at. The pod is built around the team that runs our ABM programme for WSC Sports, so it already knows sports rights holders as an audience, with senior creative, content and search specialists added.</p>
+      <h2 class="d-lg split">Fourteen specialists, named and accountable.</h2></div>
+      <p class="lede rv d2">Fourteen people, each doing the one thing they are best at. The pod is built around the team that runs our ABM programme for WSC Sports, so it already knows sports rights holders as an audience, with senior creative, content and search specialists added.</p>
     </div>
     <div class="filters rv" id="filters">
       <button class="on" data-f="all">Everyone</button><button data-f="lead">Leadership &amp; account</button><button data-f="media">Media</button><button data-f="creative">Creative</button><button data-f="content">Content, social &amp; CRM</button>
@@ -1068,6 +1067,7 @@ const TEAM=[
  ['Daniela Benfele','Automations & Email','Senior','Builds sequences, scoring and sales alerts in your CRM.','DANIELA/DANIELA_color.png','content'],
  ['Helen Schenck','Creative Director','Lead','Sets the creative idea that carries the one story.','9b073f7b-2ccf-4be8-a6cd-3341033b9db9-1782160077180.png','creative'],
  ['Belen Arregui','Art Director','Senior','Directs the look of ads, the data study and pages.','2ce9f482-a04e-4455-b38b-dc7b40734e34-1795620529619.png','creative'],
+ ['Jose Cadenas','Senior Designer','Senior','Designs campaign creative, landing pages and motion.','JOSE/JOSE_color.png','creative'],
  ['Val Parra','Social Media Manager','Senior','Runs the content calendar and your leaders’ LinkedIn posts.','VAL/VAL_color.png','content'],
  ['Clemence Arthur','SEO Specialist','Senior','Builds the search and AI-assistant content foundation.','200c0833-6480-4216-b3ed-e4caa9807a8a-1795620589211.png','content'],
  ['Tim Newlin','Paid Search','Senior','Advises on search demand and paid search.','TIM/TIM_color.png','media']];
@@ -1084,7 +1084,7 @@ const SVC=[
     me:'An account-based programme pairing gated LinkedIn document ads with a multi-step email nurture and a simplified demo booking path. Each email continued from where the ad left off, with one voice across LinkedIn, Meta, email and web.',
     m:[['300+','Qualified leads from LinkedIn document ads',300,'+'],['20%','Engagement rate on the ads',20,'%'],['25%','Of leads converted to booked demos',25,'%']],
     fun:[['Qualified leads',100,'300+ leads'],['Booked demos',25,'25% of leads']],
-    g:[[W+'2024/12/WSC-document-ads-2048x540.png','LinkedIn document ad, gated guide'],[W+'2024/12/WSC_awareness-3-768x768.png','Awareness'],[W+'2024/12/WSC_consideration-1_1080x1080-01-768x768.png','Consideration'],[W+'2024/12/WSC_conversion-1-768x768.png','Conversion, book a demo'],[W+'2024/12/WSC_DEC_Success-story-Cavs_Facebook.png','Success story ad'],[W+'2024/12/WSC_NOV_soccer-AI_instagram-768x768.png','Instagram ad'],[W+'2024/12/WSC_DEC_Feel-the-energy_Facebook-768x768.png','Facebook ad']],
+    g:[[W+'2024/12/WSC_awareness-3-768x768.png','Awareness'],[W+'2024/12/WSC_consideration-1_1080x1080-01-768x768.png','Consideration'],[W+'2024/12/WSC_conversion-1-768x768.png','Conversion, book a demo'],[W+'2024/12/WSC_DEC_Success-story-Cavs_Facebook.png','Success story ad'],[W+'2024/12/WSC_NOV_soccer-AI_instagram-768x768.png','Instagram ad'],[W+'2024/12/WSC_DEC_Feel-the-energy_Facebook-768x768.png','Facebook ad']],
     take:'Gating useful content did the qualifying. A nurture that picked up where the ad left off made the demo request the obvious next step.',
     ref:'Omri Polak · WSC Sports',links:[['LinkedIn ↗','https://www.linkedin.com/in/omri-polak-6168b175/'],['omri.polak@wsc-sports.com','mailto:omri.polak@wsc-sports.com']],cs:'https://noetic.io/cases/wsc-sports/'},
    {k:'Companion · B2B technology',n:'AudioCodes',sec:'Enterprise communications · US Tier-1 account list · Three-month pilot',
@@ -1192,7 +1192,7 @@ $$('.ch').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingC
 const chips=TOOLS.map(t=>`<div class="chip"><i>${t[1].split(' ').map(w=>w[0]).join('').slice(0,2)}</i><div><b>${t[1]}</b><br><span>${t[0]}</span></div></div>`).join('');
 $('#mq').innerHTML=chips+chips+chips+chips;
 // team
-$('#teamg').innerHTML=TEAM.map(m=>{const ini=m[0].split(' ').map(w=>w[0]).join('');return `<article class="mem rv" data-g="${m[5]}"><div class="av" data-i="${ini}"><img src="${AV+m[4]}" alt="${m[0]}" loading="lazy" onerror="this.remove()"></div><b>${m[0]}</b><div class="rl"><span>${m[1]}</span><span class="lv2">${m[2]}</span></div><p>${m[3]}</p></article>`}).join('')+`<article class="mem sum rv"><span class="mono">Your pod</span><div><div class="big">13</div><p>specialists on your account.<br>One pod, one point of contact.</p></div></article>`;
+$('#teamg').innerHTML=TEAM.map(m=>{const ini=m[0].split(' ').map(w=>w[0]).join('');return `<article class="mem rv" data-g="${m[5]}"><div class="av" data-i="${ini}"><img src="${AV+m[4]}" alt="${m[0]}" loading="lazy" onerror="this.remove()"></div><b>${m[0]}</b><div class="rl"><span>${m[1]}</span><span class="lv2">${m[2]}</span></div><p>${m[3]}</p></article>`}).join('')+`<article class="mem sum rv"><span class="mono">Your pod</span><div><div class="big">14</div><p>specialists on your account.<br>One pod, one point of contact.</p></div></article>`;
 $$('#filters button').forEach(b=>b.addEventListener('click',()=>{$$('#filters button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;$$('#teamg .mem[data-g]').forEach(m=>m.classList.toggle('fade',f!=='all'&&m.dataset.g!==f))}));
 // services
 const chk='<svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>';
