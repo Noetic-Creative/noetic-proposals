@@ -885,3 +885,14 @@ ul,ol{list-style:none}
 .about{padding-bottom:calc(clamp(70px,11vw,190px) + clamp(90px,8vw,130px))}
 .about .outline-run{bottom:clamp(24px,3vw,48px)}
 @media (min-width:1101px){ .dock.is-open .dock__dot{align-self:center} }
+
+/* 9 Dec: video testimonials (Yarden 26 Nov) */
+.rev--video{padding:0;overflow:hidden;background:#141414;color:#fff;justify-content:flex-start}
+.rev--video video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:#000}
+.rev--video .rev__body{display:flex;flex-direction:column;flex:1;padding:clamp(18px,1.8vw,26px)}
+.rev--video .rev__txt{margin-top:0;margin-bottom:18px;color:#fff}
+.rev--video .rev__by{margin-top:auto;border-top-color:rgba(255,255,255,.18)}
+.rev--video .rev__by em{color:rgba(255,255,255,.6)}
+.revs{align-items:start}
+.rev:not(.rev--video){align-self:stretch}
+.stat__sub{display:block;margin-top:6px;font-weight:500;letter-spacing:1.2px;color:var(--slate)}
