@@ -3,13 +3,14 @@
   var CAMP={
     NB:{name:"NC_B2B_TB_SEARCH-NONBRANDED",short:"Google · Non-branded",p:"google",seg:"B2B"},
     RTG:{name:"NC_B2B_TB_PMAX-RTG",short:"Google · PMax retargeting",p:"google",seg:"B2B"},
+    PRO:{name:"NC_B2B_TB_PMAX-PROSPECTING",short:"Google · PMax prospecting",p:"google",seg:"B2B"},
     BR:{name:"NC_B2B_TB_SEARCH-BRANDED",short:"Google · Branded",p:"google",seg:"B2B"},
     MB2B:{name:"NC_B2B_All-products_Evergreen_Lead-Gen",short:"Meta · B2B lead gen",p:"meta",seg:"B2B"},
     B2CS:{name:"NC_B2C_SALES_SEARCH",short:"Google · B2C search",p:"google",seg:"B2C"},
     B2CP:{name:"NC_B2C_SALES_PMAX-PROS_New",short:"Google · B2C PMax",p:"google",seg:"B2C"},
     MB2C:{name:"NC_B2C_All-products_Evergreen_Sales",short:"Meta · B2C sales",p:"meta",seg:"B2C"}
   };
-  var B2B=["NB","RTG","BR","MB2B"], B2C=["B2CS","B2CP","MB2C"];
+  var GB2B=["NB","RTG","PRO","BR"], B2B=GB2B.concat(["MB2B"]), B2C=["B2CS","B2CP","MB2C"];
   var MS=864e5, t0=Date.parse(D.start+"T00:00:00Z"), last=iso(t0+(D.days-1)*MS);
   function iso(t){return new Date(t).toISOString().slice(0,10)}
   function idx(d){return Math.round((Date.parse(d+"T00:00:00Z")-t0)/MS)}
@@ -27,11 +28,11 @@
   function cell(v,cls){return '<td class="num'+(cls?" "+cls:"")+(v==="–"?" muted":"")+'">'+v+"</td>"}
 
   function adsSum(keys,a,b){var r={c:0,s:0,v:0,x:0,y:0}; if(a>b) return r; var i0=Math.max(0,idx(a)),i1=Math.min(D.days-1,idx(b));
-    keys.forEach(function(k){var rows=D.ads[k]; for(var i=i0;i<=i1;i++){var x=rows[i]; if(!x) continue;
+    keys.forEach(function(k){var rows=D.ads[k]; if(!rows) return; for(var i=i0;i<=i1;i++){var x=rows[i]; if(!x) continue;
       if(k.charAt(0)==="M"){r.c+=x[0];r.s+=x[1];r.v+=x[2];r.x+=x[3];r.y+=x[4];} else {r.c+=x[0];r.s+=x[1];r.v+=x[2];r.y+=x[3];}}});
     return r;}
   /* r.c clicks, r.s spend, r.v Google conversions or Meta leads, r.x Meta purchases, r.y value */
-  var REJ=D.statuses.indexOf("Rejected"), CONV=D.statuses.indexOf("Converted");
+  var REJ=D.statuses.indexOf("Rejected"), CONV=D.statuses.indexOf("Converted"), NV=D.reasons.indexOf("Not valid");
   function leads(a,b,f){return D.leads.filter(function(l){return l[0]>=a&&l[0]<=b&&f(l)})}
   function deals(a,b,f){return D.deals.filter(function(x){return x[0]>=a&&x[0]<=b&&f(x)})}
   function sum(arr,i){return arr.reduce(function(s,x){return s+x[i]},0)}
@@ -44,9 +45,9 @@
     $("rng-label").textContent=niceR(a,b);
     $("cov").hidden=b<=D.leadsThrough;
     $("cov-txt").textContent=crmOk?"Lead metrics (leads, cost per lead, conversion and book rates) use "+niceR(a,cb)+": the latest Salesforce leads export ends "+nice(D.leadsThrough)+". Spend, clicks, deals and revenue cover the full range.":"The selected range starts after "+nice(D.leadsThrough)+", when the latest Salesforce leads export ends, so lead metrics are empty. Spend, clicks, deals and revenue still cover the full range.";
-    var g=adsSum(["NB","RTG","BR"],a,b), m=adsSum(["MB2B"],a,b), bk=deals(a,b,function(x){return x[2]==="B"&&(x[3]==="G"||x[3]==="M")});
+    var g=adsSum(GB2B,a,b), m=adsSum(["MB2B"],a,b), bk=deals(a,b,function(x){return x[2]==="B"&&(x[3]==="G"||x[3]==="M")});
     var rev=sum(bk,1), spend=g.s+m.s;
-    var gC=adsSum(["NB","RTG","BR","MB2B"],a,cb), lB2B=crmOk?leads(a,cb,function(l){return l[1]==="B2B"&&(l[2]==="G"||l[2]==="M")}):[];
+    var gC=adsSum(B2B,a,cb), lB2B=crmOk?leads(a,cb,function(l){return l[1]==="B2B"&&(l[2]==="G"||l[2]==="M")}):[];
     var c=adsSum(B2C,a,b);
     setK("k-rev",usd(rev),bk.length+" booked deals from paid ads");
     setK("k-roas",xr(div(rev,spend)),"On "+usd(spend)+" B2B ad spend");
@@ -61,17 +62,17 @@
 
   function funnel(){
     var a=st.from, b=minS(st.to,D.leadsThrough), ok=a<=b, P={all:["G","M"],google:["G"],meta:["M"]};
-    function calc(p){var keys=p==="all"?B2B:p==="google"?["NB","RTG","BR"]:["MB2B"], ad=ok?adsSum(keys,a,b):{c:0,s:0};
+    function calc(p){var keys=p==="all"?B2B:p==="google"?GB2B:["MB2B"], ad=ok?adsSum(keys,a,b):{c:0,s:0};
       var L=ok?leads(a,b,function(l){return l[1]==="B2B"&&P[p].indexOf(l[2])>=0}):[];
       var Bk=ok?deals(a,b,function(x){return x[2]==="B"&&P[p].indexOf(x[3])>=0}):[];
-      var rj=L.filter(function(l){return l[4]===REJ}).length;
-      return {c:ad.c,s:ad.s,l:L.length,rj:rj,bk:Bk.length,rev:sum(Bk,1),cr:div(L.length,ad.c),br:div(Bk.length,L.length),rr:div(rj,L.length)};}
+      var rj=L.filter(function(l){return l[4]===REJ}).length, inv=L.filter(function(l){return l[5]===NV}).length;
+      return {c:ad.c,s:ad.s,l:L.length,rj:rj,inv:inv,bk:Bk.length,rev:sum(Bk,1),cr:div(L.length,ad.c),br:div(Bk.length,L.length),rr:div(rj,L.length)};}
     var p=st.p, x=calc(p), o=p==="google"?"meta":p==="meta"?"google":null, y=o?calc(o):null, on=o==="meta"?"Meta":"Google";
     var R=$("funnel"); function s(k,v){var e=R.querySelector('[data-k="'+k+'"]'); if(e) e.textContent=v}
     function f(k,on2){var e=R.querySelector('[data-k="'+k+'"]'); if(e) e.hidden=!on2}
     $("fwin").textContent=ok?niceR(a,b):"no lead data in range";
     s("clicks",n0(x.c)); s("spend",usd(x.s)); s("cpc",usd(div(x.s,x.c),2));
-    s("leads",n0(x.l)); s("cpl",usd(div(x.s,x.l))); s("cr",pct(x.cr)); s("cr2",pct(x.cr)); s("rej",n0(x.rj)); s("rejr",isFinite(x.rr)?"("+Math.round(x.rr*100)+"%)":"");
+    s("leads",n0(x.l)); s("cpl",usd(div(x.s,x.l))); s("cr",pct(x.cr)); s("cr2",pct(x.cr)); s("inv",n0(x.inv)); s("invr",x.l?"("+Math.round(x.inv/x.l*100)+"%)":""); s("rej",n0(x.rj)); s("rejr",isFinite(x.rr)?"("+Math.round(x.rr*100)+"%)":"");
     s("booked",n0(x.bk)); s("cpb",usd(div(x.s,x.bk))); s("br",pct(x.br)); s("br2",pct(x.br)); s("rev",usd(x.rev)); s("roas",x.rev?"("+xr(div(x.rev,x.s))+")":"");
     s("cr_cmp",o?"· "+on+" "+pct(y.cr):""); s("br_cmp",o?"· "+on+" "+pct(y.br):"");
     f("cr_leak",!!o&&x.cr<y.cr/2); f("br_leak",!!o&&x.br<y.br/2); f("rej_leak",!!o&&x.rr>y.rr*1.5);
@@ -80,7 +81,7 @@
 
   function attributed(a,b){
     var rows="", T={n:0,r:0,s:0};
-    ["BR","RTG","NB","MB2B","B2CS","B2CP"].forEach(function(k){
+    ["BR","RTG","PRO","NB","MB2B","B2CS","B2CP"].forEach(function(k){
       var bk=deals(a,b,function(x){return x[2]==="B"&&x[4]===k}); if(!bk.length) return;
       var r=sum(bk,1), sp=adsSum([k],a,b).s; T.n+=bk.length; T.r+=r; T.s+=sp;
       rows+='<tr><td class="c">'+CAMP[k].name+(CAMP[k].seg==="B2C"?' <span class="tag">B2B deal</span>':"")+"</td>"+cell(n0(bk.length))+cell(usd(r))+cell(usd(sp))+cell(xr(div(r,sp)),"hl")+cell(usd(div(r,bk.length)))+"</tr>";});
@@ -131,13 +132,13 @@
     $("t-kw").innerHTML=rows; $("kwwin").textContent=ok?niceR(a,cb):"no lead data in range";
   }
   function quality(a,b,ok){
-    var groups=[["BR","Google · Branded"],["RTG","Google · PMax retargeting"],["NB","Google · Non-branded"],["MB2B","Meta · B2B lead gen"],["_","No paid ad tag"]], rows="";
+    var groups=[["BR","Google · Branded"],["RTG","Google · PMax retargeting"],["PRO","Google · PMax prospecting"],["NB","Google · Non-branded"],["MB2B","Meta · B2B lead gen"],["_","No paid ad tag"]], rows="";
     groups.forEach(function(gp){
       var L=ok?leads(a,b,function(l){return l[1]==="B2B"&&(gp[0]==="_"?B2B.indexOf(l[3])<0:l[3]===gp[0])}):[];
-      var rj=L.filter(function(l){return l[4]===REJ}), cv=L.filter(function(l){return l[4]===CONV}).length, rr=div(rj.length,L.length);
+      var nv=L.filter(function(l){return l[5]===NV}).length, rj=L.filter(function(l){return l[4]===REJ}), cv=L.filter(function(l){return l[4]===CONV}).length, rr=div(rj.length,L.length);
       var rc={}; rj.forEach(function(l){var r=D.reasons[l[5]]||"Not given"; rc[r]=(rc[r]||0)+1});
       var top=Object.keys(rc).sort(function(p,q){return rc[q]-rc[p]})[0];
-      rows+="<tr"+(gp[0]==="_"?' class="subtotal"':"")+'><td class="c">'+gp[1]+"</td>"+cell(n0(L.length))+cell(n0(cv))+cell(n0(L.length-cv-rj.length))+cell(n0(rj.length))+cell(L.length?Math.round(rr*100)+"%":"–",rr>=0.45?"neg":rr<=0.15&&L.length?"pos":"")+"<td>"+(top?top+" ("+rc[top]+")":"–")+"</td></tr>";});
+      rows+="<tr"+(gp[0]==="_"?' class="subtotal"':"")+'><td class="c">'+gp[1]+"</td>"+cell(n0(L.length))+cell(n0(cv))+cell(n0(L.length-cv-rj.length))+cell(n0(rj.length))+cell(L.length?Math.round(rr*100)+"%":"–",rr>=0.45?"neg":rr<=0.15&&L.length?"pos":"")+cell(L.length?n0(nv)+" ("+Math.round(nv/L.length*100)+"%)":"–",nv/L.length>=0.15?"neg":"")+"<td>"+(top?top+" ("+rc[top]+")":"–")+"</td></tr>";});
     $("t-qual").innerHTML=rows; $("qwin").textContent=ok?niceR(a,b):"no lead data in range";
   }
 
@@ -151,13 +152,13 @@
   }
 
   function setRange(f,t){f=maxS(D.start,minS(f,last)); t=maxS(D.start,minS(t,last)); if(f>t){var z=f;f=t;t=z} st.from=f; st.to=t; render();}
-  var pres=[["Last 7 days",add(last,-6),last],["Last 14 days",add(last,-13),last],["Last 30 days",add(last,-29),last],["This month",last.slice(0,8)+"01",last],["Last month",add(last.slice(0,8)+"01",-1).slice(0,8)+"01",add(last.slice(0,8)+"01",-1)],["All 60 days",D.start,last]];
+  var pres=[["Last 7 days",add(last,-6),last],["Last 14 days",add(last,-13),last],["Last 30 days",add(last,-29),last],["This month",last.slice(0,8)+"01",last],["Last month",add(last.slice(0,8)+"01",-1).slice(0,8)+"01",add(last.slice(0,8)+"01",-1)],["All dates",D.start,last]];
   $("dr-presets").innerHTML=pres.map(function(p){return '<button type="button" data-f="'+p[1]+'" data-t="'+p[2]+'">'+p[0]+"</button>"}).join("");
   [].forEach.call(document.querySelectorAll(".dr-presets button"),function(btn){btn.addEventListener("click",function(){setRange(btn.dataset.f,btn.dataset.t)})});
   ["dr-from","dr-to"].forEach(function(id){var e=$(id); e.min=D.start; e.max=last;});
   $("dr-apply").addEventListener("click",function(){var f=$("dr-from").value,t=$("dr-to").value; if(!f||!t){$("dr-err").hidden=false;return} $("dr-err").hidden=true; setRange(f,t)});
   [].forEach.call(document.querySelectorAll("#funnel .fseg button"),function(btn){btn.addEventListener("click",function(){st.p=btn.dataset.p; funnel()})});
-  $("asof").textContent="Ads through "+nice(last)+" · Leads through "+nice(D.leadsThrough)+" · Deals through "+nice(last);
+  $("asof").textContent="Ads through "+nice(last)+" · Leads through "+nice(D.leadsThrough)+" · Deals through "+nice(D.oppsAsOf);
   var q=new URLSearchParams(location.search), qf=q.get("from"), qt=q.get("to");
   if(qf&&qt&&/^\d{4}-\d\d-\d\d$/.test(qf)&&/^\d{4}-\d\d-\d\d$/.test(qt)) setRange(qf,qt); else render();
 })();

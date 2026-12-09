@@ -288,6 +288,7 @@ tr.total td{ font-weight:700; border-top:2px solid var(--ink); border-bottom:non
             <div><dt>Cost per lead</dt><dd data-k="cpl">–</dd></div>
             <div><dt>Conversion rate</dt><dd data-k="cr2">–</dd></div>
             <div><dt>Rejected by sales</dt><dd><span data-k="rej">–</span> <span class="fsub" data-k="rejr"></span><span class="leak" data-k="rej_leak" hidden>Leak</span></dd></div>
+            <div><dt>Not valid (spam)</dt><dd><span data-k="inv">–</span> <span class="fsub" data-k="invr"></span></dd></div>
           </dl>
         </div>
         <div class="fdrop"><span class="frate" data-k="br">–</span> of leads became a booked deal <span class="fcmp" data-k="br_cmp"></span><span class="leak" data-k="br_leak" hidden>Leak</span></div>
@@ -338,7 +339,7 @@ tr.total td{ font-weight:700; border-top:2px solid var(--ink); border-bottom:non
           <tbody id="t-cpl"></tbody>
         </table>
       </div>
-      <p class="note">Window: <span id="cplwin"></span>. CRM counts B2B leads by their last ad tag.</p>
+      <p class="note">Window: <span id="cplwin"></span>. CRM counts B2B leads by their last ad tag. Since Nov 30 both PMax campaigns tag their leads the same way (B2B_Remarketing), so CRM leads from PMax prospecting are counted under PMax retargeting.</p>
     </section>
 
     <section class="block avoid-break">
@@ -346,11 +347,11 @@ tr.total td{ font-weight:700; border-top:2px solid var(--ink); border-bottom:non
       <h2 class="display-md">What happens to the <em>leads</em></h2>
       <div class="tbl-scroll">
         <table>
-          <thead><tr><th>Campaign</th><th class="num">CRM leads</th><th class="num">Converted</th><th class="num">Still open</th><th class="num">Rejected</th><th class="num">Reject rate</th><th>Main rejection reason</th></tr></thead>
+          <thead><tr><th>Campaign</th><th class="num">CRM leads</th><th class="num">Converted</th><th class="num">Still open</th><th class="num">Rejected</th><th class="num">Reject rate</th><th class="num">Not valid</th><th>Main rejection reason</th></tr></thead>
           <tbody id="t-qual"></tbody>
         </table>
       </div>
-      <p class="note">Window: <span id="qwin"></span>. Lead status as of the latest Salesforce leads export.</p>
+      <p class="note">Window: <span id="qwin"></span>. Lead status as of the latest Salesforce leads export. Not valid = leads sales rejected with the reason "Not valid" (spam and invalid submissions), the same rule as the agreed qualified-lead definition. Since Nov 30 both PMax campaigns tag their leads the same way (B2B_Remarketing), so CRM leads from PMax prospecting are counted under PMax retargeting.</p>
     </section>
 
     <section class="block avoid-break">
@@ -366,7 +367,7 @@ tr.total td{ font-weight:700; border-top:2px solid var(--ink); border-bottom:non
 
   </main>
 
-  <footer class="src">© Noetic Creative · Google Ads and Meta via AgencyAnalytics (daily) · Salesforce Noetic Leads report as of 2026-11-29 · Salesforce NYC Opportunity source as of 2026-11-30 · Deals matched to leads by contact name, leads matched to campaigns by UTM</footer>
+  <footer class="src">© Noetic Creative · Google Ads and Meta via AgencyAnalytics (daily) · Salesforce Noetic Leads report as of 2026-12-06 · Salesforce NYC Opportunity source as of 2026-12-07 · Deals matched to leads by contact name, leads matched to campaigns by UTM</footer>
   </div>
 
   <div class="tab-panel" id="snap-nov" role="tabpanel" aria-labelledby="t-nov" hidden>
