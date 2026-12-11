@@ -1474,6 +1474,224 @@
       .site-header { padding: 0 20px; }
       .site-header img { width: auto; height: 31px; object-position: 0 50%; }
     }
+  
+    /* ===== v13 (11 Dec): mobile = functional. No entrance motion, thumb-zone actions, insight before Continue ===== */
+    .q-back-m, .m-cta-bar, .d-cta { display: none; }
+    /* pages, not one long scroll, at every width: html[data-mscreen] is set by the script */
+    html[data-mscreen="hero"] :is(#entry, #diagnostic, #results) { display: none; }
+    html[data-mscreen="entry"] :is(#hero, #diagnostic, #results) { display: none; }
+    html[data-mscreen="quiz"] :is(#hero, #entry, #results, .legal, .site-foot) { display: none; }
+    html[data-mscreen="results"] :is(#hero, #entry, #diagnostic) { display: none; }
+    @media (min-width: 901px) {
+      html[data-mscreen] .entry { min-height: 100svh; padding-top: calc(var(--nav) + clamp(40px, 7vh, 90px)); }
+      html[data-mscreen] .diagnostic { min-height: 100svh; padding-top: var(--nav); }
+
+      /* hero: a wider copy column that carries the page; the photo keeps the left */
+      .hero-inner { grid-template-columns: minmax(0, 1fr) minmax(480px, 46%); }
+      .kv-tiles { display: none; }
+      .kv-panel { padding: clamp(32px, 5vh, 72px) clamp(40px, 4.4vw, 92px); }
+      .hero .kicker { margin-bottom: clamp(14px, 2vh, 24px); }
+      .hero-title { font-size: clamp(42px, 3.5vw, 70px); line-height: 1.0; }
+      .hero-sub { max-width: 32em; margin-top: clamp(14px, 2vh, 24px); font-size: clamp(17px, 1.22vw, 22px); line-height: 1.5; color: rgba(10,10,10,.8); }
+      .hero-gets { gap: 10px; margin-top: clamp(18px, 2.6vh, 30px); }
+      .hero-gets li {
+        align-items: center; gap: 14px; padding: 13px 18px; font-size: clamp(15.5px, 1.1vw, 19px);
+        background: rgba(255,255,255,.58); border: 1px solid rgba(255,255,255,.85); border-radius: 16px;
+        box-shadow: 0 10px 24px -18px rgba(143,51,52,.5);
+      }
+      .hero-gets li svg { width: 22px; height: 22px; margin: 0; }
+      .hero-cta { margin-top: clamp(22px, 3.2vh, 38px); min-height: 68px; padding: 17px 30px 17px 38px; font-size: clamp(17px, 1.25vw, 21px); }
+      .hero-micro { margin-top: clamp(12px, 1.6vh, 18px); }
+      .kv-logo { margin-top: clamp(20px, 3vh, 36px); }
+
+      /* results: the specialist CTA rides on the photo column, in view while the report is read */
+      .bench-right .d-cta {
+        display: flex; flex-direction: column; gap: 14px; position: absolute; z-index: 4;
+        left: clamp(22px, 2.6vw, 44px); right: clamp(22px, 2.6vw, 44px); bottom: clamp(22px, 4vh, 44px);
+        padding: clamp(18px, 2vw, 26px); border-radius: 22px; color: white;
+        background: rgba(11,11,11,.74); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      }
+      .d-cta .kicker { justify-content: flex-start; margin: 0; color: var(--rose-200); }
+      .d-cta .pill-button { width: 100%; justify-content: space-between; color: var(--ink); background: var(--rose-100); border-color: var(--rose-100); }
+      .d-cta .pill-button:disabled { opacity: .45; }
+      .d-cta-note { margin: 0; font-family: var(--serif); font-size: 17px; line-height: 1.4; }
+      .d-cta-note[hidden] { display: none; }
+    }
+    /* short laptop screens: the same column, tighter */
+    @media (min-width: 901px) and (max-height: 860px) {
+      .hero-title { font-size: clamp(36px, 3.1vw, 56px); }
+      .hero-gets li { padding: 10px 16px; font-size: 15px; }
+      .hero-sub { font-size: 16px; }
+      .hero-cta { min-height: 60px; }
+      .kv-logo { display: none; }
+    }
+    @media (max-width: 900px) {
+      /* motion: everything lands in its final state; only quick state feedback remains */
+      *, *::before, *::after {
+        animation: none !important;
+        transition-duration: .15s !important; transition-delay: 0s !important;
+      }
+      /* what the entrance animations used to end on */
+      .hero-sub, .hero-stats, .hero-line, .hero-cta, .hero-micro, .kv-logo, .kv-star, .hero-gets, .kv-tiles li { opacity: 1; transform: none; }
+      .kv-main img { opacity: 1; transform: none; }
+      .socket .spark { opacity: 1; }
+      .loader-line { display: none; }
+      .choice.selected .choice-check svg path, .tile.selected .tile-check svg path,
+      .check-item.selected .ci-box svg path, .optin.is-on .optin-box svg path { stroke-dashoffset: 0; }
+      /* panels and insights switch at once: the layout is final the moment you answer */
+      .panel, .panel.active, .insight, .insight.is-on { transition: none !important; }
+      .lines .line > span, .socket .plug, [data-scroll-parallax] { transform: none !important; }
+      .mark::before { transform: scaleX(1) !important; }
+      .rrow::before { transform: scaleY(1) !important; }
+      .reveal { opacity: 1; translate: none; filter: none; }
+      .entry-orbit { display: none; }
+      /* touch has no hover: no sweeps, lifts or nudges left behind after a tap */
+      .pill-button::before, .next-button::before, .choice::after { display: none; }
+      .pill-button:hover, .pill-button:focus-visible { transform: none; box-shadow: none; color: white; }
+      .pill-button.on-dark:hover, .pill-button.on-dark:focus-visible { color: var(--ink); }
+      .pill-button:hover .arrow, .pill-button:focus-visible .arrow { transform: none; }
+      .pill-button:focus-visible, .next-button:focus-visible, .q-back-m:focus-visible { outline: 2px solid var(--rose-400); outline-offset: 3px; }
+      .next-button:not(:disabled):hover, .next-button:not(:disabled):focus-visible { transform: none; }
+      .tile:hover, .tile:focus-visible { transform: none; box-shadow: none; }
+      .check-item:hover, .check-item:focus-visible { padding-left: 4px; }
+      .rrow:hover, .optin:hover, .kv-tiles li:hover { transform: none; box-shadow: none; }
+      html { scroll-padding-top: var(--nav); }
+
+      /* hero, one screen that sells: headline on the photo, what you get, the button under your thumb */
+      .kv { position: relative; height: max(290px, 44svh); max-height: 440px; min-height: 0; }
+      .kv::after {
+        content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+        background: linear-gradient(180deg, rgba(11,11,11,.42) 0, rgba(11,11,11,0) 22%, rgba(11,11,11,0) 32%, rgba(11,11,11,.6) 60%, rgba(11,11,11,.86) 100%);
+      }
+      .kv-star, .kv-tiles { display: none; }
+      .m-hero-over { position: absolute; z-index: 3; left: 22px; right: 22px; bottom: 20px; color: white; }
+      .m-hero-over .kicker { margin: 0 0 10px; color: var(--rose-200); font-size: 10.5px; letter-spacing: .16em; }
+      .m-hero-over .hero-title { color: white; font-size: clamp(31px, 8.6vw, 42px); line-height: 1.02; }
+      .m-hero-over .hero-title em { color: var(--rose-200); }
+      .kv .kv-logo { position: absolute; z-index: 3; top: 16px; left: 22px; width: 118px; margin: 0; }
+      .kv-panel { height: auto; justify-content: flex-start; padding: 20px 22px 18px; }
+      .kv-panel::after { display: none; }
+      .hero-sub { order: 1; margin: 0; font-size: 16px; line-height: 1.45; color: rgba(10,10,10,.82); }
+      .hero-gets { order: 2; display: grid; gap: 10px; margin: 16px 0 0; }
+      .hero-gets li { font-size: 15px; line-height: 1.35; }
+      .hero-micro { order: 3; margin: 18px 0 10px; font-size: 12.5px; letter-spacing: .04em; color: rgba(10,10,10,.62); }
+      .hero-cta { order: 4; margin: 0; min-height: 60px; box-shadow: 0 14px 30px -14px rgba(10,10,10,.55); }
+
+      /* start screen: left-aligned reading, one column of actions */
+      .entry { padding: 48px 22px 56px; text-align: left; place-items: stretch; }
+      .entry-inner { align-items: stretch; }
+      .entry .kicker { justify-content: flex-start; }
+      .entry h2 { font-size: clamp(30px, 8.2vw, 40px); line-height: 1.05; }
+      .entry-sub { margin-top: 16px; font-size: 17px; line-height: 1.5; max-width: none; }
+      .entry-gets { flex-direction: column; justify-content: flex-start; gap: 8px; margin-top: 20px; font-size: 15px; }
+      .entry-trust { margin: 24px 0 10px; font-size: 13px; }
+      .entry-pill { align-self: flex-start; margin-bottom: 16px; }
+      .consent { width: 100%; margin-bottom: 14px; }
+      .optin.consent-check { padding: 14px 16px; font-size: 14.5px; line-height: 1.4; }
+      .entry .pill-button { width: 100%; justify-content: space-between; padding-left: 26px; }
+      .entry-legal { margin-top: 28px; }
+
+      /* one slim sticky bar: question count + benchmark progress (the sideways timeline is gone) */
+      .quiz-rail { display: none; }
+      .live-strip { top: var(--nav); padding: 10px 20px 0; overflow: visible; }
+      .live-strip .live-card { display: block; min-width: 0; }
+      .live-strip .live-head { flex-direction: row; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 9px; padding: 0; border: 0; }
+      .live-strip .step-count { margin-right: auto; color: var(--ink); font-size: 11px; letter-spacing: .14em; }
+      .live-strip .live-head p { display: none; }
+      .live-strip .live-pct::after { content: " built"; font-family: var(--sans); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--rose-600); }
+      .live-strip .live-pct { font-size: 17px; }
+      .live-strip .live-meter { display: block; height: 3px; margin: 0 -20px; border-radius: 0; }
+      .live-strip .live-rows { display: none; }
+
+      /* a question starts at the top of the screen, not floating mid-way */
+      .panel { place-items: start stretch; align-content: start; min-height: calc(100svh - var(--nav) - 42px); padding: 22px 20px 0; }
+      .q-layout { display: flex; flex-direction: column; gap: 0; width: 100%; min-height: calc(100svh - var(--nav) - 46px - 22px); }
+      .q-main { display: contents; }
+      .q-copy { margin-bottom: 18px; }
+      .q-num { margin-bottom: 12px; font-size: 11px; }
+      .q-num::before { width: 22px; }
+      .q-copy .q-note { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); }
+      /* the insight follows the answers, before the button */
+      .q-side { order: 1; margin-top: 16px; }
+      .q-side .insight-card { padding: 20px 18px; border-radius: 18px; }
+      .q-side .insight-star { width: 56px; }
+
+      /* thumb zone: Back + Continue pinned to the bottom of the screen */
+      .q-actions {
+        order: 2; position: sticky; bottom: 0; z-index: 6; flex-wrap: nowrap; gap: 10px;
+        margin: auto -20px 0; padding: 22px 20px 14px;
+        background: linear-gradient(180deg, rgba(255,245,243,0) 0, #fff5f3 20px);
+      }
+      [data-panel="exit"] .q-actions { flex-wrap: wrap; }
+      .q-actions .next-button { flex: 1 1 auto; width: auto; min-height: 56px; }
+      .next-button:disabled { opacity: .3; }
+      .q-back-m {
+        display: grid; place-items: center; flex: 0 0 56px; width: 56px; height: 56px; padding: 0;
+        color: var(--ink); background: white; border: 1px solid rgba(10,10,10,.16); border-radius: 50%; cursor: pointer;
+      }
+      .q-back-m svg { width: 16px; height: 12px; }
+
+      /* ---- phone pages (switching itself is in the all-widths block below) ---- */
+      html[data-mscreen] .entry { min-height: 100svh; padding-top: calc(var(--nav) + 36px); }
+      html[data-mscreen] .diagnostic { min-height: 100svh; padding-top: var(--nav); }
+      /* a question page asks; Continue turns it into its insight page */
+      html[data-mscreen] .q-panel:not(.m-reveal) .q-side { display: none; }
+      html[data-mscreen] .q-panel.m-reveal :is(.q-copy h2, .q-hint, .q-copy .q-note, .field-stack, .zip-err, .tile-grid, .checklist, .choice-list, .other-field) { display: none; }
+      html[data-mscreen] .q-panel.m-reveal .q-copy { margin-bottom: 6px; }
+      html[data-mscreen] .q-panel.m-reveal .q-side { margin-top: 0; }
+      /* results: six headlines, tap one for its detail */
+      html[data-mscreen] .rrow { cursor: pointer; }
+      html[data-mscreen] .rrow .rrow-body { display: none; }
+      html[data-mscreen] .rrow.is-open .rrow-body { display: block; }
+      html[data-mscreen] .rrow h3.rrow-headline { position: relative; margin-bottom: 0; padding-right: 30px; }
+      html[data-mscreen] .rrow.is-open h3.rrow-headline { margin-bottom: 14px; }
+      html[data-mscreen] .rrow h3.rrow-headline::after {
+        content: "+"; position: absolute; right: 0; top: -2px;
+        font-family: var(--serif); font-size: 28px; line-height: 1; color: #8f3334;
+      }
+      html[data-mscreen] .rrow.is-open h3.rrow-headline::after { content: "\2013"; }
+      html[data-mscreen] .bench-right { min-height: 0; height: 240px; }
+      html[data-mscreen] .rrow .rrow-ico-svg { width: 36px; }
+      html[data-mscreen] .rrow .rrow-ico-svg svg { width: 18px; height: 18px; }
+      html[data-mscreen] .rrow h3.rrow-headline { margin-top: 8px; font-size: 21px; line-height: 1.2; }
+      html[data-mscreen] .rows { gap: 10px; }
+      /* the specialist CTA stays under the thumb on the results page until the real one is on screen */
+      html[data-mscreen="results"] .m-cta-bar:not(.is-off) {
+        display: block; position: fixed; z-index: 50; left: 0; right: 0; bottom: 0;
+        padding: 22px 20px 16px; background: linear-gradient(180deg, rgba(255,245,243,0) 0, #fff5f3 26px);
+      }
+      .m-cta-bar .pill-button { width: 100%; justify-content: space-between; padding-left: 26px; min-height: 58px; }
+      html[data-mscreen="results"] .bench-left { padding-bottom: 96px; }
+
+      /* inputs: 16px so phones don't zoom in on focus */
+      .field select, .field input { font-size: 16px; min-height: 64px; }
+      .zip-row { display: flex; gap: 10px; }
+      .zip-row > .field { flex: 1 1 auto; min-width: 0; }
+      .zip-state { flex: 0 0 auto; min-height: 0; border-radius: 13px; padding: 0 16px; font-size: 17px; }
+      .zip-state:not(.is-on) { display: none; }
+
+      /* Q2 tiles: compact rows, so the insight is close to the answers */
+      .tile-grid { gap: 8px; }
+      .tile { min-height: 60px; flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; padding: 10px 34px 10px 12px; }
+      .tile-ico { width: 24px; height: 24px; flex: 0 0 auto; }
+      .tile-txt { padding-right: 0; font-size: 13.5px; }
+      .tile-check { top: 50%; bottom: auto; translate: 0 -50%; }
+      .tile.is-none { min-height: 52px; }
+      /* Q3 checklist: tighter rows */
+      .check-item { padding: 13px 4px; font-size: 16px; }
+
+      /* contact */
+      .gate-preview { padding: 14px 16px; }
+      .gate-preview li { font-size: 13.5px; }
+
+      /* results */
+      .bench-left { padding: calc(var(--nav) + 26px) 20px 40px; }
+      .bench-right { min-height: 44svh; }
+      .rrow h3.rrow-headline { font-size: clamp(22px, 6vw, 28px); }
+      .closer { min-height: 0; padding: 64px 22px 72px; }
+      .closer .pill-button { width: 100%; justify-content: space-between; padding-left: 26px; }
+      .socket { margin-bottom: 26px; }
+    }
   </style>
   <script defer data-domain="proposals.noetic.io" src="https://plausible.io/js/script.js"></script>
 </head>
@@ -2046,6 +2264,13 @@ function stateFromZip(zip) {
     (() => {
       'use strict';
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      /* 11 Dec: phones get pages (one step per screen), no parallax, no staggered reveals */
+      const mqMobile = window.matchMedia('(max-width: 900px)');
+      const calm = () => reduced || mqMobile.matches;
+      const paged = true;            /* every width steps through pages */
+      const phone = mqMobile.matches; /* phones also get insight pages, the thumb bar and the photo hero */
+      const jumpTop = () => { const de = document.documentElement, b = de.style.scrollBehavior; de.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); de.style.scrollBehavior = b; };
+      function setScreen(name) { document.documentElement.dataset.mscreen = name; jumpTop(); }
       const $  = (s, r = document) => r.querySelector(s);
       const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -2054,7 +2279,7 @@ function stateFromZip(zip) {
       const scrollItems = $$('[data-scroll-parallax]');
       let rafPending = false;
       function parallaxScroll() {
-        if (reduced) return;
+        if (calm()) return;
         const vh = window.innerHeight;
         scrollItems.forEach((el) => {
           const r = el.getBoundingClientRect();
@@ -2242,7 +2467,7 @@ function stateFromZip(zip) {
         if (next) setReady(next, false);
       }
       function keepInView(box) {
-        if (reduced || window.innerWidth > 1240) return;
+        if (reduced || phone || window.innerWidth > 1240) return;
         setTimeout(() => {
           const panel = box.closest('.panel');
           const acts = panel && panel.querySelector('.q-actions');
@@ -2269,6 +2494,8 @@ function stateFromZip(zip) {
       /* offsetTop ignores the entry translate, so a panel is framed where it lands, not where it starts */
       function docTop(el) { let y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
       function framePanel(panel) {
+        /* a page starts at its top, on the question (not on a previous reveal) */
+        if (paged) { panel.classList.remove('m-reveal'); jumpTop(); return; }
         const nav = siteHeader ? siteHeader.getBoundingClientRect().height : 0;
         const strip = $('[data-live-strip]');
         const railH = (quizRail ? quizRail.getBoundingClientRect().height : 0) + (strip ? strip.getBoundingClientRect().height : 0);
@@ -2486,6 +2713,8 @@ function stateFromZip(zip) {
             field.classList.add('is-set');
             zipState.textContent = STATES[key].n; zipState.classList.add('is-on');
             showStateInsight(key);
+            /* phone: close the keyboard so Continue is in reach */
+            if (mqMobile.matches) zipInput.blur();
           } else {
             answers.stateKey = ''; answers.state = '';
             field.classList.remove('is-set'); zipState.classList.remove('is-on');
@@ -2611,7 +2840,7 @@ function stateFromZip(zip) {
           const from = btn.closest('.panel').dataset.panel;
           const to = nextOf(from);
           trail.push(from);
-          if (!to) { showPanel('loading'); setTimeout(() => { buildResults(); revealResults(); }, reduced ? 200 : 1600); return; }
+          if (!to) { showPanel('loading'); setTimeout(() => { buildResults(); revealResults(); }, calm() ? 400 : 1600); return; }
           showPanel(to);
         });
       });
@@ -2646,7 +2875,7 @@ function stateFromZip(zip) {
         ];
         const wrap = $('[data-result-rows]');
         wrap.innerHTML = rows.join('');
-        $$('.rrow', wrap).forEach((el, i) => setTimeout(() => el.classList.add('is-visible'), reduced ? 0 : 120 + i * 110));
+        $$('.rrow', wrap).forEach((el, i) => setTimeout(() => el.classList.add('is-visible'), calm() ? 0 : 120 + i * 110));
         setLive('results', 'Ready', true);
       }
 
@@ -2670,7 +2899,118 @@ function stateFromZip(zip) {
       });
       function revealResults() {
         const results = $('#results'); results.classList.add('is-on');
+        if (paged) { setScreen('results'); history.replaceState({ m: 'results', i: history.state && history.state.i }, ''); return; }
         setTimeout(() => { const nav = siteHeader ? siteHeader.getBoundingClientRect().height : 0; scrollPageTo(results.getBoundingClientRect().top + window.scrollY - nav); }, 60);
+      }
+
+      /* ---------- pages (all widths) + phone thumb-zone controls ---------- */
+      if (paged) {
+        const root = document.documentElement;
+        /* phone hero: headline and logo go onto the photo (the photo stops being aria-hidden; its image stays alt="") */
+        const kv = phone && $('.hero .kv');
+        if (kv) {
+          kv.removeAttribute('aria-hidden');
+          $$('.kv-star', kv).forEach((st) => st.setAttribute('aria-hidden', 'true'));
+          const over = document.createElement('div'); over.className = 'm-hero-over';
+          over.append($('.hero .kicker'), $('.hero-title'));
+          kv.append(over);
+          const logo = $('.kv-logo'); if (logo) kv.append(logo);
+        }
+        /* Back sits next to Continue. It is the browser's Back, so the phone's own back button does the same */
+        if (phone) $$('.q-panel').forEach((panel) => {
+          const acts = panel.querySelector('.q-actions');
+          if (!acts || panel.dataset.panel === 'exit') return;
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'q-back-m'; b.setAttribute('aria-label', 'Back');
+          b.innerHTML = backBtn.querySelector('svg').outerHTML;
+          b.addEventListener('click', () => history.back());
+          acts.prepend(b);
+        });
+        /* "Select all that apply" belongs with the question, not in the bottom bar */
+        if (phone) {
+          $$('.q-actions > .q-note').forEach((n) => {
+            if (n.querySelector('.link-back')) return;
+            const copy = n.closest('.panel').querySelector('.q-copy');
+            if (copy) copy.appendChild(n);
+          });
+          const head = $('.live-strip .live-head');
+          if (head) head.prepend(stepCount);
+        }
+
+        /* every step is a history entry with an index, so Back steps back and Forward is ignored */
+        let step = 0, swallow = false;
+        const push = (name) => history.pushState({ m: name, i: ++step }, '');
+        history.replaceState({ m: 'hero', i: 0 }, '');
+        setScreen('hero');
+        const go = (name) => { setScreen(name); push(name); };
+        $('.hero-cta').addEventListener('click', (e) => { e.preventDefault(); go('entry'); });
+        /* capture runs before the quiz's own handlers on the same button */
+        startBtn.addEventListener('click', () => {
+          if (startBtn.disabled) return;
+          root.dataset.mscreen = 'quiz'; push('quiz');
+        }, true);
+        $$('[data-next]').forEach((btn) => btn.addEventListener('click', (e) => {
+          if (btn.disabled) return;
+          const panel = btn.closest('.panel');
+          const box = panel.querySelector('[data-insight]');
+          push('quiz');
+          if (phone && box && box.classList.contains('is-on') && !panel.classList.contains('m-reveal')) {
+            /* first Continue opens this answer's insight page; the next one moves on */
+            e.stopImmediatePropagation();
+            panel.classList.add('m-reveal'); jumpTop();
+          }
+        }, true));
+        $('[data-exit-back]').addEventListener('click', (e) => { e.stopImmediatePropagation(); history.back(); }, true);
+        /* the desktop rail's Back is the browser's Back too */
+        backBtn.addEventListener('click', (e) => { e.stopImmediatePropagation(); history.back(); }, true);
+        window.addEventListener('popstate', (e) => {
+          const i = e.state && typeof e.state.i === 'number' ? e.state.i : 0;
+          if (swallow) { swallow = false; step = i; return; }
+          if (i > step) { swallow = true; history.back(); return; }
+          step = i;
+          const scr = root.dataset.mscreen;
+          if (scr === 'entry' || scr === 'results') { setScreen('hero'); return; }
+          if (scr !== 'quiz' || current === 'loading') return;
+          const panel = panelOf(current);
+          if (panel.classList.contains('m-reveal')) { panel.classList.remove('m-reveal'); jumpTop(); return; }
+          const prev = trail.pop();
+          if (!prev) { setScreen('entry'); return; }
+          showPanel(prev);
+          /* stepping back lands on the page you came from: the previous answer's insight */
+          const pp = panelOf(prev), pb = pp.querySelector('[data-insight]');
+          if (phone && pb && pb.classList.contains('is-on')) pp.classList.add('m-reveal');
+        });
+        /* results: the specialist CTA pinned to the thumb zone; it steps aside when the closer's own button shows */
+        if (!phone) {
+          /* desktop results: the specialist CTA on the photo column (that column stops being aria-hidden; the photo stays hidden) */
+          const right = $('.bench-right');
+          if (right) {
+            right.removeAttribute('aria-hidden');
+            const card = document.createElement('div'); card.className = 'd-cta';
+            const kick = $('.closer-label').cloneNode(true);
+            const b = document.createElement('button'); b.type = 'button'; b.className = 'pill-button'; b.innerHTML = specialist.innerHTML;
+            const msg = document.createElement('p'); msg.className = 'd-cta-note'; msg.hidden = true;
+            b.addEventListener('click', () => specialist.click());
+            specialist.addEventListener('click', () => { b.disabled = true; msg.textContent = note.textContent; msg.hidden = false; });
+            card.append(kick, b, msg); right.append(card);
+          }
+        }
+        if (phone) {
+        const ctaBar = document.createElement('div'); ctaBar.className = 'm-cta-bar';
+        const ctaBtn = document.createElement('button'); ctaBtn.type = 'button'; ctaBtn.className = 'pill-button';
+        ctaBtn.innerHTML = specialist.innerHTML;
+        ctaBtn.addEventListener('click', () => { specialist.click(); specialist.scrollIntoView({ block: 'center' }); ctaBar.classList.add('is-off'); });
+        ctaBar.append(ctaBtn); $('#results').append(ctaBar);
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver((en) => en.forEach((x) => ctaBar.classList.toggle('is-off', x.isIntersecting || specialist.disabled)))
+            .observe($('.closer'));
+        }
+        /* results: tap a headline for its detail */
+        $('[data-result-rows]').addEventListener('click', (e) => {
+          if (e.target.closest('a')) return;
+          const r = e.target.closest('.rrow'); if (r) r.classList.toggle('is-open');
+        });
+        }
       }
 
       setRail('q1');
