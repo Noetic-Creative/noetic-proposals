@@ -1476,15 +1476,44 @@
     }
   
     /* ===== v13 (11 Dec): mobile = functional. No entrance motion, thumb-zone actions, insight before Continue ===== */
-    .q-back-m, .m-cta-bar, .d-cta { display: none; }
+    .m-cta-bar, .d-cta { display: none; }
+    /* every width: Back sits next to Continue; ZIP only once the role is picked, at full width */
+    .q-back-m {
+      display: grid; place-items: center; flex: 0 0 56px; width: 56px; height: 56px; padding: 0;
+      color: var(--ink); background: white; border: 1px solid rgba(10,10,10,.16); border-radius: 50%; cursor: pointer;
+      transition: border-color .3s var(--ease), background .3s var(--ease);
+    }
+    .q-back-m:hover { border-color: var(--ink); }
+    .q-back-m svg { width: 16px; height: 12px; }
+    .zip-row[hidden] { display: none; }
+    .zip-row { display: flex; gap: 12px; }
+    .zip-row > .field { flex: 1 1 auto; min-width: 0; }
+    .zip-state { flex: 0 0 auto; }
+    .zip-state:not(.is-on) { display: none; }
+    .q-copy .q-note { margin: 12px 0 0; color: var(--muted); font-size: 13.5px; letter-spacing: .03em; }
     /* pages, not one long scroll, at every width: html[data-mscreen] is set by the script */
     html[data-mscreen="hero"] :is(#entry, #diagnostic, #results) { display: none; }
     html[data-mscreen="entry"] :is(#hero, #diagnostic, #results) { display: none; }
     html[data-mscreen="quiz"] :is(#hero, #entry, #results, .legal, .site-foot) { display: none; }
     html[data-mscreen="results"] :is(#hero, #entry, #diagnostic) { display: none; }
+    /* disclaimer + footer: one centred column, and on the intro page they stay on the dark ground */
+    .legal, .site-foot { --col: 880px; padding-inline: max(clamp(20px, 5vw, 80px), calc((100% - var(--col)) / 2)); }
+    .legal p { max-width: none; }
+    html[data-mscreen="entry"] :is(.legal, .site-foot) { --col: 720px; }
+    html[data-mscreen="entry"] .legal { background: #0b0b0b; border-top: 1px solid rgba(255,255,255,.1); color: rgba(255,255,255,.5); }
+    html[data-mscreen="entry"] :is(.legal-pb, .legal-head) { color: rgba(255,255,255,.78); }
     @media (min-width: 901px) {
-      html[data-mscreen] .entry { min-height: 100svh; padding-top: calc(var(--nav) + clamp(40px, 7vh, 90px)); }
+      html[data-mscreen] .entry { min-height: 0; padding-top: calc(var(--nav) + clamp(40px, 7vh, 90px)); padding-bottom: clamp(48px, 7vh, 84px); }
       html[data-mscreen] .diagnostic { min-height: 100svh; padding-top: var(--nav); }
+      /* desktop quiz: one bar (the timeline), the question from the top, Back + Continue together under the answers */
+      .quiz-rail { display: none; }
+      .live-strip { top: var(--nav); }
+      .panel { place-items: start center; min-height: calc(100svh - var(--nav) - 70px); padding-top: clamp(30px, 5vh, 60px); }
+      .q-layout { align-items: start; }
+      .q-side { top: calc(var(--nav) + 70px + 24px); min-height: 0; }
+      .q-actions { justify-content: flex-start; gap: 12px; margin-top: clamp(22px, 3vh, 32px); }
+      .q-actions .next-button { min-width: 220px; min-height: 56px; }
+      [data-panel="exit"] .q-actions { flex-wrap: wrap; }
 
       /* hero: a wider copy column that carries the page; the photo keeps the left */
       .hero-inner { grid-template-columns: minmax(0, 1fr) minmax(480px, 46%); }
@@ -2917,7 +2946,7 @@ function stateFromZip(zip) {
           const logo = $('.kv-logo'); if (logo) kv.append(logo);
         }
         /* Back sits next to Continue. It is the browser's Back, so the phone's own back button does the same */
-        if (phone) $$('.q-panel').forEach((panel) => {
+        $$('.q-panel').forEach((panel) => {
           const acts = panel.querySelector('.q-actions');
           if (!acts || panel.dataset.panel === 'exit') return;
           const b = document.createElement('button');
@@ -2927,15 +2956,12 @@ function stateFromZip(zip) {
           acts.prepend(b);
         });
         /* "Select all that apply" belongs with the question, not in the bottom bar */
-        if (phone) {
-          $$('.q-actions > .q-note').forEach((n) => {
-            if (n.querySelector('.link-back')) return;
-            const copy = n.closest('.panel').querySelector('.q-copy');
-            if (copy) copy.appendChild(n);
-          });
-          const head = $('.live-strip .live-head');
-          if (head) head.prepend(stepCount);
-        }
+        $$('.q-actions > .q-note').forEach((n) => {
+          if (n.querySelector('.link-back')) return;
+          const copy = n.closest('.panel').querySelector('.q-copy');
+          if (copy) copy.appendChild(n);
+        });
+        if (phone) { const head = $('.live-strip .live-head'); if (head) head.prepend(stepCount); }
 
         /* every step is a history entry with an index, so Back steps back and Forward is ignored */
         let step = 0, swallow = false;
