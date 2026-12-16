@@ -6,9 +6,6 @@
    no shadows on UI. Pod colours appear only inside the OxyPod experience.
    ========================================================================== */
 
-@font-face{font-family:'Codec Cold';font-weight:400;font-display:swap;src:url('fonts/CodecCold-News.ttf') format('truetype')}
-@font-face{font-family:'Codec Cold';font-weight:700;font-display:swap;src:url('fonts/CodecCold-Bold.ttf') format('truetype')}
-@font-face{font-family:'Codec Cold';font-weight:800;font-display:swap;src:url('fonts/CodecCold-ExtraBold.ttf') format('truetype')}
 
 :root{
   --ink:#000;

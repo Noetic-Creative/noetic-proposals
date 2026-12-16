@@ -249,7 +249,7 @@
       .to($$('.hero .w > span'), { y: 0, duration: 1.2, ease: 'expo.out', stagger: .05 }, .3)
       .to($$('.hero [data-fade]'), { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: .1 }, .65)
       .from('.marquee', { yPercent: 100, duration: 1, ease: 'expo.out' }, .9)
-      .from('.qbtn', { opacity: 0, y: 30, duration: .9, ease: 'expo.out', stagger: .06 }, 1.1);
+      .from('.quick a', { opacity: 0, y: 30, duration: .9, ease: 'expo.out', stagger: .06 }, 1.1);
     // Pointer parallax on the hero visual
     if (fine) {
       const layers = $$('[data-hero-vis] [data-depth]');
@@ -332,7 +332,7 @@
     }
     let acc = 0;
     function loop() {
-      if (!on) return;
+      if (!on || !W) return;
       ctx.clearRect(0, 0, W, H);
       const rate = [3, 1.1, 1.5][stage] * (P > .08 && P < .97 ? 1 : .25) * (desktop() ? 1 : .5);
       acc += rate; while (acc > 1) { spawn(); acc--; }
@@ -472,15 +472,14 @@
       <span class="res__goal">${p.goal}</span>
       <p class="res__line">${p.line}</p>
       <p class="res__ingk">Key ingredients</p>
-      <ul class="chips">${p.ing.map(x => `<li>${x}</li>`).join('')}</ul>
-      <p class="res__note">Every Geneo™ treatment is personalized by your provider, in the room, to your skin that day.</p>`;
+      <p class="res__ing">${p.ing.join(', ')}</p>`;
 
     function renderExplore() {
       const p = PODS[cur];
       vE.innerHTML = podCard(p, `Treatment ${String(cur + 1).padStart(2, '0')} / ${String(PODS.length).padStart(2, '0')}`) + `
         <div class="res__actions">
-          <a class="btn btn--solid" href="#contact">Get in Touch ${arrow}</a>
-          <a class="link" href="${learnUrl(p.id)}" target="_blank" rel="noopener">Learn More</a>
+          <a class="btn btn--solid" href="#contact">Get in touch ${arrow}</a>
+          <a class="link" href="${learnUrl(p.id)}" target="_blank" rel="noopener">Learn more</a>
         </div>`;
       vE.classList.remove('is-on'); void vE.offsetWidth; vE.classList.add('is-on');
     }
@@ -495,7 +494,7 @@
         <div class="q__opts ${s.one ? 'q__opts--1' : ''}">${s.opts.map((o, k) => `
           <button type="button" class="opt" data-k="${k}" aria-pressed="${quiz.a[quiz.i] === k}" ${o.pod ? `style="--c:${PODS[byId[o.pod]].c}"` : ''}>
             ${o.pod ? '<i></i>' : ''}<span>${o.label}</span></button>`).join('')}</div>
-        <div class="q__nav"><button type="button" class="q__back ${quiz.i ? 'is-on' : ''}">← Back</button></div>`;
+        <div class="q__nav"><button type="button" class="q__back ${quiz.i ? 'is-on' : ''}">Back</button></div>`;
       $$('.opt', vQ).forEach(b => {
         const o = s.opts[+b.dataset.k];
         if (o.pod) b.addEventListener('mouseenter', () => fine && show(o.pod));
@@ -525,8 +524,8 @@
       const p = PODS[byId[result]];
       vQ.innerHTML = podCard(p, 'Your match') + `
         <div class="res__actions">
-          <a class="btn btn--solid" href="#contact">Get in Touch ${arrow}</a>
-          <a class="link" href="${learnUrl(p.id)}" target="_blank" rel="noopener">Learn More</a>
+          <a class="btn btn--solid" href="#contact">Get in touch ${arrow}</a>
+          <a class="link" href="${learnUrl(p.id)}" target="_blank" rel="noopener">Learn more</a>
           <button type="button" class="link" id="retake">Retake</button>
         </div>`;
       vQ.classList.remove('is-on'); void vQ.offsetWidth; vQ.classList.add('is-on');
@@ -611,7 +610,7 @@
     };
     new IntersectionObserver(([en]) => { inView = en.isIntersecting; sync(); }).observe(media);
     if (!hasGsap) return;
-    $$('.estep').forEach((s, i) => ScrollTrigger.create({ trigger: s, start: 'top 60%', end: 'bottom 60%', onToggle: st => st.isActive && set(i) }));
+    $$('.estep').forEach((s, i) => ScrollTrigger.create({ trigger: s, start: 'top 60%', end: 'bottom 60%', onEnter: () => set(i), onEnterBack: () => set(i) }));
   })();
 
   /* ---------------------------------------------------------- lead forms */
