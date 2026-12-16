@@ -378,7 +378,19 @@
   // Muted loops only play while on screen; preload="none" keeps the hidden
   // (desktop vs phone) copies from ever downloading.
   const playIf = (v, on) => { if (reduce) return; if (on) v.play().catch(() => {}); else v.pause(); };
-  if (reduce) $$('video').forEach(v => { v.controls = true; });
+  // Review films: our own play button; the browser controls show only once playing
+  $$('.rev--video > video').forEach(v => {
+    const box = document.createElement('div'), b = document.createElement('button');
+    box.className = 'rev__film'; b.type = 'button'; b.className = 'rev__play'; b.setAttribute('aria-label', 'Play video');
+    b.innerHTML = '<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M5 2.5v17l14-8.5z"/></svg>';
+    v.before(box); box.append(v, b); v.controls = false;
+    b.addEventListener('click', () => {
+      $$('.rev--video video').forEach(o => { if (o !== v) o.pause(); });      // one voice at a time
+      v.controls = true; box.classList.add('is-playing'); v.play().catch(() => {});
+    });
+    v.addEventListener('ended', () => { v.controls = false; box.classList.remove('is-playing'); v.load(); });
+  });
+  if (reduce) $$('video').forEach(v => { if (!v.closest('.rev__film')) v.controls = true; });
   const vio = new IntersectionObserver(ens => ens.forEach(en => playIf(en.target, en.isIntersecting)), { threshold: .25 });
   $$('video[data-autoplay], .evid--m video').forEach(v => vio.observe(v));
   // Step 2 film: the chip under the playhead lights up
@@ -393,7 +405,7 @@
 
   /* --------------------------------------------------------------- finder */
   const finder = (() => {
-    const wheel = $('#wheel'), ring = $('#wheelRing'), core = $('#wheelCore'), nameEl = $('#wheelName');
+    const wheel = $('#wheel'), ring = $('#wheelRing'), core = $('#wheelCore'), rail = $('#rail'), panel = $('#panel');
     const sec = $('#finder'), vQ = $('#viewQuiz'), vE = $('#viewExplore'), tQ = $('#tabQuiz'), tE = $('#tabExplore');
     const step = 360 / PODS.length;
     let rot = 0, cur = 0, quiz = { i: 0, a: [] }, result = null;
@@ -404,21 +416,51 @@
       b.type = 'button'; b.className = 'pod'; b.style.setProperty('--c', p.c);
       b.style.transform = `rotate(${i * step}deg) translateY(-283%)`;
       b.setAttribute('aria-label', `Geneo ${p.name}`);
-      b.innerHTML = `<span class="pod__inner"><span class="pod__disc"></span><span class="pod__lbl">${p.name}</span></span>`;
+      b.innerHTML = `<span class="pod__inner"><img class="pod__img" src="assets/img/op-${p.id}-s.webp" width="200" height="200" alt="" loading="lazy" draggable="false"><span class="pod__lbl">${p.name}</span></span>`;
       b.addEventListener('click', () => { if (!dragMoved) { show(p.id); tab('explore'); } });
       ring.append(b); return b;
     });
     PODS.forEach((p, i) => {
-      const im = new Image(); im.src = `assets/img/pack-${p.id}.webp`; im.alt = ''; im.loading = 'lazy'; im.dataset.i = i;
+      const im = new Image(); im.loading = 'lazy'; im.src = `assets/img/op-${p.id}.webp`; im.alt = ''; im.width = im.height = 560; im.draggable = false; im.dataset.i = i;
       core.append(im);
     });
     const coreImgs = $$('img', core);
+
+    // Phones: the same nine pods as a native swipe row. Swiping picks the treatment;
+    // a tap on a neighbour brings it to the middle.
+    const railItems = PODS.map((p, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'rail__item'; b.setAttribute('aria-label', `Geneo ${p.name}`);
+      b.innerHTML = `<img src="assets/img/op-${p.id}.webp" width="560" height="560" alt="" loading="lazy" draggable="false">`;
+      b.addEventListener('click', () => show(i, false));
+      rail.append(b); return b;
+    });
+    const railX = i => railItems[i].offsetLeft + railItems[i].offsetWidth / 2 - rail.clientWidth / 2;
+    let railLock = 0, railRaf = 0;
+    const railTo = (i, smooth) => {
+      if (!rail.clientWidth) return;
+      railLock = performance.now() + (smooth ? 700 : 80);
+      rail.scrollTo({ left: railX(i), behavior: smooth && !reduce ? 'smooth' : 'instant' });
+    };
+    rail.addEventListener('scroll', () => {
+      if (railRaf) return;
+      railRaf = requestAnimationFrame(() => {
+        railRaf = 0;
+        if (performance.now() < railLock) return;
+        const mid = rail.scrollLeft + rail.clientWidth / 2;
+        let best = 0, bd = 1e9;
+        railItems.forEach((el, k) => { const d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = k; } });
+        if (best !== cur) show(best, false, 0, true);
+      });
+    }, { passive: true });
+    rail.addEventListener('pointerdown', () => { railLock = 0; });   // the finger always wins
+    addEventListener('resize', () => railTo(cur, false));
 
     function paint() {
       ring.style.rotate = `${rot}deg`;
       podEls.forEach((el, i) => { $('.pod__inner', el).style.rotate = `${-(i * step + rot)}deg`; });
     }
-    function show(id, toExplore = false, spins = 0) {
+    function show(id, toExplore = false, spins = 0, fromRail = false) {
       const i = typeof id === 'number' ? id : byId[id];
       cur = (i + PODS.length) % PODS.length;
       const target = -cur * step;
@@ -429,7 +471,8 @@
       podEls.forEach((el, k) => el.classList.toggle('is-on', k === cur));
       coreImgs.forEach((im, k) => im.classList.toggle('is-on', k === cur));
       const p = PODS[cur];
-      nameEl.textContent = `Geneo ${p.name}`;
+      railItems.forEach((el, k) => el.classList.toggle('is-on', k === cur));
+      if (!fromRail) railTo(cur, panel.dataset.view === 'explore');
       sec.style.setProperty('--pod', p.c); sec.style.setProperty('--pod-tint', p.t);
       if (toExplore) tab('explore'); else if (tE.getAttribute('aria-selected') === 'true') renderExplore();
     }
@@ -459,6 +502,8 @@
     function tab(which) {
       const q = which === 'quiz';
       tQ.setAttribute('aria-selected', q); tE.setAttribute('aria-selected', !q);
+      const was = panel.dataset.view; panel.dataset.view = which;
+      if (!q && was !== which) railTo(cur, false);
       vQ.classList.toggle('is-on', q); vE.classList.toggle('is-on', !q);
       if (!q) renderExplore(); else renderQuiz();
     }
@@ -468,7 +513,8 @@
     const arrow = '<svg class="arr" viewBox="0 0 18 10" fill="none" stroke="currentColor"><path d="M0 5h17M12.5.5 17 5l-4.5 4.5"/></svg>';
     const podCard = (p, k) => `
       <p class="res__k">${k}</p>
-      <h3 class="res__name"><i></i>Geneo ${p.name}</h3>
+      <img class="res__pod" src="assets/img/op-${p.id}.webp" width="560" height="560" alt="The Geneo ${p.name} OxyPod">
+      <h3 class="res__name">Geneo ${p.name}</h3>
       <span class="res__goal">${p.goal}</span>
       <p class="res__line">${p.line}</p>
       <p class="res__ingk">Key ingredients</p>
@@ -492,8 +538,8 @@
           <span class="q__dots">${QUIZ.map((_, k) => `<i class="${k <= quiz.i ? 'is-on' : ''}"></i>`).join('')}</span></div>
         <h3 class="q__title">${s.q}</h3>
         <div class="q__opts ${s.one ? 'q__opts--1' : ''}">${s.opts.map((o, k) => `
-          <button type="button" class="opt" data-k="${k}" aria-pressed="${quiz.a[quiz.i] === k}" ${o.pod ? `style="--c:${PODS[byId[o.pod]].c}"` : ''}>
-            ${o.pod ? '<i></i>' : ''}<span>${o.label}</span></button>`).join('')}</div>
+          <button type="button" class="opt" data-k="${k}" aria-pressed="${quiz.a[quiz.i] === k}" >
+            ${o.pod ? `<img src="assets/img/op-${o.pod}-s.webp" width="200" height="200" alt="">` : ''}<span>${o.label}</span></button>`).join('')}</div>
         <div class="q__nav"><button type="button" class="q__back ${quiz.i ? 'is-on' : ''}">Back</button></div>`;
       $$('.opt', vQ).forEach(b => {
         const o = s.opts[+b.dataset.k];
@@ -505,10 +551,18 @@
           setTimeout(() => {
             if (quiz.i < QUIZ.length - 1) { quiz.i++; vQ.classList.remove('is-on'); void vQ.offsetWidth; vQ.classList.add('is-on'); renderQuiz(); }
             else finish();
+            keepInView();
           }, 380);
         });
       });
-      $('.q__back', vQ).addEventListener('click', () => { quiz.i = Math.max(0, quiz.i - 1); renderQuiz(); });
+      $('.q__back', vQ).addEventListener('click', () => { quiz.i = Math.max(0, quiz.i - 1); renderQuiz(); keepInView(); });
+    }
+
+    // on a phone the tapped answer can sit far below the next question
+    function keepInView() {
+      if (desktop()) return;
+      const top = panel.getBoundingClientRect().top, bar = $('#hdr').offsetHeight + 14;
+      if (top < bar - 4) scrollTo({ top: top + scrollY - bar, behavior: reduce ? 'auto' : 'smooth' });
     }
 
     function finish() {
@@ -517,7 +571,7 @@
       const best = Object.entries(score).sort((a, b) => b[1] - a[1])[0][0];
       result = best;
       show(best, false, reduce ? 0 : 1);
-      renderResult(); burst(PODS[byId[best]].c);
+      renderResult();
     }
 
     function renderResult() {
@@ -532,27 +586,6 @@
       $('#retake').addEventListener('click', () => { quiz = { i: 0, a: [] }; result = null; renderQuiz(); });
     }
 
-    // Celebration burst on the result
-    const bc = $('#wheelBurst'), bx = bc.getContext('2d');
-    function burst(col) {
-      if (reduce) return;
-      const r = bc.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
-      bc.width = r.width * d; bc.height = r.height * d; bx.setTransform(d, 0, 0, d, 0, 0);
-      const cx = r.width / 2, cy = r.height / 2, ps = [];
-      for (let i = 0; i < 70; i++) {
-        const a = Math.random() * 6.283, s = 3 + Math.random() * 7;
-        ps.push({ x: cx, y: cy, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: 2 + Math.random() * 7, c: Math.random() < .6 ? col : '#ffffff', l: 0 });
-      }
-      (function f() {
-        bx.clearRect(0, 0, r.width, r.height); let alive = 0;
-        ps.forEach(p => {
-          p.l++; p.x += p.vx; p.y += p.vy; p.vx *= .95; p.vy = p.vy * .95 - .05;
-          const a = Math.max(0, 1 - p.l / 70); if (a > 0) alive++;
-          bx.beginPath(); bx.arc(p.x, p.y, p.r * (0.6 + a * .4), 0, 6.283); bx.fillStyle = hexA(p.c, a * .9); bx.fill();
-        });
-        if (alive) requestAnimationFrame(f); else bx.clearRect(0, 0, r.width, r.height);
-      })();
-    }
 
     // Idle drift until the visitor touches the wheel
     let idle = true;
@@ -560,7 +593,7 @@
     sec.addEventListener('click', () => { idle = false; });
     if (!reduce) {
       const io = new IntersectionObserver(([en]) => {
-        if (!en.isIntersecting || !idle) return;
+        if (!en.isIntersecting || !idle || !desktop()) return;
         let k = 0;
         const t = setInterval(() => { if (!idle || k++ > 2) return clearInterval(t); show(cur + 1); }, 2200);
       }, { threshold: .5 });
@@ -577,11 +610,16 @@
     const input = $('input', c);
     const set = v => c.style.setProperty('--p', `${v}%`);
     input.addEventListener('input', () => set(input.value));
+    let down = false;
+    const at = e => { const r = c.getBoundingClientRect(), v = clamp((e.clientX - r.left) / r.width * 100, 0, 100); input.value = v; set(v); };
+    c.addEventListener('pointerdown', e => { down = true; c.sweep?.kill(); c.setPointerCapture?.(e.pointerId); if (e.pointerType === 'mouse') at(e); });
+    c.addEventListener('pointermove', e => { if (down) at(e); });
+    ['pointerup', 'pointercancel'].forEach(k => c.addEventListener(k, e => { if (down && k === 'pointerup') at(e); down = false; }));
     if (hasGsap && !reduce) {
       const o = { v: 50 };
       ScrollTrigger.create({
         trigger: c, start: 'top 75%', once: true,
-        onEnter: () => gsap.timeline({ onUpdate: () => { set(o.v); input.value = o.v; } })
+        onEnter: () => c.sweep = gsap.timeline({ onUpdate: () => { set(o.v); input.value = o.v; } })
           .to(o, { v: 78, duration: .9, ease: 'power2.inOut' })
           .to(o, { v: 24, duration: 1.1, ease: 'power2.inOut' })
           .to(o, { v: 50, duration: .8, ease: 'power2.inOut' }),
@@ -672,6 +710,7 @@
     };
     setOpen(pref === 'open');
     tab.addEventListener('click', () => setOpen(!dock.classList.contains('is-open'), true));
+    $('#veil').addEventListener('click', () => setOpen(false, true));
     let past = false, atForm = false, first = true;
     const sync = () => {
       const show = past && !atForm;
@@ -687,7 +726,15 @@
   (() => {
     const ids = [...new Set($$('[data-spy]').map(a => a.dataset.spy))];
     const secs = ids.map(id => document.getElementById(id)).filter(Boolean);
-    const mark = id => $$('[data-spy]').forEach(a => a.classList.toggle('is-active', a.dataset.spy === id));
+    const nav = $('.hdr__links'); let lit;
+    const mark = id => {
+      if (id === lit) return; lit = id;
+      $$('[data-spy]').forEach(a => a.classList.toggle('is-active', a.dataset.spy === id));
+      if (nav.scrollWidth > nav.clientWidth + 2) {
+        const a = id && $(`[data-spy="${id}"]`, nav);
+        nav.scrollTo({ left: a ? a.offsetLeft - nav.offsetLeft - 20 : 0, behavior: reduce ? 'auto' : 'smooth' });
+      }
+    };
     const pick = () => {
       let cur = null;
       secs.forEach(sec => { if (sec.getBoundingClientRect().top < innerHeight * .35) cur = sec.id; });

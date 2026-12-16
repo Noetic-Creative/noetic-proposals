@@ -16,7 +16,7 @@
 <link rel="preload" href="assets/img/hero-device-x.webp" as="image">
 <link rel="preload" href="assets/img/hero-foam.webp" as="image">
 <link rel="stylesheet" href="assets/app.css?v=28">
-<link rel="stylesheet" href="assets/v6.css?v=1">
+<link rel="stylesheet" href="assets/v6.css?v=2">
 <script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-motion')</script>
   <script defer data-domain="proposals.noetic.io" src="https://plausible.io/js/script.js"></script>
 </head>
@@ -291,11 +291,8 @@
       <div>
         <div class="wheel" id="wheel" data-cursor="Drag">
           <div class="wheel__track"></div>
-          <span class="wheel__pointer"></span>
           <div class="wheel__ring" id="wheelRing"></div>
           <div class="wheel__core" id="wheelCore"></div>
-          <span class="wheel__name" id="wheelName">Geneo Hydrate</span>
-          <canvas class="wheel__burst" id="wheelBurst"></canvas>
         </div>
         <div class="wheel__ctrls">
           <button type="button" id="wheelPrev" aria-label="Previous treatment"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M10 2 4 8l6 6"/></svg></button>
@@ -304,11 +301,13 @@
         <p class="wheel__hint">Drag the wheel or tap a treatment</p>
       </div>
 
-      <div class="panel">
+      <div class="panel" id="panel" data-view="quiz">
         <div class="panel__tabs" role="tablist" aria-label="Find your Geneo treatment">
           <button class="panel__tab" role="tab" id="tabQuiz" aria-controls="viewQuiz" aria-selected="true">Find your match</button>
           <button class="panel__tab" role="tab" id="tabExplore" aria-controls="viewExplore" aria-selected="false">Explore Geneo treatments</button>
         </div>
+        <!-- phones: the OxyPods as a swipe row instead of the wheel -->
+        <div class="rail" id="rail" role="group" aria-label="Geneo treatments, swipe to browse"></div>
         <div class="panel__body" aria-live="polite">
           <div class="view is-on" id="viewQuiz" role="tabpanel" aria-labelledby="tabQuiz"></div>
           <div class="view" id="viewExplore" role="tabpanel" aria-labelledby="tabExplore"></div>
@@ -533,6 +532,7 @@
 
 <!-- 17 Nov feedback 8: the lead form follows the visitor. Docked card on desktop,
      a bottom sheet on phones; it steps aside while the full form at #contact is on screen. -->
+<div class="veil" id="veil" aria-hidden="true"></div>
 <aside class="dock" id="dock" aria-label="Get in touch">
   <button type="button" class="dock__tab" id="dockTab" aria-expanded="false" aria-controls="dockBody">
     <span class="dock__dot" aria-hidden="true"></span><span class="dock__title">Get in touch</span>
@@ -556,6 +556,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="assets/app.js?v=26"></script>
+<script src="assets/app.js?v=27"></script>
 </body>
 </html>
