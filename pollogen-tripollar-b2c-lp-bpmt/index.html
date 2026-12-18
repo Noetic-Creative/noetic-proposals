@@ -43,9 +43,9 @@
 .tp-b2c-lp{
   --ink:#141414; --grey:#6A6260; --mute:#958C89; --hair:#EFE3DD; --line:#E2D4CD;
   --paper:#FFF8F4; --white:#fff; --blush:#FBE3DA; --peach:#FFD6C2; --rose:#E8837A; --rose-dk:#B85468;
-  --berry:#9C3D63; --lilac:#CDB8EC; --lilac-dk:#7E5BB8; --gold:#D8B068; --plum:#2C1628; --plum-2:#4B2443;
-  --grad:linear-gradient(115deg,#F29A7E 0%,#E0708A 45%,#9A6BD0 100%);
-  --grad-soft:linear-gradient(135deg,#FFE3D4 0%,#FBD3DC 50%,#E6DAF6 100%);
+  --berry:#9C3D63; --lilac:#F3C9BE; --lilac-dk:#141414; --gold:#D8B068; --plum:#141414; --plum-2:#2A2626;
+  --grad:linear-gradient(115deg,#F29A7E 0%,#E0708A 100%);
+  --grad-soft:linear-gradient(135deg,#FFE3D4 0%,#FBD3DC 55%,#F6E2DA 100%);
   --grad-gold:linear-gradient(120deg,#F6DDA9,#D8B068 50%,#B98A3E);
   --display:'Codec Warm Trial','TPB Codec Cold','Montserrat',sans-serif;
   --ui:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -89,8 +89,10 @@
 .tp-b2c-lp .btn::after{content:'';position:absolute;inset:0;z-index:-1;background:var(--grad);opacity:0;transition:opacity .45s var(--ease)}
 .tp-b2c-lp .btn:hover{transform:translateY(-3px);box-shadow:0 18px 36px -14px rgba(184,84,104,.6)}
 .tp-b2c-lp .btn:hover::after{opacity:1}
-.tp-b2c-lp .btn--grad{background:var(--grad)}
-.tp-b2c-lp .btn--grad::after{background:#141414}
+.tp-b2c-lp .btn--grad{background:#141414}
+.tp-b2c-lp .btn--grad::after{background:var(--grad)}
+.tp-b2c-lp .dock .btn--grad{background:var(--grad)}
+.tp-b2c-lp .dock .btn--grad::after{background:#F29A7E}
 .tp-b2c-lp .btn--ghost{background:rgba(255,255,255,.6);color:#141414;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .tp-b2c-lp .btn--ghost:hover{color:#fff}
 .tp-b2c-lp .btn--white{background:#fff;color:#141414}
@@ -119,7 +121,7 @@
 /* HERO */
 .tp-b2c-lp .hero{position:relative;overflow:hidden;isolation:isolate;background:
   radial-gradient(45% 55% at 80% 35%,rgba(255,196,170,.95),transparent 70%),
-  radial-gradient(40% 50% at 98% 90%,rgba(205,184,236,.9),transparent 70%),
+  radial-gradient(40% 50% at 98% 90%,rgba(247,200,186,.9),transparent 70%),
   radial-gradient(35% 45% at 55% 95%,rgba(246,160,170,.7),transparent 70%),
   radial-gradient(30% 40% at 10% 10%,rgba(255,226,200,.9),transparent 70%),
   linear-gradient(180deg,#FFF5EF,#FDE9E4)}
@@ -133,7 +135,7 @@
 .tp-b2c-lp .hero__p + .hero__p{margin-top:var(--s2);color:var(--grey);font-size:14.5px}
 .tp-b2c-lp .hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--s4)}
 .tp-b2c-lp .stage{position:relative;width:100%;aspect-ratio:1/.86;max-height:min(580px,64vh);margin-left:auto}
-.tp-b2c-lp .stage__ring{position:absolute;left:50%;top:50%;width:92%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:conic-gradient(from 0deg,rgba(242,154,126,.0),rgba(242,154,126,.55),rgba(154,107,208,.5),rgba(242,154,126,0));-webkit-mask:radial-gradient(closest-side,transparent 96%,#000 97%);mask:radial-gradient(closest-side,transparent 96%,#000 97%)}
+.tp-b2c-lp .stage__ring{position:absolute;left:50%;top:50%;width:92%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:conic-gradient(from 0deg,rgba(242,154,126,.0),rgba(242,154,126,.55),rgba(224,112,138,.5),rgba(242,154,126,0));-webkit-mask:radial-gradient(closest-side,transparent 96%,#000 97%);mask:radial-gradient(closest-side,transparent 96%,#000 97%)}
 .tp-b2c-lp .stage__disc{position:absolute;left:50%;top:52%;width:74%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff 0%,rgba(255,255,255,.65) 40%,rgba(255,255,255,0) 72%)}
 .tp-b2c-lp .stage__floor{position:absolute;left:8%;right:8%;bottom:4%;height:18%;border-radius:50%;background:radial-gradient(closest-side,rgba(150,60,70,.22),transparent)}
 .tp-b2c-lp .dev{position:absolute;z-index:var(--z,1);left:var(--x);bottom:var(--y);height:var(--h);transform:translate3d(var(--px,0),var(--py,0),0);transition:transform .9s var(--ease)}
@@ -145,7 +147,7 @@
 .tp-b2c-lp .dev:hover img{transform:translateY(-14px) scale(1.05)}
 .tp-b2c-lp .dev__tip{position:absolute;left:50%;top:-12px;translate:-50% -100%;white-space:nowrap;padding:6px 12px;border-radius:999px;background:#141414;color:#fff;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none}
 .tp-b2c-lp .dev:hover .dev__tip,.tp-b2c-lp .dev:focus-visible .dev__tip{opacity:1;transform:none}
-.tp-b2c-lp .stage__badge{position:absolute;left:-2%;top:62%;z-index:7;display:grid;place-items:center;width:110px;height:110px;border-radius:50%;background:var(--grad);color:#fff;text-align:center;font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.35;box-shadow:0 20px 40px -18px rgba(184,84,104,.7)}
+.tp-b2c-lp .stage__badge{position:absolute;left:-2%;top:62%;z-index:7;display:grid;place-items:center;width:110px;height:110px;border-radius:50%;background:#141414;color:#fff;text-align:center;font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.35;box-shadow:0 20px 40px -18px rgba(184,84,104,.7)}
 .tp-b2c-lp .stage__badge b{display:block;font-family:var(--display);font-weight:400;font-size:30px;letter-spacing:.02em;line-height:1}
 
 /* quick nav */
@@ -164,12 +166,12 @@
 
 /* stats band (moved up) */
 .tp-b2c-lp .stats{position:relative;overflow:hidden;background:var(--plum);color:#fff;isolation:isolate}
-.tp-b2c-lp .stats::before{content:'';position:absolute;inset:-30%;z-index:-1;background:radial-gradient(35% 60% at 10% 30%,rgba(242,154,126,.55),transparent 70%),radial-gradient(35% 60% at 60% 120%,rgba(224,112,138,.5),transparent 70%),radial-gradient(30% 60% at 100% 0%,rgba(154,107,208,.55),transparent 70%)}
+.tp-b2c-lp .stats::before{content:'';position:absolute;inset:-30%;z-index:-1;background:radial-gradient(35% 60% at 10% 30%,rgba(242,154,126,.55),transparent 70%),radial-gradient(35% 60% at 60% 120%,rgba(224,112,138,.5),transparent 70%),radial-gradient(30% 60% at 100% 0%,rgba(224,112,138,.55),transparent 70%)}
 .tp-b2c-lp .stats__in{display:grid;grid-template-columns:1.2fr repeat(3,1fr);align-items:center;padding:var(--s5) 0}
 .tp-b2c-lp .stats__intro .h3{color:#fff}
 .tp-b2c-lp .stats__intro p{margin-top:8px;font-size:12px;line-height:1.7;color:rgba(255,255,255,.65)}
 .tp-b2c-lp .stat{padding:var(--s2) var(--s4);border-left:1px solid rgba(255,255,255,.16)}
-.tp-b2c-lp .stat__n{display:block;font-family:var(--display);font-size:clamp(46px,5vw,74px);line-height:1;letter-spacing:.02em;background:linear-gradient(120deg,#FFE0D2,#F7A7A0 50%,#D9B8F5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tp-b2c-lp .stat__n{display:block;font-family:var(--display);font-size:clamp(46px,5vw,74px);line-height:1;letter-spacing:.02em;background:linear-gradient(120deg,#FFE0D2,#F7A7A0 50%,#E0708A);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tp-b2c-lp .stat__t{display:block;margin-top:8px;font-size:12.5px;line-height:1.55;color:rgba(255,255,255,.82);max-width:16em}
 
 /* PRODUCTS — SKINVITY-style cards + spotlight */
@@ -215,7 +217,7 @@
 .tp-b2c-lp .why__copy p + p{margin-top:var(--s2)}
 .tp-b2c-lp .tmap{position:relative;aspect-ratio:1;max-width:520px;margin-inline:auto;width:100%}
 .tp-b2c-lp .tmap__ring{position:absolute;inset:6%;border-radius:50%;border:1px dashed rgba(184,84,104,.4)}
-.tp-b2c-lp .tmap__ring--2{inset:20%;border-style:solid;border-color:rgba(154,107,208,.25)}
+.tp-b2c-lp .tmap__ring--2{inset:20%;border-style:solid;border-color:rgba(224,112,138,.25)}
 .tp-b2c-lp .tmap__core{position:absolute;left:50%;top:50%;width:48%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#FBE3DA 60%,#F6CFD3);display:grid;place-items:center;box-shadow:0 30px 60px -30px rgba(150,60,80,.5)}
 .tp-b2c-lp .tmap__core img{position:absolute;left:50%;top:11%;height:78%;width:auto;max-width:none;translate:-50% 0;filter:drop-shadow(0 16px 16px rgba(80,30,30,.3))}
 .tp-b2c-lp .tmap__orbit{position:absolute;inset:0}
@@ -249,7 +251,7 @@
 
 /* CLINICAL RESULTS */
 .tp-b2c-lp .clin{background:var(--plum);color:#fff;overflow:hidden;isolation:isolate}
-.tp-b2c-lp .clin::before{content:'';position:absolute;inset:-20%;z-index:-1;background:radial-gradient(35% 40% at 85% 15%,rgba(154,107,208,.45),transparent 70%),radial-gradient(40% 40% at 5% 80%,rgba(242,154,126,.4),transparent 70%)}
+.tp-b2c-lp .clin::before{content:'';position:absolute;inset:-20%;z-index:-1;background:radial-gradient(35% 40% at 85% 15%,rgba(224,112,138,.45),transparent 70%),radial-gradient(40% 40% at 5% 80%,rgba(242,154,126,.4),transparent 70%)}
 .tp-b2c-lp .clin__grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:var(--s6);align-items:center}
 .tp-b2c-lp .ba{position:relative;aspect-ratio:741/1150;max-height:640px;margin-inline:auto;border-radius:28px;overflow:hidden;user-select:none;touch-action:pan-y;box-shadow:0 40px 80px -40px rgba(0,0,0,.7);--pos:50%}
 .tp-b2c-lp .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;pointer-events:none}
@@ -277,7 +279,7 @@
 .tp-b2c-lp .studies{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:var(--s6)}
 .tp-b2c-lp .study{padding:var(--s4) var(--s3);border-radius:24px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);transition:transform .5s var(--spring),background .4s}
 .tp-b2c-lp .study:hover{transform:translateY(-6px);background:rgba(255,255,255,.1)}
-.tp-b2c-lp .study__n{display:block;font-family:var(--display);font-size:clamp(38px,3.6vw,52px);line-height:1;background:linear-gradient(120deg,#FFE0D2,#F7A7A0 50%,#D9B8F5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tp-b2c-lp .study__n{display:block;font-family:var(--display);font-size:clamp(38px,3.6vw,52px);line-height:1;background:linear-gradient(120deg,#FFE0D2,#F7A7A0 50%,#E0708A);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tp-b2c-lp .study__t{margin-top:8px;font-size:14px;line-height:1.55;color:#fff}
 .tp-b2c-lp .study__s{margin-top:var(--s2);padding-top:var(--s2);border-top:1px solid rgba(255,255,255,.12);font-size:11.5px;line-height:1.65;color:rgba(255,255,255,.6)}
 
@@ -328,10 +330,10 @@
 .tp-b2c-lp .howto figcaption{margin-top:10px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 
 /* ABOUT */
-.tp-b2c-lp .about{position:relative;overflow:hidden;background:#120C10;color:rgba(255,255,255,.86);isolation:isolate}
+.tp-b2c-lp .about{position:relative;overflow:hidden;background:#0F0F0F;color:rgba(255,255,255,.86);isolation:isolate}
 .tp-b2c-lp .about__pic{position:absolute;inset:0 0 0 38%;z-index:-1}
 .tp-b2c-lp .about__pic img{width:100%;height:100%;object-fit:cover}
-.tp-b2c-lp .about__pic::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#120C10 0%,rgba(18,12,16,.85) 25%,rgba(18,12,16,.2) 60%,rgba(18,12,16,0))}
+.tp-b2c-lp .about__pic::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0F0F0F 0%,rgba(15,15,15,.85) 25%,rgba(15,15,15,.2) 60%,rgba(15,15,15,0))}
 .tp-b2c-lp .about__in{padding:var(--s8) 0;max-width:560px}
 .tp-b2c-lp .about__logo{height:44px;margin-top:var(--s5);width:auto;filter:brightness(0) invert(1);opacity:.9}
 .tp-b2c-lp .about__kick{color:rgba(255,255,255,.6)}
@@ -362,15 +364,15 @@
 .tp-b2c-lp .faq__a a{color:var(--rose-dk);border-bottom:1px solid}
 
 /* LEAD FORM */
-.tp-b2c-lp .lead{position:relative;overflow:hidden;background:var(--grad);isolation:isolate}
-.tp-b2c-lp .lead::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(40% 60% at 15% 20%,rgba(255,255,255,.35),transparent 70%),radial-gradient(40% 60% at 90% 90%,rgba(60,20,60,.35),transparent 70%)}
+.tp-b2c-lp .lead{position:relative;overflow:hidden;background:#141414;isolation:isolate}
+.tp-b2c-lp .lead::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(45% 60% at 10% 15%,rgba(242,154,126,.32),transparent 70%),radial-gradient(40% 60% at 95% 95%,rgba(224,112,138,.22),transparent 70%)}
 .tp-b2c-lp .lead__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s6);align-items:center}
 .tp-b2c-lp .lead__copy{color:#fff}
 .tp-b2c-lp .lead__copy .h2{color:#fff;font-size:clamp(34px,4.6vw,64px)}
 .tp-b2c-lp .lead__copy .lede{margin-top:var(--s3);color:rgba(255,255,255,.92)}
-.tp-b2c-lp .lead__pic{margin-top:var(--s4);border-radius:28px;overflow:hidden;aspect-ratio:16/10;box-shadow:0 30px 60px -30px rgba(60,10,40,.6)}
+.tp-b2c-lp .lead__pic{margin-top:var(--s4);border-radius:28px;overflow:hidden;aspect-ratio:16/10;box-shadow:0 30px 60px -30px rgba(20,14,14,.6)}
 .tp-b2c-lp .lead__pic img{width:100%;height:100%;object-fit:cover;object-position:62% 40%}
-.tp-b2c-lp .fcard{position:relative;padding:var(--s5);border-radius:32px;background:#fff;box-shadow:0 50px 100px -50px rgba(60,10,40,.6)}
+.tp-b2c-lp .fcard{position:relative;padding:var(--s5);border-radius:32px;background:#fff;box-shadow:0 50px 100px -50px rgba(20,14,14,.6)}
 .tp-b2c-lp .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
 .tp-b2c-lp .fld{display:block;position:relative}
 .tp-b2c-lp .fld--full{grid-column:1 / -1}
@@ -404,7 +406,7 @@
 .tp-b2c-lp .ichip input:focus-visible + span{outline:2px solid #000;outline-offset:2px}
 
 /* footer */
-.tp-b2c-lp .foot{background:#1A1216;color:rgba(255,255,255,.75);padding:var(--s6) 0 calc(var(--s5) + 80px)}
+.tp-b2c-lp .foot{background:#1A1818;color:rgba(255,255,255,.75);padding:var(--s6) 0 calc(var(--s5) + 80px)}
 .tp-b2c-lp .foot__in{display:flex;flex-wrap:wrap;gap:var(--s4);align-items:center;justify-content:space-between}
 .tp-b2c-lp .foot__marks{display:flex;align-items:center;gap:var(--s4)}
 .tp-b2c-lp .foot__marks img{height:34px;width:auto;filter:brightness(0) invert(1)}
@@ -414,14 +416,14 @@
 .tp-b2c-lp .foot__legal{width:100%;margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid rgba(255,255,255,.1);font-size:11px;line-height:1.8;color:rgba(255,255,255,.5)}
 
 /* sticky CTA + drawer */
-.tp-b2c-lp .dock{position:fixed;left:50%;bottom:18px;z-index:75;display:flex;align-items:center;gap:var(--s3);padding:8px 8px 8px 22px;border-radius:999px;background:rgba(24,14,20,.9);color:#fff;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 24px 50px -20px rgba(40,10,30,.6);transform:translate(-50%,160%);transition:transform .6s var(--spring)}
+.tp-b2c-lp .dock{position:fixed;left:50%;bottom:18px;z-index:75;display:flex;align-items:center;gap:var(--s3);padding:8px 8px 8px 22px;border-radius:999px;background:rgba(20,20,20,.9);color:#fff;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 24px 50px -20px rgba(30,26,26,.6);transform:translate(-50%,160%);transition:transform .6s var(--spring)}
 .tp-b2c-lp .dock.on{transform:translate(-50%,0)}
 .tp-b2c-lp .dock__t{font-size:12px;line-height:1.4}
-.tp-b2c-lp .dock__t b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:linear-gradient(120deg,#FFD9C9,#F7A7A0,#D9B8F5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tp-b2c-lp .dock__t b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:linear-gradient(120deg,#FFD9C9,#F7A7A0,#E0708A);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tp-b2c-lp .dock .btn{min-height:44px;padding:10px 20px;font-size:10.5px;white-space:nowrap}
 .tp-b2c-lp .drawer{position:fixed;inset:0;z-index:90;visibility:hidden;pointer-events:none}
 .tp-b2c-lp .drawer.open{visibility:visible;pointer-events:auto}
-.tp-b2c-lp .drawer__s{position:absolute;inset:0;background:rgba(40,12,30,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transition:opacity .45s}
+.tp-b2c-lp .drawer__s{position:absolute;inset:0;background:rgba(30,26,26,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transition:opacity .45s}
 .tp-b2c-lp .drawer.open .drawer__s{opacity:1}
 .tp-b2c-lp .drawer__p{position:absolute;top:0;right:0;bottom:0;width:min(470px,100%);overflow-y:auto;background:var(--paper);padding:var(--s5) var(--s4) var(--s4);transform:translateX(100%);transition:transform .6s var(--ease)}
 .tp-b2c-lp .drawer.open .drawer__p{transform:none}
@@ -436,7 +438,7 @@
 .tp-b2c-lp .marq__t{display:flex;width:max-content}
 .tp-b2c-lp .marq ul{display:flex;gap:var(--s5);padding-right:var(--s5);flex:none;align-items:center}
 .tp-b2c-lp .marq li{font-family:var(--display);font-size:clamp(16px,1.8vw,24px);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
-.tp-b2c-lp .marq li:nth-child(odd){background:linear-gradient(120deg,#FFD9C9,#F7A7A0,#D9B8F5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tp-b2c-lp .marq li:nth-child(odd){background:linear-gradient(120deg,#FFD9C9,#F7A7A0,#E0708A);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tp-b2c-lp .marq li::after{content:'✦';margin-left:var(--s5);font-size:13px;color:#F7A7A0;-webkit-text-fill-color:#F7A7A0}
 .tp-b2c-lp .skip{position:absolute;left:-9999px;top:0;z-index:100;background:#000;color:#fff;padding:12px 20px;font-size:12px;font-weight:700}
 .tp-b2c-lp .skip:focus{left:0}
@@ -517,7 +519,7 @@
   .tp-b2c-lp .rsteps{grid-template-columns:1fr 1fr}
   .tp-b2c-lp .howto,.tp-b2c-lp .studies{grid-template-columns:1fr}
   .tp-b2c-lp .about__pic{position:relative;inset:auto;height:300px}
-  .tp-b2c-lp .about__pic::before{background:linear-gradient(0deg,#120C10,transparent 60%)}
+  .tp-b2c-lp .about__pic::before{background:linear-gradient(0deg,#0F0F0F,transparent 60%)}
   .tp-b2c-lp .about__in{padding:var(--s4) 0 var(--s7)}
   .tp-b2c-lp .head{grid-template-columns:1fr;gap:var(--s2)}
   .tp-b2c-lp .head__aside{grid-column:1}
@@ -560,6 +562,10 @@
 .tp-b2c-lp .bapair>div{position:relative;min-height:100%}
 .tp-b2c-lp .bapair img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .tp-b2c-lp .bag--pose{grid-template-columns:1fr 1fr;margin-top:var(--s5)}
+.tp-b2c-lp .bag--aura{grid-template-columns:1fr 1fr}
+.tp-b2c-lp .bag--stop{margin-top:var(--s5)}
+.tp-b2c-lp .bashot{border-radius:28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 80px -40px rgba(0,0,0,.7);background:#e9e7e6}
+.tp-b2c-lp .bashot img{display:block;width:100%;height:100%;object-fit:cover}
 .tp-b2c-lp .bag--pose .bapair{aspect-ratio:2/1;flex:none}
 .tp-b2c-lp .bag--pose .bapair img{object-position:50% 50%}
 .tp-b2c-lp .expert__src{display:block;margin-top:6px;font-size:11px;letter-spacing:.04em;opacity:.75}
@@ -569,7 +575,7 @@
 .tp-b2c-lp .cnums{display:grid;grid-template-columns:repeat(3,1fr);margin-top:var(--s6);border-top:1px solid rgba(255,255,255,.16)}
 .tp-b2c-lp .cnum{padding:var(--s4) var(--s4) 0 0}
 .tp-b2c-lp .cnum+.cnum{padding-left:var(--s4);border-left:1px solid rgba(255,255,255,.16)}
-.tp-b2c-lp .cnum__n{display:block;font-family:var(--display);font-size:clamp(64px,8vw,124px);line-height:.95;letter-spacing:.01em;background:linear-gradient(120deg,#FFE0D2,#F7A7A0 50%,#D9B8F5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tp-b2c-lp .cnum__n{display:block;font-family:var(--display);font-size:clamp(64px,8vw,124px);line-height:.95;letter-spacing:.01em;background:linear-gradient(120deg,#FFE0D2,#F7A7A0 50%,#E0708A);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tp-b2c-lp .cnum p{margin-top:10px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.85);max-width:18em}
 .tp-b2c-lp .cnote{margin-top:var(--s3);font-size:11.5px;line-height:1.6;color:rgba(255,255,255,.55)}
 .tp-b2c-lp .studies--2{grid-template-columns:repeat(2,1fr)}
@@ -587,7 +593,7 @@
 .tp-b2c-lp .res__item h3{font-size:clamp(18px,1.8vw,24px);letter-spacing:.05em;text-transform:uppercase;margin:0 0 6px}
 .tp-b2c-lp .res__d{color:var(--grey);font-size:13.5px;line-height:1.6}
 @media (max-width:1000px){
-  .tp-b2c-lp .bag,.tp-b2c-lp .bag--pose{grid-template-columns:1fr}
+  .tp-b2c-lp .bag,.tp-b2c-lp .bag--pose,.tp-b2c-lp .bag--aura{grid-template-columns:1fr}
   .tp-b2c-lp .bapair{aspect-ratio:950/634}
 }
 @media (max-width:640px){
@@ -602,7 +608,7 @@
 
 <div class="tp-b2c-lp">
   <script>document.currentScript.parentElement.classList.add('js');</script>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="tpGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD0BE"/><stop offset=".5" stop-color="#F28EA0"/><stop offset="1" stop-color="#C9A6F2"/></linearGradient></defs></svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="tpGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD0BE"/><stop offset=".5" stop-color="#F28EA0"/><stop offset="1" stop-color="#E0708A"/></linearGradient></defs></svg>
   <span class="prog" aria-hidden="true"></span>
   <a class="skip" href="#learn-more">Skip to the contact form</a>
 
@@ -640,7 +646,7 @@
           <div class="hero__tags">
             <span class="chip"><i style="--c:#F29A7E"></i>Multi-RF</span>
             <span class="chip"><i style="--c:#E0708A"></i>DMA</span>
-            <span class="chip"><i style="--c:#9A6BD0"></i>LED</span>
+            <span class="chip"><i style="--c:#C2453A"></i>LED</span>
           </div>
           <h1>
             <span class="line"><span>Advanced beauty</span></span>
@@ -773,15 +779,15 @@
           <div class="tmap__orbit">
             <button class="tnode" style="--nx:50%;--ny:6%;--c:#F29A7E" data-t="0"><span class="tnode__dot"><img src="assets/images/mark-rf.webp" alt="" loading="lazy"></span><b>Multi-RF</b></button>
             <button class="tnode" style="--nx:91%;--ny:68%;--c:#E0708A" data-t="1"><span class="tnode__dot"><img src="assets/images/mark-dma.webp" alt="" loading="lazy"></span><b>DMA</b></button>
-            <button class="tnode" style="--nx:9%;--ny:68%;--c:#9A6BD0" data-t="2"><span class="tnode__dot"><img src="assets/images/mark-led.webp" alt="" loading="lazy"></span><b>LED</b></button>
+            <button class="tnode" style="--nx:9%;--ny:68%;--c:#C2453A" data-t="2"><span class="tnode__dot"><img src="assets/images/mark-led.webp" alt="" loading="lazy"></span><b>LED</b></button>
           </div>
         </div>
       </div>
 
       <div class="tcards">
         <article class="tcard rv" style="--d:0s;--c:#F29A7E;--c2:#C9586E" data-tc="0"><span class="tcard__n">01</span><h3 class="h3">Multi-RF</h3><p>Radiofrequency at several frequencies delivers gentle, even warmth into the dermis to support collagen and elastin over time.</p><p class="tcard__in">In: STOP Vx2 Gold · STOP Vx2 S · Aura · Pose Vx</p></article>
-        <article class="tcard rv" style="--d:.08s;--c:#E0708A;--c2:#8E3A6A" data-tc="1"><span class="tcard__n">02</span><h3 class="h3">DMA</h3><p>Dynamic Muscle Activation induces a gentle contraction of the muscle layer for a toned, more defined contour.</p><p class="tcard__in">In: STOP Vx2 Gold · STOP Vx2 S · Aura · Pose Vx</p></article>
-        <article class="tcard rv" style="--d:.16s;--c:#9A6BD0;--c2:#5A3A9A" data-tc="2"><span class="tcard__n">03</span><h3 class="h3">LED light</h3><p>Red light at 630nm in Aura; five wavelengths, from amber to near-infrared, across 88 LEDs in Prism for the eye area.</p><p class="tcard__in">In: Aura · Prism</p></article>
+        <article class="tcard rv" style="--d:.08s;--c:#E0708A;--c2:#9C3D63" data-tc="1"><span class="tcard__n">02</span><h3 class="h3">DMA</h3><p>Dynamic Muscle Activation induces a gentle contraction of the muscle layer for a toned, more defined contour.</p><p class="tcard__in">In: STOP Vx2 Gold · STOP Vx2 S · Aura · Pose Vx</p></article>
+        <article class="tcard rv" style="--d:.16s;--c:#C2453A;--c2:#7A1C16" data-tc="2"><span class="tcard__n">03</span><h3 class="h3">LED light</h3><p>Red light at 630nm in Aura; five wavelengths, from amber to near-infrared, across 88 LEDs in Prism for the eye area.</p><p class="tcard__in">In: Aura · Prism</p></article>
         <article class="tcard rv" style="--d:.24s;--c:#D8B068;--c2:#9A6A2E" data-tc="3"><span class="tcard__n">04</span><h3 class="h3">Smart sensors</h3><p>Thermal Mapping and SensiMotion read temperature and movement in real time, adapting energy to your pace for a comfortable session.</p><p class="tcard__in">In: STOP Vx2 Gold · STOP Vx2 S · Aura</p></article>
       </div>
       <p class="note">The collagen render was replaced by this interactive technology map until the client&rsquo;s new technology images arrive.</p>
@@ -796,7 +802,18 @@
         <div><span class="kick">Clinical Results</span><h2 class="h2">Proof You Can See</h2></div>
         <p class="head__aside">Real before-and-after photos from TriPollar users, and the measured results behind them. Every figure comes from a named study.</p>
       </header>
-      <div class="bag">
+      <div class="bag bag--aura">
+        <figure class="bacard rv rv--l">
+          <div class="bashot"><img src="assets/images/ba-aura-split.webp" alt="TriPollar Aura before and after one treatment: a split portrait, untreated on the left and treated on the right, with the nasolabial fold visibly softened." width="1200" height="1500" loading="lazy"></div>
+          <figcaption class="bacard__cap"><b>TriPollar Aura</b><span>Before &amp; after &middot; one treatment &middot; Individual results may vary</span></figcaption>
+        </figure>
+        <figure class="bacard rv rv--r" style="--d:.1s">
+          <div class="bashot"><img src="assets/images/ba-aura-profile.webp" alt="TriPollar Aura before and after one treatment, three-quarter view: the nasolabial fold is visibly softened after." width="1080" height="1350" loading="lazy"></div>
+          <figcaption class="bacard__cap"><b>TriPollar Aura</b><span>Nasolabial fold &middot; one treatment &middot; Individual results may vary</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="bag bag--stop">
         <figure class="bacard rv rv--l">
           <div class="ba" data-ba>
             <img src="assets/images/ba-vx2-before.webp" alt="Before: a woman's face in three-quarter view, natural light." width="741" height="1350" loading="lazy">
@@ -923,9 +940,9 @@
         <li class="rstep rv" style="--d:.24s"><span class="rstep__n">04</span><h3 class="h3">Go</h3><p>Continue your day. No downtime, no clinic visit.</p></li>
       </ol>
       <div class="howto">
-        <figure class="rv"><div class="howto__frame"><iframe title="How to use TriPollar STOP Vx2 Gold" loading="lazy" src="https://www.youtube-nocookie.com/embed/E5h8zN17GkA?autoplay=1&amp;rel=0" srcdoc="&lt;style&gt;*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#141110}a{position:absolute;inset:0;display:block}img{width:100%;height:100%;object-fit:cover;opacity:.9}span{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:linear-gradient(115deg,#F29A7E,#E0708A,#9A6BD0)}span::after{content:'';position:absolute;left:27px;top:23px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent #fff}&lt;/style&gt;&lt;a href='https://www.youtube-nocookie.com/embed/E5h8zN17GkA?autoplay=1&amp;amp;rel=0'&gt;&lt;img src='https://i.ytimg.com/vi/E5h8zN17GkA/maxresdefault.jpg' alt='How to use TriPollar STOP Vx2 Gold'&gt;&lt;span&gt;&lt;/span&gt;&lt;/a&gt;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption>STOP Vx2 Gold</figcaption></figure>
-        <figure class="rv" style="--d:.08s"><div class="howto__frame"><iframe title="How to use TriPollar STOP Vx2" loading="lazy" src="https://www.youtube-nocookie.com/embed/43a3lc_Y6eg?autoplay=1&amp;rel=0" srcdoc="&lt;style&gt;*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#141110}a{position:absolute;inset:0;display:block}img{width:100%;height:100%;object-fit:cover;opacity:.9}span{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:linear-gradient(115deg,#F29A7E,#E0708A,#9A6BD0)}span::after{content:'';position:absolute;left:27px;top:23px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent #fff}&lt;/style&gt;&lt;a href='https://www.youtube-nocookie.com/embed/43a3lc_Y6eg?autoplay=1&amp;amp;rel=0'&gt;&lt;img src='https://i.ytimg.com/vi/43a3lc_Y6eg/maxresdefault.jpg' alt='How to use TriPollar STOP Vx2'&gt;&lt;span&gt;&lt;/span&gt;&lt;/a&gt;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption>STOP Vx2 S</figcaption></figure>
-        <figure class="rv" style="--d:.16s"><div class="howto__frame"><iframe title="How to use TriPollar Pose Vx" loading="lazy" src="https://www.youtube-nocookie.com/embed/rrFXC25_bO8?autoplay=1&amp;rel=0" srcdoc="&lt;style&gt;*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#141110}a{position:absolute;inset:0;display:block}img{width:100%;height:100%;object-fit:cover;opacity:.9}span{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:linear-gradient(115deg,#F29A7E,#E0708A,#9A6BD0)}span::after{content:'';position:absolute;left:27px;top:23px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent #fff}&lt;/style&gt;&lt;a href='https://www.youtube-nocookie.com/embed/rrFXC25_bO8?autoplay=1&amp;amp;rel=0'&gt;&lt;img src='https://i.ytimg.com/vi/rrFXC25_bO8/maxresdefault.jpg' alt='How to use TriPollar Pose Vx'&gt;&lt;span&gt;&lt;/span&gt;&lt;/a&gt;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption>Pose Vx</figcaption></figure>
+        <figure class="rv"><div class="howto__frame"><iframe title="How to use TriPollar STOP Vx2 Gold" loading="lazy" src="https://www.youtube-nocookie.com/embed/E5h8zN17GkA?autoplay=1&amp;rel=0" srcdoc="&lt;style&gt;*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#141110}a{position:absolute;inset:0;display:block}img{width:100%;height:100%;object-fit:cover;opacity:.9}span{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:linear-gradient(115deg,#F29A7E,#E0708A,#E0708A)}span::after{content:'';position:absolute;left:27px;top:23px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent #fff}&lt;/style&gt;&lt;a href='https://www.youtube-nocookie.com/embed/E5h8zN17GkA?autoplay=1&amp;amp;rel=0'&gt;&lt;img src='https://i.ytimg.com/vi/E5h8zN17GkA/maxresdefault.jpg' alt='How to use TriPollar STOP Vx2 Gold'&gt;&lt;span&gt;&lt;/span&gt;&lt;/a&gt;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption>STOP Vx2 Gold</figcaption></figure>
+        <figure class="rv" style="--d:.08s"><div class="howto__frame"><iframe title="How to use TriPollar STOP Vx2" loading="lazy" src="https://www.youtube-nocookie.com/embed/43a3lc_Y6eg?autoplay=1&amp;rel=0" srcdoc="&lt;style&gt;*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#141110}a{position:absolute;inset:0;display:block}img{width:100%;height:100%;object-fit:cover;opacity:.9}span{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:linear-gradient(115deg,#F29A7E,#E0708A,#E0708A)}span::after{content:'';position:absolute;left:27px;top:23px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent #fff}&lt;/style&gt;&lt;a href='https://www.youtube-nocookie.com/embed/43a3lc_Y6eg?autoplay=1&amp;amp;rel=0'&gt;&lt;img src='https://i.ytimg.com/vi/43a3lc_Y6eg/maxresdefault.jpg' alt='How to use TriPollar STOP Vx2'&gt;&lt;span&gt;&lt;/span&gt;&lt;/a&gt;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption>STOP Vx2 S</figcaption></figure>
+        <figure class="rv" style="--d:.16s"><div class="howto__frame"><iframe title="How to use TriPollar Pose Vx" loading="lazy" src="https://www.youtube-nocookie.com/embed/rrFXC25_bO8?autoplay=1&amp;rel=0" srcdoc="&lt;style&gt;*{margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#141110}a{position:absolute;inset:0;display:block}img{width:100%;height:100%;object-fit:cover;opacity:.9}span{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:linear-gradient(115deg,#F29A7E,#E0708A,#E0708A)}span::after{content:'';position:absolute;left:27px;top:23px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent #fff}&lt;/style&gt;&lt;a href='https://www.youtube-nocookie.com/embed/rrFXC25_bO8?autoplay=1&amp;amp;rel=0'&gt;&lt;img src='https://i.ytimg.com/vi/rrFXC25_bO8/maxresdefault.jpg' alt='How to use TriPollar Pose Vx'&gt;&lt;span&gt;&lt;/span&gt;&lt;/a&gt;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption>Pose Vx</figcaption></figure>
       </div>
     </div>
   </section>
