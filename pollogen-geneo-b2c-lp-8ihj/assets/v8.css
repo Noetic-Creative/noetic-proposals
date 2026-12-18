@@ -1,0 +1,7 @@
+/* v8 (18 Dec 2026): four review videos in one row under the client quote */
+.voices{grid-template-columns:1fr;gap:clamp(32px,3.6vw,56px)}
+.voice{max-width:34em}
+.revs{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:760px) and (min-width:621px){
+  .revs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
