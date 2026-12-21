@@ -161,16 +161,43 @@ section{position:relative}
 [data-count]{font-variant-numeric:tabular-nums}
 .statstrip .n,.proof .v,.case .big,.case .bigword,.price .amt{font-family:var(--font-display);font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--paper-3)}
 
-/* hero */
-.hero{margin-top:10px;min-height:calc(100vh - 20px);display:flex;flex-direction:column;justify-content:center;padding:130px 0 60px}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.25) 45%,#000 75%);mask-image:linear-gradient(90deg,rgba(0,0,0,.25) 45%,#000 75%)}
-.hero>.container{width:100%}
-.hero .capsule{margin-bottom:18px}
-.hero .meta-line{margin-bottom:30px}
-.hero h1{font-size:clamp(42px,5.5vw,82px);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+/* hero: dusk street in layers. Scroll drops the roofs, lights the homes and brings in the headline */
+.hero.dark{margin:0;border-radius:0 0 28px 28px;overflow:clip;background:var(--onyx)}
+.hx{height:250vh;position:relative}
+.hx-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;--ox:50%}
+.hx-stick>*{position:absolute;will-change:transform,opacity}
+.hx-img{inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--ox) 50%}
+.hx-homes{inset:0;transform-origin:30% 73%}
+.hx-homes .hx-img{position:absolute}
+.hx-img[data-l="sky"]{transform:scale(1.12)}
+.hx-img[data-l="lit"]{opacity:0;filter:brightness(1.28) saturate(1.12)}
+.hx-img[data-l="front"]{transform-origin:50% 100%}
+.hx-stick canvas{inset:0;width:100%;height:100%}
+.hx-word{left:0;right:0;top:0;text-align:center;font-family:var(--font-display);font-weight:600;color:#fff;line-height:1;letter-spacing:-.05em;font-size:var(--ws,22vw);transform-origin:50% 100%;white-space:nowrap}
+.hx-word span{display:inline-block;padding-right:.05em}
+.hx-night{inset:0;opacity:0;background:linear-gradient(180deg,rgba(8,6,34,.86) 0%,rgba(8,6,34,.74) 38%,rgba(8,6,34,.12) 66%,rgba(0,0,0,.2) 82%,#000 100%)}
+.hx-copy{left:0;right:0;top:clamp(92px,12svh,128px)}
+.hx-copy .capsule{background:rgba(8,6,34,.28);margin-bottom:16px}
+.dark .hx-copy .meta-line{text-wrap:balance;color:rgba(255,255,255,.88)}
+.hx-copy [data-l="head"]{opacity:0;margin-top:clamp(16px,3svh,30px)}
+.hero h1{font-size:clamp(40px,min(5.5vw,9.4svh),84px);line-height:1.02;letter-spacing:-.035em;text-wrap:balance;color:#fff}
+.hero .lede{margin-top:clamp(14px,2.6svh,26px);max-width:62ch;color:rgba(255,255,255,.88)}
+.hx-down{left:50%;bottom:28px;margin-left:-14px;width:28px;height:52px;display:grid;place-items:center}
+.hx-down i{width:2px;height:44px;border-radius:2px;background:rgba(255,255,255,.35);position:relative;overflow:hidden}
+.hx-down i::after{content:"";position:absolute;left:0;right:0;top:-50%;height:50%;background:#fff;animation:drip 1.8s var(--ease) infinite}
+@keyframes drip{to{top:100%}}
+.hx-ping{position:absolute;left:0;top:0;width:0;height:0;opacity:0}
+.hx-ping b{position:absolute;width:300px;height:300px;margin:-150px;border-radius:50%;border:1.5px solid var(--mint);animation:ping 3.6s var(--ease) infinite}
+.hx-ping b+b{animation-delay:1.8s}
+@keyframes ping{0%{transform:scale(.1);opacity:0}25%{opacity:.9}100%{transform:scale(1);opacity:0}}
+.js .hx-word span{transform:translateY(45%);transition:transform 1.6s .2s var(--ease)}
+.js .hx-homes,.js .hx-img[data-l="front"]{scale:1.07;transition:scale 2s var(--ease),translate 1.6s .1s var(--ease)}
+.js .hx-img[data-l="front"]{translate:0 7%}
+.loaded .hx-word span{transform:none}
+.loaded .hx-homes,.loaded .hx-img[data-l="front"]{scale:1;translate:0 0}
+.hx-stats{position:relative;padding-top:clamp(20px,4vh,44px);padding-bottom:clamp(48px,8vh,84px)}
 .capsule,.label,.tag,.meta-line,.chip,.nav a,.btn,.filters button{letter-spacing:.012em}
-.hero .lede{margin-top:28px;max-width:62ch}
-.statstrip{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(40px,7vh,76px);border-top:1px solid var(--rule-inv)}
+.statstrip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule-inv)}
 .statstrip>div{padding:24px 22px 4px 26px;border-left:1px solid var(--rule-inv)}
 .statstrip>div:first-child{border-left:0;padding-left:0}
 .statstrip .n{font-size:clamp(40px,4.4vw,62px)}
@@ -193,6 +220,17 @@ section{position:relative}
 .fix-l::before,.fix-l::after{content:"";position:absolute;top:50%;width:8px;height:8px;border-radius:50%;background:var(--purple);transform:translateY(-50%)}
 .fix-l::before{left:-4px}.fix-l::after{right:-4px}
 .is-in .fix-l{transform:none}
+
+/* pictures that drift inside their frame */
+[data-px]{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;will-change:transform}
+.mapbg{position:absolute!important;z-index:0!important;top:0;right:0;width:72%;height:820px;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 62% 66% at 66% 40%,#000 25%,transparent 100%);mask-image:radial-gradient(ellipse 62% 66% at 66% 40%,#000 25%,transparent 100%)}
+.mapbg img{filter:brightness(2.1) contrast(1.1)}
+.mapbg svg{position:absolute;left:66%;top:40%;width:400px;height:400px;margin:-200px;overflow:visible}
+.mapbg .rg{fill:none;stroke:var(--mint);stroke-width:1.5;opacity:.75}
+.mapbg .r2{opacity:.3}
+.mapbg .in{fill:var(--mint)}.mapbg .out{fill:var(--coral)}
+#bidpulse>.container{position:relative;z-index:1}
+#bidpulse .sec-head{max-width:680px}
 
 /* bidpulse: method */
 .mflow{display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}
@@ -243,20 +281,23 @@ section{position:relative}
 .ten p{font-size:var(--fs-m);line-height:1.5}
 .ten .must{margin-top:auto;padding-top:16px;font-size:16px;line-height:1.45;color:var(--ink)}
 .ten .must b{display:block;font-family:var(--font-display);font-weight:400;font-size:var(--fs-label);color:var(--purple);margin-bottom:4px;padding-top:16px;border-top:1px solid var(--rule)}
-.bigq{margin-top:var(--gap);border-radius:var(--r-card);padding:clamp(28px,4vw,48px);background:var(--purple);color:#fff}
+.bigq{position:relative;overflow:hidden;isolation:isolate;margin-top:var(--gap);border-radius:var(--r-card);min-height:clamp(420px,56vh,560px);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(28px,4vw,56px);background:#0b0818;color:#fff}
+.bigq img{z-index:-2;object-position:100% 50%}
+.bigq::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,8,24,.92) 0%,rgba(11,8,24,.7) 42%,rgba(11,8,24,0) 74%)}
 .bigq .label{color:rgba(255,255,255,.8)}
-.bigq p{margin-top:14px;font-family:var(--font-display);font-weight:600;font-size:clamp(26px,3.2vw,44px);line-height:1.1;letter-spacing:-.02em;max-width:34ch;text-wrap:balance}
+.bigq p{margin-top:14px;font-family:var(--font-display);font-weight:600;font-size:clamp(26px,3.2vw,46px);line-height:1.08;letter-spacing:-.02em;max-width:22ch;text-wrap:balance}
 
 /* territories */
 .terrs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
 .terr{overflow:hidden;display:grid;grid-template-rows:auto 1fr}
-.terr .art{position:relative;height:250px;overflow:hidden;display:flex;align-items:flex-end;padding:24px}
-.terr .art svg{position:absolute;inset:0;width:100%;height:100%}
+.terr .art{position:relative;isolation:isolate;height:340px;overflow:hidden;display:flex;align-items:flex-end;padding:24px}
+.terr .art img{z-index:-2;transition:scale 1.2s var(--ease)}
+.terr:hover .art img,.ugc:hover .scr img{scale:1.05}
+.terr .art::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(20deg,rgba(6,4,20,.85) 0%,rgba(6,4,20,.35) 42%,rgba(6,4,20,0) 68%)}
 .terr .line{position:relative;font-family:var(--font-display);font-weight:600;font-size:clamp(28px,2.6vw,36px);line-height:1;letter-spacing:-.025em;color:#fff;max-width:9ch}
-.terr.t1 .art{background:radial-gradient(circle at 20% 0%,rgba(98,82,203,.6),rgba(98,82,203,0) 75%),var(--onyx)}
-.terr.t2 .art{background:radial-gradient(circle at 20% 0%,rgba(0,129,129,.6),rgba(0,129,129,0) 75%),var(--onyx)}
-.terr.t3 .art{background:var(--purple)}
-.terr.t3 .line{max-width:6ch}
+.terr.t1 img{object-position:85% 50%}.terr.t2 img{object-position:62% 50%}.terr.t3 img{object-position:78% 50%}
+.terr.t2 img{filter:brightness(1.35)}
+main .dark{transform-origin:50% 0}
 .terr .bd{padding:24px 24px 26px;display:flex;flex-direction:column;gap:14px}
 .terr h4{font-size:25px;line-height:1.1;margin-top:-6px}
 .terr p{font-size:var(--fs-s);line-height:1.5;color:var(--on-dark)}
@@ -264,9 +305,6 @@ section{position:relative}
 .terr li{font-family:var(--font-display);font-size:17px;line-height:1.25;color:var(--paper-3);padding:11px 0;border-bottom:1px solid var(--rule-inv)}
 .terr .meta{margin-top:auto;padding-top:4px;display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:14.5px;line-height:1.4;color:var(--on-dark)}
 .terr .meta b{display:block;font-family:var(--font-display);font-weight:400;font-size:var(--fs-label);color:var(--on-dark-2);margin-bottom:3px}
-.pl{stroke-dasharray:900;stroke-dashoffset:900}
-.is-in .pl{animation:draw 2.4s var(--ease) forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
 
 /* cases */
 .cases{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
@@ -300,9 +338,10 @@ section{position:relative}
 /* UGC formats */
 .ugcs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
 .ugc{overflow:hidden}
-.ugc .scr{position:relative;height:360px;padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 100% 0%,var(--purple-lift),rgba(98,82,203,0) 78%),#120f2a}
-.ugc .scr.s2{background:radial-gradient(circle at 0% 0%,var(--teal-deep),rgba(0,129,129,0) 80%),#041a1b}
-.ugc .scr.s3{background:radial-gradient(circle at 50% 110%,var(--purple-lift),rgba(98,82,203,0) 72%),radial-gradient(circle at 100% 0%,var(--teal-deep),rgba(0,129,129,0) 62%),#0a1020}
+.ugc .scr{position:relative;overflow:hidden;isolation:isolate;height:500px;padding:22px 24px;display:flex;flex-direction:column;gap:18px;background:#120f2a}
+.ugc .scr img{z-index:-2;object-position:50% 0;transition:scale 1.2s var(--ease)}
+.ugc .scr::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,4,20,.5) 0%,rgba(6,4,20,0) 20%,rgba(6,4,20,0) 42%,rgba(6,4,20,.82) 76%,rgba(6,4,20,.94) 100%)}
+.ugc .cap{margin-top:auto}
 .ugc .rec{display:flex;align-items:center;gap:9px;font-family:var(--font-display);font-size:14px;color:#fff}
 .ugc .rec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--coral)}
 .ugc .cap{font-family:var(--font-display);font-weight:600;font-size:clamp(27px,2.5vw,34px);line-height:1.08;letter-spacing:-.02em;color:#fff;text-wrap:balance}
@@ -479,8 +518,7 @@ section{position:relative}
 @media(max-width:1060px){
   .chain,.scoregrid,.fits,.next,.org{grid-template-columns:1fr}
   .terr,.ugc{grid-template-columns:minmax(260px,38%) 1fr;grid-template-rows:auto;display:grid}
-  .terr .art,.ugc .scr{height:auto;min-height:270px}
-  .terr .art svg{inset:20px 0 auto 0;height:auto;aspect-ratio:400/230}
+  .terr .art{height:auto;min-height:320px}.ugc .scr{height:auto;min-height:440px}
   .terrs,.ugcs,.cases,.cases.two,.prices,.addons{grid-template-columns:1fr}
   .delivs,.mflow,.factrow{grid-template-columns:1fr 1fr}
   .mstep:nth-child(3){border-left:0}.mstep:nth-child(n+3){border-top:1px solid var(--rule-inv)}
@@ -537,8 +575,14 @@ section{position:relative}
   .subhead{flex-direction:column;gap:6px}
   .miss .t{flex-direction:column-reverse;gap:2px}
   .mx-note{align-items:flex-start;flex-direction:column}
-  .terr,.ugc{display:block}.terr .art{height:250px}.terr .art svg{inset:0;height:100%;aspect-ratio:auto}.ugc .scr{height:320px}
+  .terr,.ugc{display:block}.terr .art{height:280px;min-height:0}.ugc .scr{height:440px;min-height:0}
   .hero h1 br{display:none}
+  .hx-stick{--ox:25%}.hx{height:220vh}.hero .lede{text-wrap:balance}
+  .hx-night{background:linear-gradient(180deg,rgba(8,6,34,.88) 0%,rgba(8,6,34,.8) 52%,rgba(8,6,34,.15) 78%,#000 100%)}
+  .hx-ping b{width:200px;height:200px;margin:-100px}
+  .mapbg{width:100%;height:560px;opacity:.45}.mapbg svg{display:none}
+  .bigq{min-height:520px}.bigq img{object-position:93% 50%}
+  .bigq::before{background:linear-gradient(0deg,rgba(11,8,24,.95) 0%,rgba(11,8,24,.75) 46%,rgba(11,8,24,0) 78%)}
   .proof .v{font-size:44px}.proof>div{padding:20px 8px 0 14px}.proof .k{font-size:14.5px;line-height:1.3}
   .loop{aspect-ratio:auto;display:grid;gap:10px}
   .loop .ring{display:none}
@@ -550,12 +594,17 @@ section{position:relative}
 }
 @media(prefers-reduced-motion:reduce){
   .fix-l,.fill,.dots i,.cal-t i,.cs,.stepper .line i,.wave rect{transform:none!important;opacity:1!important}
-  .pl{stroke-dashoffset:0}
+  .hx{height:100vh;height:100svh}.hx-img[data-l="lit"],.hx-night,.hx-copy [data-l="head"]{opacity:1}.hx-word,.hx-img[data-l="front"],.hx-down,.hx-ping{display:none}.hx-ping b,.hx-down i::after{animation:none}
 }
 @media print{
+  .hx{height:auto}.hx-stick{position:relative;height:620px}
+  .hx-stick [data-l]{transform:none!important;scale:1!important;translate:0 0!important}
+  .hx-img[data-l="lit"],.hx-night,.hx-copy [data-l="head"]{opacity:1!important}
+  .hx-word,.hx-img[data-l="front"],.hx-down,.hx-ping{display:none!important}
+  [data-px]{transform:none!important}.mapbg{display:none!important}
+  .hx-stick .hx-homes{translate:0 110px!important}
   .marquee,.hero canvas{display:none!important}.logogrid{display:grid!important}
   .fix-l,.fill,.dots i,.cal-t i,.cs,.stepper .line i,.wave rect{transform:none!important;opacity:1!important}
-  .pl{stroke-dashoffset:0!important}
   .glass,.miss,.step,.pill{break-inside:avoid}
 }
 </style>
@@ -594,13 +643,29 @@ section{position:relative}
 </header>
 
 <!-- ================= 1 HERO ================= -->
-<section class="hero dark blob-bg" id="top">
-  <canvas id="signal" aria-hidden="true"></canvas>
-  <div class="container">
-    <span class="capsule">BidPulse launch · Brief and proposal</span>
+<section class="hero dark" id="top">
+  <div class="hx" id="hx">
+    <div class="hx-stick" id="hxs">
+      <img class="hx-img" data-l="sky" src="assets/hero-sky.jpg" alt="">
+      <canvas id="signal" aria-hidden="true"></canvas>
+      <div class="hx-word" data-l="word" aria-hidden="true"><span>BidPulse</span></div>
+      <div class="hx-homes" data-l="homes">
+        <img class="hx-img" src="assets/hero-homes.webp" alt="A quiet neighbourhood at dusk">
+        <img class="hx-img" data-l="lit" src="assets/hero-homes-lit.webp" alt="">
+        <i class="hx-ping" data-l="ping"><b></b><b></b></i>
+      </div>
+      <div class="hx-night" data-l="night"></div>
+      <img class="hx-img" data-l="front" src="assets/hero-front.webp" alt="">
+      <div class="hx-copy"><div class="container">
+        <span class="capsule">BidPulse launch · Brief and proposal</span>
     <p class="meta-line">Prepared for Michal Nissenson, VP Marketing, IntentIQ · December 2026</p>
-    <h1>BidPulse gave identity a number. <br>Now let’s give it a <em>story</em>.</h1>
-    <p class="lede">You told us our first recap missed the point, and you were right. This version starts where the work starts: cracking the brief for BidPulse. The creative direction, the messaging matrix, the content that makes it believable, and what it costs.</p>
+        <div data-l="head"><h1>BidPulse gave identity a number. <br>Now let’s give it a <em>story</em>.</h1>
+    <p class="lede">You told us our first recap missed the point, and you were right. This version starts where the work starts: cracking the brief for BidPulse. The creative direction, the messaging matrix, the content that makes it believable, and what it costs.</p></div>
+      </div></div>
+      <a class="hx-down" href="#reset" data-l="down" aria-label="Scroll"><i></i></a>
+    </div>
+  </div>
+  <div class="container hx-stats">
     <div class="statstrip">
       <div><div class="n" data-count="91.1%">91.1%</div><div class="l">Intent IQ Strict Accuracy Score on BidPulse</div><div class="src">Source · ExchangeWire, Oct 13, 2026</div></div>
       <div><div class="n" data-count="100">100</div><div class="l">Miles. The threshold that separates the right household from the wrong one</div><div class="src">Source · BidPulse white paper</div></div>
@@ -648,6 +713,7 @@ section{position:relative}
 
 <!-- ================= 3 BIDPULSE ================= -->
 <section class="sec dark blob-bg" id="bidpulse">
+  <div class="mapbg" aria-hidden="true"><img data-px src="assets/map.webp" alt=""><svg viewBox="0 0 400 400"><circle class="rg" cx="200" cy="200" r="150"/><circle class="rg r2" cx="200" cy="200" r="96"/><circle class="in" cx="200" cy="200" r="7"/><circle class="in" cx="246" cy="142" r="5"/><circle class="in" cx="146" cy="236" r="5"/><circle class="out" cx="382" cy="70" r="6"/></svg></div>
   <div class="container">
     <div class="sec-head reveal">
       <span class="capsule">What we understand · BidPulse</span>
@@ -722,7 +788,7 @@ section{position:relative}
         <p>BidPulse is a methodology and a live meter, published on its own domain, from a company that sells identity. The market needs to know what it is being asked to do: trust it, use it or buy something.</p>
         <div class="must"><b>The work must</b>Define what BidPulse is in one sentence, and how it relates to the Intent IQ brand.</div></article>
     </div>
-    <div class="bigq reveal"><span class="label">The brief, in one question</span><p>How do we make the industry care about a number it has never had to look at, and trust the company that built the scale?</p></div>
+    <div class="bigq reveal"><img data-px src="assets/sofa.webp" alt="A couple watching television at night"><span class="label">The brief, in one question</span><p>How do we make the industry care about a number it has never had to look at, and trust the company that built the scale?</p></div>
   </div>
 </section>
 
@@ -736,21 +802,21 @@ section{position:relative}
     </div>
     <div class="terrs">
       <article class="terr glass t1 reveal" data-inview>
-        <div class="art"><svg viewBox="0 0 400 230" preserveAspectRatio="none" aria-hidden="true"><g stroke="rgba(255,255,255,.07)"><path d="M0 46h400M0 92h400M0 138h400M0 184h400M80 0v230M160 0v230M240 0v230M320 0v230"/></g><path class="pl" d="M0 96h96l14-12 12 24 16-70 18 96 14-50 10 12h220" fill="none" stroke="var(--mint)" stroke-width="2.5" stroke-linejoin="round"/></svg><div class="line">Identity, measured.</div></div>
+        <div class="art"><img data-px src="assets/territory-a.webp" alt="A measuring lens with one pulse line"><div class="line">Identity, measured.</div></div>
         <div class="bd"><span class="tag">Territory A · The instrument</span><h4>From guesswork to science</h4>
           <p>BidPulse as a scientific instrument. Calm, precise, evidence first. The meter is the hero and the pulse line is the signature.</p>
           <ul><li>Identity finally has a number.</li><li>Don’t trust. Measure.</li><li>The pulse of every bid.</li></ul>
           <div class="meta"><div><b>Strongest with</b>DSPs, SSPs, identity providers</div><div><b>Watch out for</b>Can feel cold. Needs a human entry point.</div></div></div>
       </article>
       <article class="terr glass t2 reveal" data-inview>
-        <div class="art"><svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="rgba(255,255,255,.10)"><circle cx="40" cy="40" r="2"/><circle cx="80" cy="40" r="2"/><circle cx="120" cy="40" r="2"/><circle cx="160" cy="40" r="2"/><circle cx="200" cy="40" r="2"/><circle cx="240" cy="40" r="2"/><circle cx="280" cy="40" r="2"/><circle cx="320" cy="40" r="2"/><circle cx="360" cy="40" r="2"/><circle cx="40" cy="80" r="2"/><circle cx="80" cy="80" r="2"/><circle cx="120" cy="80" r="2"/><circle cx="160" cy="80" r="2"/><circle cx="200" cy="80" r="2"/><circle cx="240" cy="80" r="2"/><circle cx="280" cy="80" r="2"/><circle cx="320" cy="80" r="2"/><circle cx="360" cy="80" r="2"/><circle cx="40" cy="120" r="2"/><circle cx="80" cy="120" r="2"/><circle cx="120" cy="120" r="2"/><circle cx="160" cy="120" r="2"/><circle cx="200" cy="120" r="2"/><circle cx="240" cy="120" r="2"/><circle cx="280" cy="120" r="2"/><circle cx="320" cy="120" r="2"/><circle cx="360" cy="120" r="2"/></g><circle cx="84" cy="62" r="30" fill="rgba(33,216,216,.12)" stroke="var(--mint)" stroke-dasharray="4 5"/><circle cx="84" cy="62" r="6" fill="var(--mint)"/><path class="pl" d="M92 60C170 20 260 30 330 96" fill="none" stroke="var(--coral)" stroke-width="2" /><circle cx="332" cy="98" r="7" fill="none" stroke="var(--coral)" stroke-width="2.5"/></svg><div class="line">Right ad. Wrong house.</div></div>
+        <div class="art"><img data-px src="assets/territory-b.webp" alt="Two houses at night, one window lit"><div class="line">Right ad. Wrong house.</div></div>
         <div class="bd"><span class="tag">Territory B · The human error</span><h4>The wrong household</h4>
           <p>Make the invisible mistake concrete. One home that should have seen the ad, another, far away, that did. Simple, visual, a little uncomfortable.</p>
           <ul><li>You bid on a household. Did you reach it?</li><li>Somewhere, the wrong family is watching your ad.</li><li>Check the address before you pay for it.</li></ul>
           <div class="meta"><div><b>Strongest with</b>Advertisers and agencies</div><div><b>Watch out for</b>Needs the science close behind to stay credible.</div></div></div>
       </article>
       <article class="terr glass t3 reveal" data-inview>
-        <div class="art"><svg viewBox="0 0 400 230" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g fill="rgba(255,255,255,.16)"><rect x="232" y="30" width="26" height="170" rx="6"/><rect x="270" y="110" width="26" height="90" rx="6"/><rect x="308" y="124" width="26" height="76" rx="6"/><rect x="346" y="150" width="26" height="50" rx="6" fill="none" stroke="rgba(255,255,255,.5)" stroke-dasharray="4 4"/></g><rect x="232" y="30" width="26" height="170" rx="6" fill="var(--mint)"/><text x="359" y="142" text-anchor="middle" font-size="20" fill="#fff" font-family="Uni Sans,Source Sans 3,sans-serif">?</text></svg><div class="line">Show your score.</div></div>
+        <div class="art"><img data-px src="assets/territory-c.webp" alt="Columns of light, the last one empty"><div class="line">Show your score.</div></div>
         <div class="bd"><span class="tag">Territory C · The open challenge</span><h4>Same test. Same rules. Everyone.</h4>
           <p>BidPulse as a public standard and an invitation. Confident and open: here is the method, here is our score, run yours.</p>
           <ul><li>Every ID has a pulse. Check it.</li><li>We published ours. Your turn.</li><li>Ask your partners one question: what’s your score?</li></ul>
@@ -822,9 +888,9 @@ section{position:relative}
       <p class="lede">The hardest tension in the brief is that Intent IQ built the scale. User-generated content answers it directly: real practitioners, in their own words, on their own cameras. The same pieces run as organic posts and as paid ads.</p>
     </div>
     <div class="ugcs">
-      <article class="ugc glass reveal"><div class="scr"><span class="rec">UGC · 0:42</span><div class="cap">“I ran our score. I did not expect that.”</div><svg class="wave" viewBox="0 0 319 46" preserveAspectRatio="none" aria-hidden="true"><rect class="p" x="0" y="7.0" width="3.5" height="32.0" rx="1.75"/><rect class="p" x="7" y="11.4" width="3.5" height="23.2" rx="1.75"/><rect class="p" x="14" y="13.6" width="3.5" height="18.8" rx="1.75"/><rect class="p" x="21" y="19.4" width="3.5" height="7.2" rx="1.75"/><rect class="p" x="28" y="19.8" width="3.5" height="6.3" rx="1.75"/><rect class="p" x="35" y="17.9" width="3.5" height="10.2" rx="1.75"/><rect class="p" x="42" y="12.1" width="3.5" height="21.8" rx="1.75"/><rect class="p" x="49" y="13.1" width="3.5" height="19.8" rx="1.75"/><rect class="p" x="56" y="15.9" width="3.5" height="14.3" rx="1.75"/><rect class="p" x="63" y="15.7" width="3.5" height="14.7" rx="1.75"/><rect class="p" x="70" y="7.4" width="3.5" height="31.3" rx="1.75"/><rect class="p" x="77" y="2.6" width="3.5" height="40.8" rx="1.75"/><rect class="p" x="84" y="8.1" width="3.5" height="29.7" rx="1.75"/><rect class="p" x="91" y="13.7" width="3.5" height="18.6" rx="1.75"/><rect class="p" x="98" y="18.0" width="3.5" height="10.0" rx="1.75"/><rect class="p" x="105" y="11.8" width="3.5" height="22.5" rx="1.75"/><rect class="p" x="112" y="15.9" width="3.5" height="14.3" rx="1.75"/><rect x="119" y="17.1" width="3.5" height="11.8" rx="1.75"/><rect x="126" y="19.7" width="3.5" height="6.7" rx="1.75"/><rect x="133" y="19.4" width="3.5" height="7.3" rx="1.75"/><rect x="140" y="15.1" width="3.5" height="15.8" rx="1.75"/><rect x="147" y="8.7" width="3.5" height="28.7" rx="1.75"/><rect x="154" y="7.2" width="3.5" height="31.5" rx="1.75"/><rect x="161" y="12.1" width="3.5" height="21.9" rx="1.75"/><rect x="168" y="19.4" width="3.5" height="7.1" rx="1.75"/><rect x="175" y="11.9" width="3.5" height="22.3" rx="1.75"/><rect x="182" y="3.2" width="3.5" height="39.7" rx="1.75"/><rect x="189" y="10.6" width="3.5" height="24.7" rx="1.75"/><rect x="196" y="11.7" width="3.5" height="22.7" rx="1.75"/><rect x="203" y="19.6" width="3.5" height="6.7" rx="1.75"/><rect x="210" y="16.9" width="3.5" height="12.2" rx="1.75"/><rect x="217" y="18.8" width="3.5" height="8.4" rx="1.75"/><rect x="224" y="17.6" width="3.5" height="10.7" rx="1.75"/><rect x="231" y="16.1" width="3.5" height="13.7" rx="1.75"/><rect x="238" y="18.6" width="3.5" height="8.8" rx="1.75"/><rect x="245" y="14.4" width="3.5" height="17.2" rx="1.75"/><rect x="252" y="8.7" width="3.5" height="28.6" rx="1.75"/><rect x="259" y="2.5" width="3.5" height="40.9" rx="1.75"/><rect x="266" y="10.4" width="3.5" height="25.2" rx="1.75"/><rect x="273" y="15.5" width="3.5" height="15.0" rx="1.75"/><rect x="280" y="16.5" width="3.5" height="13.0" rx="1.75"/><rect x="287" y="7.4" width="3.5" height="31.3" rx="1.75"/><rect x="294" y="11.9" width="3.5" height="22.2" rx="1.75"/><rect x="301" y="13.2" width="3.5" height="19.7" rx="1.75"/><rect x="308" y="18.8" width="3.5" height="8.3" rx="1.75"/><rect x="315" y="19.9" width="3.5" height="6.2" rx="1.75"/></svg></div><div class="pb"><span class="tag">Format 01 · The reaction</span><h4>“I ran my score”</h4><p>A media buyer or ad ops lead sees their own results for the first time and talks through what it means for their next plan.</p></div></article>
-      <article class="ugc glass reveal"><div class="scr s2"><span class="rec">UGC · 0:58</span><div class="cap">“It is one question: was this ID ever within 100 miles?”</div><svg class="wave" viewBox="0 0 319 46" preserveAspectRatio="none" aria-hidden="true"><rect class="p" x="0" y="7.5" width="3.5" height="30.9" rx="1.75"/><rect class="p" x="7" y="16.1" width="3.5" height="13.7" rx="1.75"/><rect class="p" x="14" y="14.7" width="3.5" height="16.5" rx="1.75"/><rect class="p" x="21" y="7.3" width="3.5" height="31.4" rx="1.75"/><rect class="p" x="28" y="10.9" width="3.5" height="24.2" rx="1.75"/><rect class="p" x="35" y="12.3" width="3.5" height="21.4" rx="1.75"/><rect class="p" x="42" y="19.0" width="3.5" height="8.1" rx="1.75"/><rect class="p" x="49" y="19.6" width="3.5" height="6.8" rx="1.75"/><rect class="p" x="56" y="18.5" width="3.5" height="8.9" rx="1.75"/><rect class="p" x="63" y="13.0" width="3.5" height="20.0" rx="1.75"/><rect class="p" x="70" y="13.0" width="3.5" height="20.0" rx="1.75"/><rect class="p" x="77" y="14.7" width="3.5" height="16.6" rx="1.75"/><rect class="p" x="84" y="17.3" width="3.5" height="11.5" rx="1.75"/><rect class="p" x="91" y="8.7" width="3.5" height="28.5" rx="1.75"/><rect class="p" x="98" y="2.7" width="3.5" height="40.5" rx="1.75"/><rect class="p" x="105" y="7.3" width="3.5" height="31.3" rx="1.75"/><rect class="p" x="112" y="11.8" width="3.5" height="22.3" rx="1.75"/><rect class="p" x="119" y="19.0" width="3.5" height="8.0" rx="1.75"/><rect class="p" x="126" y="12.1" width="3.5" height="21.7" rx="1.75"/><rect class="p" x="133" y="15.4" width="3.5" height="15.2" rx="1.75"/><rect class="p" x="140" y="16.1" width="3.5" height="13.9" rx="1.75"/><rect class="p" x="147" y="20.0" width="3.5" height="6.1" rx="1.75"/><rect class="p" x="154" y="19.9" width="3.5" height="6.1" rx="1.75"/><rect class="p" x="161" y="16.1" width="3.5" height="13.8" rx="1.75"/><rect class="p" x="168" y="9.7" width="3.5" height="26.6" rx="1.75"/><rect class="p" x="175" y="7.2" width="3.5" height="31.7" rx="1.75"/><rect x="182" y="11.0" width="3.5" height="24.0" rx="1.75"/><rect x="189" y="18.6" width="3.5" height="8.8" rx="1.75"/><rect x="196" y="13.2" width="3.5" height="19.7" rx="1.75"/><rect x="203" y="3.6" width="3.5" height="38.8" rx="1.75"/><rect x="210" y="10.2" width="3.5" height="25.6" rx="1.75"/><rect x="217" y="10.1" width="3.5" height="25.9" rx="1.75"/><rect x="224" y="18.9" width="3.5" height="8.3" rx="1.75"/><rect x="231" y="17.1" width="3.5" height="11.8" rx="1.75"/><rect x="238" y="18.2" width="3.5" height="9.5" rx="1.75"/><rect x="245" y="18.5" width="3.5" height="9.0" rx="1.75"/><rect x="252" y="16.3" width="3.5" height="13.4" rx="1.75"/><rect x="259" y="17.8" width="3.5" height="10.4" rx="1.75"/><rect x="266" y="15.9" width="3.5" height="14.2" rx="1.75"/><rect x="273" y="9.9" width="3.5" height="26.2" rx="1.75"/><rect x="280" y="2.7" width="3.5" height="40.7" rx="1.75"/><rect x="287" y="9.7" width="3.5" height="26.6" rx="1.75"/><rect x="294" y="13.5" width="3.5" height="19.0" rx="1.75"/><rect x="301" y="17.5" width="3.5" height="11.0" rx="1.75"/><rect x="308" y="8.0" width="3.5" height="30.1" rx="1.75"/><rect x="315" y="11.3" width="3.5" height="23.3" rx="1.75"/></svg></div><div class="pb"><span class="tag">Format 02 · The explainer</span><h4>The method in a minute</h4><p>A practitioner explains the test in plain language. No logo on screen until the end. The independence is the point.</p></div></article>
-      <article class="ugc glass reveal"><div class="scr s3"><span class="rec">UGC · 0:35</span><div class="cap">“Do you know how accurate your IDs are?”</div><svg class="wave" viewBox="0 0 319 46" preserveAspectRatio="none" aria-hidden="true"><rect class="p" x="0" y="15.0" width="3.5" height="16.0" rx="1.75"/><rect class="p" x="7" y="6.0" width="3.5" height="34.1" rx="1.75"/><rect class="p" x="14" y="4.3" width="3.5" height="37.3" rx="1.75"/><rect class="p" x="21" y="7.9" width="3.5" height="30.3" rx="1.75"/><rect class="p" x="28" y="15.9" width="3.5" height="14.1" rx="1.75"/><rect class="p" x="35" y="15.5" width="3.5" height="15.0" rx="1.75"/><rect class="p" x="42" y="8.5" width="3.5" height="29.0" rx="1.75"/><rect class="p" x="49" y="13.0" width="3.5" height="20.1" rx="1.75"/><rect class="p" x="56" y="14.2" width="3.5" height="17.5" rx="1.75"/><rect x="63" y="19.4" width="3.5" height="7.1" rx="1.75"/><rect x="70" y="19.6" width="3.5" height="6.8" rx="1.75"/><rect x="77" y="17.0" width="3.5" height="12.1" rx="1.75"/><rect x="84" y="10.7" width="3.5" height="24.5" rx="1.75"/><rect x="91" y="11.0" width="3.5" height="23.9" rx="1.75"/><rect x="98" y="14.1" width="3.5" height="17.8" rx="1.75"/><rect x="105" y="17.1" width="3.5" height="11.8" rx="1.75"/><rect x="112" y="9.1" width="3.5" height="27.8" rx="1.75"/><rect x="119" y="2.4" width="3.5" height="41.3" rx="1.75"/><rect x="126" y="8.6" width="3.5" height="28.9" rx="1.75"/><rect x="133" y="12.2" width="3.5" height="21.6" rx="1.75"/><rect x="140" y="19.3" width="3.5" height="7.4" rx="1.75"/><rect x="147" y="13.7" width="3.5" height="18.5" rx="1.75"/><rect x="154" y="16.6" width="3.5" height="12.9" rx="1.75"/><rect x="161" y="18.7" width="3.5" height="8.7" rx="1.75"/><rect x="168" y="18.8" width="3.5" height="8.4" rx="1.75"/><rect x="175" y="20.0" width="3.5" height="6.0" rx="1.75"/><rect x="182" y="14.8" width="3.5" height="16.4" rx="1.75"/><rect x="189" y="8.5" width="3.5" height="29.0" rx="1.75"/><rect x="196" y="5.3" width="3.5" height="35.4" rx="1.75"/><rect x="203" y="10.9" width="3.5" height="24.2" rx="1.75"/><rect x="210" y="18.3" width="3.5" height="9.3" rx="1.75"/><rect x="217" y="13.9" width="3.5" height="18.2" rx="1.75"/><rect x="224" y="4.4" width="3.5" height="37.2" rx="1.75"/><rect x="231" y="11.8" width="3.5" height="22.5" rx="1.75"/><rect x="238" y="11.4" width="3.5" height="23.1" rx="1.75"/><rect x="245" y="19.0" width="3.5" height="8.0" rx="1.75"/><rect x="252" y="18.3" width="3.5" height="9.4" rx="1.75"/><rect x="259" y="20.0" width="3.5" height="6.1" rx="1.75"/><rect x="266" y="16.1" width="3.5" height="13.9" rx="1.75"/><rect x="273" y="14.3" width="3.5" height="17.4" rx="1.75"/><rect x="280" y="17.3" width="3.5" height="11.4" rx="1.75"/><rect x="287" y="15.3" width="3.5" height="15.4" rx="1.75"/><rect x="294" y="9.8" width="3.5" height="26.4" rx="1.75"/><rect x="301" y="1.6" width="3.5" height="42.7" rx="1.75"/><rect x="308" y="10.4" width="3.5" height="25.3" rx="1.75"/><rect x="315" y="13.5" width="3.5" height="19.1" rx="1.75"/></svg></div><div class="pb"><span class="tag">Format 03 · The show floor</span><h4>One question at the conference</h4><p>Short on-camera answers from people you meet at shows. A reason to start a conversation, and content for later ads.</p></div></article>
+      <article class="ugc glass reveal"><div class="scr"><img data-px src="assets/ugc-1.webp" alt="A media buyer reacting at the desk"><span class="rec">UGC · 0:42</span><div class="cap">“I ran our score. I did not expect that.”</div><svg class="wave" viewBox="0 0 319 46" preserveAspectRatio="none" aria-hidden="true"><rect class="p" x="0" y="7.0" width="3.5" height="32.0" rx="1.75"/><rect class="p" x="7" y="11.4" width="3.5" height="23.2" rx="1.75"/><rect class="p" x="14" y="13.6" width="3.5" height="18.8" rx="1.75"/><rect class="p" x="21" y="19.4" width="3.5" height="7.2" rx="1.75"/><rect class="p" x="28" y="19.8" width="3.5" height="6.3" rx="1.75"/><rect class="p" x="35" y="17.9" width="3.5" height="10.2" rx="1.75"/><rect class="p" x="42" y="12.1" width="3.5" height="21.8" rx="1.75"/><rect class="p" x="49" y="13.1" width="3.5" height="19.8" rx="1.75"/><rect class="p" x="56" y="15.9" width="3.5" height="14.3" rx="1.75"/><rect class="p" x="63" y="15.7" width="3.5" height="14.7" rx="1.75"/><rect class="p" x="70" y="7.4" width="3.5" height="31.3" rx="1.75"/><rect class="p" x="77" y="2.6" width="3.5" height="40.8" rx="1.75"/><rect class="p" x="84" y="8.1" width="3.5" height="29.7" rx="1.75"/><rect class="p" x="91" y="13.7" width="3.5" height="18.6" rx="1.75"/><rect class="p" x="98" y="18.0" width="3.5" height="10.0" rx="1.75"/><rect class="p" x="105" y="11.8" width="3.5" height="22.5" rx="1.75"/><rect class="p" x="112" y="15.9" width="3.5" height="14.3" rx="1.75"/><rect x="119" y="17.1" width="3.5" height="11.8" rx="1.75"/><rect x="126" y="19.7" width="3.5" height="6.7" rx="1.75"/><rect x="133" y="19.4" width="3.5" height="7.3" rx="1.75"/><rect x="140" y="15.1" width="3.5" height="15.8" rx="1.75"/><rect x="147" y="8.7" width="3.5" height="28.7" rx="1.75"/><rect x="154" y="7.2" width="3.5" height="31.5" rx="1.75"/><rect x="161" y="12.1" width="3.5" height="21.9" rx="1.75"/><rect x="168" y="19.4" width="3.5" height="7.1" rx="1.75"/><rect x="175" y="11.9" width="3.5" height="22.3" rx="1.75"/><rect x="182" y="3.2" width="3.5" height="39.7" rx="1.75"/><rect x="189" y="10.6" width="3.5" height="24.7" rx="1.75"/><rect x="196" y="11.7" width="3.5" height="22.7" rx="1.75"/><rect x="203" y="19.6" width="3.5" height="6.7" rx="1.75"/><rect x="210" y="16.9" width="3.5" height="12.2" rx="1.75"/><rect x="217" y="18.8" width="3.5" height="8.4" rx="1.75"/><rect x="224" y="17.6" width="3.5" height="10.7" rx="1.75"/><rect x="231" y="16.1" width="3.5" height="13.7" rx="1.75"/><rect x="238" y="18.6" width="3.5" height="8.8" rx="1.75"/><rect x="245" y="14.4" width="3.5" height="17.2" rx="1.75"/><rect x="252" y="8.7" width="3.5" height="28.6" rx="1.75"/><rect x="259" y="2.5" width="3.5" height="40.9" rx="1.75"/><rect x="266" y="10.4" width="3.5" height="25.2" rx="1.75"/><rect x="273" y="15.5" width="3.5" height="15.0" rx="1.75"/><rect x="280" y="16.5" width="3.5" height="13.0" rx="1.75"/><rect x="287" y="7.4" width="3.5" height="31.3" rx="1.75"/><rect x="294" y="11.9" width="3.5" height="22.2" rx="1.75"/><rect x="301" y="13.2" width="3.5" height="19.7" rx="1.75"/><rect x="308" y="18.8" width="3.5" height="8.3" rx="1.75"/><rect x="315" y="19.9" width="3.5" height="6.2" rx="1.75"/></svg></div><div class="pb"><span class="tag">Format 01 · The reaction</span><h4>“I ran my score”</h4><p>A media buyer or ad ops lead sees their own results for the first time and talks through what it means for their next plan.</p></div></article>
+      <article class="ugc glass reveal"><div class="scr s2"><img data-px src="assets/ugc-2.webp" alt="A practitioner explaining on camera"><span class="rec">UGC · 0:58</span><div class="cap">“It is one question: was this ID ever within 100 miles?”</div><svg class="wave" viewBox="0 0 319 46" preserveAspectRatio="none" aria-hidden="true"><rect class="p" x="0" y="7.5" width="3.5" height="30.9" rx="1.75"/><rect class="p" x="7" y="16.1" width="3.5" height="13.7" rx="1.75"/><rect class="p" x="14" y="14.7" width="3.5" height="16.5" rx="1.75"/><rect class="p" x="21" y="7.3" width="3.5" height="31.4" rx="1.75"/><rect class="p" x="28" y="10.9" width="3.5" height="24.2" rx="1.75"/><rect class="p" x="35" y="12.3" width="3.5" height="21.4" rx="1.75"/><rect class="p" x="42" y="19.0" width="3.5" height="8.1" rx="1.75"/><rect class="p" x="49" y="19.6" width="3.5" height="6.8" rx="1.75"/><rect class="p" x="56" y="18.5" width="3.5" height="8.9" rx="1.75"/><rect class="p" x="63" y="13.0" width="3.5" height="20.0" rx="1.75"/><rect class="p" x="70" y="13.0" width="3.5" height="20.0" rx="1.75"/><rect class="p" x="77" y="14.7" width="3.5" height="16.6" rx="1.75"/><rect class="p" x="84" y="17.3" width="3.5" height="11.5" rx="1.75"/><rect class="p" x="91" y="8.7" width="3.5" height="28.5" rx="1.75"/><rect class="p" x="98" y="2.7" width="3.5" height="40.5" rx="1.75"/><rect class="p" x="105" y="7.3" width="3.5" height="31.3" rx="1.75"/><rect class="p" x="112" y="11.8" width="3.5" height="22.3" rx="1.75"/><rect class="p" x="119" y="19.0" width="3.5" height="8.0" rx="1.75"/><rect class="p" x="126" y="12.1" width="3.5" height="21.7" rx="1.75"/><rect class="p" x="133" y="15.4" width="3.5" height="15.2" rx="1.75"/><rect class="p" x="140" y="16.1" width="3.5" height="13.9" rx="1.75"/><rect class="p" x="147" y="20.0" width="3.5" height="6.1" rx="1.75"/><rect class="p" x="154" y="19.9" width="3.5" height="6.1" rx="1.75"/><rect class="p" x="161" y="16.1" width="3.5" height="13.8" rx="1.75"/><rect class="p" x="168" y="9.7" width="3.5" height="26.6" rx="1.75"/><rect class="p" x="175" y="7.2" width="3.5" height="31.7" rx="1.75"/><rect x="182" y="11.0" width="3.5" height="24.0" rx="1.75"/><rect x="189" y="18.6" width="3.5" height="8.8" rx="1.75"/><rect x="196" y="13.2" width="3.5" height="19.7" rx="1.75"/><rect x="203" y="3.6" width="3.5" height="38.8" rx="1.75"/><rect x="210" y="10.2" width="3.5" height="25.6" rx="1.75"/><rect x="217" y="10.1" width="3.5" height="25.9" rx="1.75"/><rect x="224" y="18.9" width="3.5" height="8.3" rx="1.75"/><rect x="231" y="17.1" width="3.5" height="11.8" rx="1.75"/><rect x="238" y="18.2" width="3.5" height="9.5" rx="1.75"/><rect x="245" y="18.5" width="3.5" height="9.0" rx="1.75"/><rect x="252" y="16.3" width="3.5" height="13.4" rx="1.75"/><rect x="259" y="17.8" width="3.5" height="10.4" rx="1.75"/><rect x="266" y="15.9" width="3.5" height="14.2" rx="1.75"/><rect x="273" y="9.9" width="3.5" height="26.2" rx="1.75"/><rect x="280" y="2.7" width="3.5" height="40.7" rx="1.75"/><rect x="287" y="9.7" width="3.5" height="26.6" rx="1.75"/><rect x="294" y="13.5" width="3.5" height="19.0" rx="1.75"/><rect x="301" y="17.5" width="3.5" height="11.0" rx="1.75"/><rect x="308" y="8.0" width="3.5" height="30.1" rx="1.75"/><rect x="315" y="11.3" width="3.5" height="23.3" rx="1.75"/></svg></div><div class="pb"><span class="tag">Format 02 · The explainer</span><h4>The method in a minute</h4><p>A practitioner explains the test in plain language. No logo on screen until the end. The independence is the point.</p></div></article>
+      <article class="ugc glass reveal"><div class="scr s3"><img data-px src="assets/ugc-3.webp" alt="A visitor answering a question on a show floor"><span class="rec">UGC · 0:35</span><div class="cap">“Do you know how accurate your IDs are?”</div><svg class="wave" viewBox="0 0 319 46" preserveAspectRatio="none" aria-hidden="true"><rect class="p" x="0" y="15.0" width="3.5" height="16.0" rx="1.75"/><rect class="p" x="7" y="6.0" width="3.5" height="34.1" rx="1.75"/><rect class="p" x="14" y="4.3" width="3.5" height="37.3" rx="1.75"/><rect class="p" x="21" y="7.9" width="3.5" height="30.3" rx="1.75"/><rect class="p" x="28" y="15.9" width="3.5" height="14.1" rx="1.75"/><rect class="p" x="35" y="15.5" width="3.5" height="15.0" rx="1.75"/><rect class="p" x="42" y="8.5" width="3.5" height="29.0" rx="1.75"/><rect class="p" x="49" y="13.0" width="3.5" height="20.1" rx="1.75"/><rect class="p" x="56" y="14.2" width="3.5" height="17.5" rx="1.75"/><rect x="63" y="19.4" width="3.5" height="7.1" rx="1.75"/><rect x="70" y="19.6" width="3.5" height="6.8" rx="1.75"/><rect x="77" y="17.0" width="3.5" height="12.1" rx="1.75"/><rect x="84" y="10.7" width="3.5" height="24.5" rx="1.75"/><rect x="91" y="11.0" width="3.5" height="23.9" rx="1.75"/><rect x="98" y="14.1" width="3.5" height="17.8" rx="1.75"/><rect x="105" y="17.1" width="3.5" height="11.8" rx="1.75"/><rect x="112" y="9.1" width="3.5" height="27.8" rx="1.75"/><rect x="119" y="2.4" width="3.5" height="41.3" rx="1.75"/><rect x="126" y="8.6" width="3.5" height="28.9" rx="1.75"/><rect x="133" y="12.2" width="3.5" height="21.6" rx="1.75"/><rect x="140" y="19.3" width="3.5" height="7.4" rx="1.75"/><rect x="147" y="13.7" width="3.5" height="18.5" rx="1.75"/><rect x="154" y="16.6" width="3.5" height="12.9" rx="1.75"/><rect x="161" y="18.7" width="3.5" height="8.7" rx="1.75"/><rect x="168" y="18.8" width="3.5" height="8.4" rx="1.75"/><rect x="175" y="20.0" width="3.5" height="6.0" rx="1.75"/><rect x="182" y="14.8" width="3.5" height="16.4" rx="1.75"/><rect x="189" y="8.5" width="3.5" height="29.0" rx="1.75"/><rect x="196" y="5.3" width="3.5" height="35.4" rx="1.75"/><rect x="203" y="10.9" width="3.5" height="24.2" rx="1.75"/><rect x="210" y="18.3" width="3.5" height="9.3" rx="1.75"/><rect x="217" y="13.9" width="3.5" height="18.2" rx="1.75"/><rect x="224" y="4.4" width="3.5" height="37.2" rx="1.75"/><rect x="231" y="11.8" width="3.5" height="22.5" rx="1.75"/><rect x="238" y="11.4" width="3.5" height="23.1" rx="1.75"/><rect x="245" y="19.0" width="3.5" height="8.0" rx="1.75"/><rect x="252" y="18.3" width="3.5" height="9.4" rx="1.75"/><rect x="259" y="20.0" width="3.5" height="6.1" rx="1.75"/><rect x="266" y="16.1" width="3.5" height="13.9" rx="1.75"/><rect x="273" y="14.3" width="3.5" height="17.4" rx="1.75"/><rect x="280" y="17.3" width="3.5" height="11.4" rx="1.75"/><rect x="287" y="15.3" width="3.5" height="15.4" rx="1.75"/><rect x="294" y="9.8" width="3.5" height="26.4" rx="1.75"/><rect x="301" y="1.6" width="3.5" height="42.7" rx="1.75"/><rect x="308" y="10.4" width="3.5" height="25.3" rx="1.75"/><rect x="315" y="13.5" width="3.5" height="19.1" rx="1.75"/></svg></div><div class="pb"><span class="tag">Format 03 · The show floor</span><h4>One question at the conference</h4><p>Short on-camera answers from people you meet at shows. A reason to start a conversation, and content for later ads.</p></div></article>
     </div>
 
     <div class="subhead reveal"><h3>One shoot, two lives</h3><span class="label">How UGC moves from organic to paid</span></div>
@@ -1089,6 +1155,9 @@ section{position:relative}
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var $=function(s,c){return (c||document).querySelector(s);},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
 
+document.documentElement.classList.add('js');
+var heroP=RM?1:0;
+
 /* reveal */
 var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('is-in');io.unobserve(en.target);}});},{threshold:0.08,rootMargin:'0px 0px -6% 0px'});
 $$('.reveal,[data-inview]').forEach(function(el){io.observe(el);});
@@ -1105,29 +1174,71 @@ function countUp(el){
 var co=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){countUp(en.target);co.unobserve(en.target);}});},{threshold:0.6});
 $$('[data-count]').forEach(function(el){co.observe(el);});
 
-/* hero signal: lines drift out of sync, then align */
+/* hero signal: lines drift out of sync, and the scroll aligns them */
 (function(cv){
   if(!cv)return;
   var css=getComputedStyle(document.documentElement),mint=css.getPropertyValue('--mint').trim(),purple=css.getPropertyValue('--purple-lift').trim();
-  var ctx=cv.getContext('2d'),W=0,H=0,dpr=Math.min(2,devicePixelRatio||1),t0=performance.now(),vis=true,n=9,period=11,lines=[];
+  var ctx=cv.getContext('2d'),W=0,H=0,dpr=Math.min(2,devicePixelRatio||1),t0=performance.now(),vis=true,n=9,lines=[];
   function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);if(RM)frame(t0);}
   for(var i=0;i<n;i++)lines.push({off:(Math.random()*2-1)*2.6,k:0.004+Math.random()*0.01,w:0.3+Math.random()*0.7});
-  function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}
-  function sync(u){return u<.42?1:u<.58?1-ease((u-.42)/.16):u<.84?0:ease((u-.84)/.16);}
   function frame(now){
     if(!RM)requestAnimationFrame(frame);if(!vis)return;
-    var t=RM?0:(now-t0)/1000,s=RM?0:sync((t%period)/period),A=Math.min(46,H*0.045);
+    var t=RM?0:(now-t0)/1000,s=1-heroP,A=Math.min(46,H*0.045);
     ctx.clearRect(0,0,W,H);
     lines.forEach(function(L,i){
-      var y0=H*(0.30+0.55*i/8),hot=i===3||i===6;ctx.beginPath();
+      var y0=H*(0.10+0.44*i/8),hot=i===3||i===6;ctx.beginPath();
       for(var x=-10;x<=W+10;x+=6){var y=y0+A*Math.sin(x*0.0062+t*0.55+s*L.off)+s*A*0.55*Math.sin(x*L.k+t*L.w*2+i);if(x<=-10)ctx.moveTo(x,y);else ctx.lineTo(x,y);}
-      ctx.globalAlpha=i===3?.5:i===6?.9:.1;ctx.strokeStyle=i===3?mint:i===6?purple:'#fff';ctx.lineWidth=hot?1.6:1.1;ctx.stroke();
+      ctx.globalAlpha=i===3?.75:i===6?.6:.16;ctx.strokeStyle=i===3?mint:i===6?purple:'#fff';ctx.lineWidth=hot?1.6:1.1;ctx.stroke();
     });
     ctx.globalAlpha=1;
   }
   new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(cv);
   size();addEventListener('resize',size);if(!RM)requestAnimationFrame(frame);
 })($('#signal'));
+
+/* layered hero: roofs drop away, homes light up, headline lands in the sky */
+(function(){
+  var hx=$('#hx'),st=$('#hxs');if(!hx)return;
+  var L=function(k){return $('[data-l="'+k+'"]',hx);},sky=L('sky'),word=L('word'),homes=L('homes'),lit=L('lit'),ping=L('ping'),night=L('night'),front=L('front'),head=L('head'),down=L('down');
+  var IW=2720,IH=1530,ROOF=.5,HX=.305,HY=.735,p=0,mx=0,my=0,tx=0,ty=0,W,H,small,fs,lt=performance.now();
+  var cl=function(v){return Math.min(1,Math.max(0,v));},ss=function(a,b,v){v=cl((v-a)/(b-a));return v*v*(3-2*v);};
+  function layout(){
+    W=st.clientWidth;H=st.clientHeight;small=W<=560;
+    var ox=small?.25:.5,s=Math.max(W/IW,H/IH),top=(H-IH*s)/2,left=(W-IW*s)*ox,roof=top+ROOF*IH*s;
+    fs=Math.min(W*(small?.25:.262),(roof-175)/.72);word.style.setProperty('--ws',fs+'px');word.style.top=(roof-fs*.765)+'px';
+    ping.style.left=(left+HX*IW*s)+'px';ping.style.top=(top+HY*IH*s)+'px';
+    homes.style.transformOrigin=(left+HX*IW*s)+'px '+(top+HY*IH*s)+'px';
+  }
+  function draw(){
+    sky.style.transform='translate3d('+mx*-4+'px,'+(p*H*.03+my*-3)+'px,0) scale(1.12)';
+    word.style.transform='translate3d('+mx*-12+'px,'+(p*(fs*3.9+(small?H*.25:0))+my*-6)+'px,0)';word.style.opacity=1-ss(.2,.27,p);
+    homes.style.transform='translate3d('+mx*-9+'px,'+(p*H*(small?.2:H<760?.17:.11)+my*-5)+'px,0) scale('+(1+p*.24)+')';
+    lit.style.opacity=ss(.1,.5,p);night.style.opacity=ss(.16,.52,p);ping.style.opacity=ss(.5,.75,p);
+    front.style.transform='translate3d('+mx*-26+'px,'+(p*H*.95+my*-10)+'px,0) scale('+(1+p*.55)+')';
+    var h=ss(.26,.46,p);head.style.opacity=h;head.style.transform='translate3d(0,'+(1-h)*46+'px,0)';
+    down.style.opacity=1-cl(p*6);down.style.visibility=p>.17?'hidden':'visible';
+  }
+  layout();addEventListener('resize',function(){layout();if(!RM)draw();});
+  setTimeout(function(){document.documentElement.classList.add('loaded');},80);
+  if(RM)return;
+  if(matchMedia('(pointer:fine)').matches)hx.addEventListener('pointermove',function(e){tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1;});
+  function frame(now){
+    requestAnimationFrame(frame);
+    var dt=Math.min(.25,(now-lt)/1000),r=hx.getBoundingClientRect();lt=now;if(r.bottom<-50)return;
+    var tp=cl(-r.top/Math.max(1,hx.offsetHeight-innerHeight)),k=1-Math.exp(-dt*10),km=1-Math.exp(-dt*4);
+    p+=(tp-p)*k;mx+=(tx-mx)*km;my+=(ty-my)*km;heroP=ss(.1,.8,p);draw();
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* pictures drift inside their frame */
+var px=$$('[data-px]');
+function drift(){px.forEach(function(im){var r=im.parentNode.getBoundingClientRect();if(r.bottom<-80||r.top>innerHeight+80)return;var q=((r.top+r.height/2)-innerHeight/2)/(innerHeight/2+r.height/2);im.style.transform='translate3d(0,'+(q*-7.5).toFixed(2)+'%,0)';});}
+/* dark panels open up as they arrive */
+var panels=$$('main .dark');
+function openPanels(){if(printing)return;panels.forEach(function(s){var t=s.getBoundingClientRect().top;if(t>innerHeight+200)return;var q=Math.min(1,Math.max(0,1-t/(innerHeight*.8)));q=1-Math.pow(1-q,2);s.style.transform=q>=1?'none':'scale('+(.93+.07*q).toFixed(4)+')';});}
+if(!RM){addEventListener('scroll',openPanels,{passive:true});addEventListener('resize',openPanels);openPanels();}
+if(!RM){addEventListener('scroll',drift,{passive:true});addEventListener('resize',drift);drift();}
 
 /* channel loop */
 (function(){
@@ -1177,7 +1288,7 @@ var mt=$('.mtrack'),lg=$('.logogrid');if(mt&&lg){lg.innerHTML=mt.innerHTML;$$('.
   addEventListener('resize',function(){ if(innerWidth===cw && Math.abs(innerHeight-ch)<160) return; size(); if(RM) draw(0); });
 })();
 addEventListener('scroll',spy,{passive:true});spy();
-addEventListener('beforeprint',function(){printing=true;$$('[data-count]').forEach(function(el){el.textContent=el.getAttribute('data-count');});$$('.reveal,[data-inview]').forEach(function(el){el.classList.add('is-in');});});
+addEventListener('beforeprint',function(){printing=true;panels.forEach(function(s){s.style.transform='none';});$$('[data-count]').forEach(function(el){el.textContent=el.getAttribute('data-count');});$$('.reveal,[data-inview]').forEach(function(el){el.classList.add('is-in');});});
 })();
 </script>
 </body>
