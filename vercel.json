@@ -1,20 +1,1101 @@
 {
-  "redirects": [
+ "trailingSlash": true,
+ "redirects": [
+  {
+   "source": "/",
+   "destination": "https://noetic.io",
+   "permanent": false
+  },
+  {
+   "source": "/agwa-e948/(.*)",
+   "destination": "/proposals/agwa/from-storage-to-system-e948/$1",
+   "permanent": false
+  },
+  {
+   "source": "/agwa-f5gc/(.*)",
+   "destination": "/proposals/agwa/marketing-engine-f5gc/$1",
+   "permanent": false
+  },
+  {
+   "source": "/altair-b5gf/(.*)",
+   "destination": "/proposals/altair/recap-capabilities-b5gf/$1",
+   "permanent": false
+  },
+  {
+   "source": "/altair-y9pz/(.*)",
+   "destination": "/archive/altair-y9pz/$1",
+   "permanent": false
+  },
+  {
+   "source": "/baldan-group-g87g/(.*)",
+   "destination": "/proposals/baldan-group/recap-rfp-g87g/$1",
+   "permanent": false
+  },
+  {
+   "source": "/baldan-group-pilot-6ks5/(.*)",
+   "destination": "/proposals/baldan-group/pilot-6ks5/$1",
+   "permanent": false
+  },
+  {
+   "source": "/bites-dmu2/(.*)",
+   "destination": "/proposals/bites/recap-capabilities-dmu2/$1",
+   "permanent": false
+  },
+  {
+   "source": "/caesarstone-53gp/(.*)",
+   "destination": "/archive/caesarstone-53gp/$1",
+   "permanent": false
+  },
+  {
+   "source": "/caesarstone-9bsj/(.*)",
+   "destination": "/proposals/caesarstone/nc26-28-9bsj/$1",
+   "permanent": false
+  },
+  {
+   "source": "/caesarstone-9kuu/(.*)",
+   "destination": "/proposals/caesarstone/services-capabilities-9kuu/$1",
+   "permanent": false
+  },
+  {
+   "source": "/caesarstone-a3z2/(.*)",
+   "destination": "/proposals/caesarstone/services-capabilities-a3z2/$1",
+   "permanent": false
+  },
+  {
+   "source": "/caesarstone-ask-videos-0912/(.*)",
+   "destination": "/creative/caesarstone/ask-videos-0912/$1",
+   "permanent": false
+  },
+  {
+   "source": "/caesarstone-competitive-3mtj/(.*)",
+   "destination": "/reports/caesarstone/competitive-landscape-3mtj/$1",
+   "permanent": false
+  },
+  {
+   "source": "/caesarstone-e42q/(.*)",
+   "destination": "/proposals/caesarstone/nc26-28-e42q/$1",
+   "permanent": false
+  },
+  {
+   "source": "/caesarstone-icon-blitz-california-wnqi/(.*)",
+   "destination": "/creative/caesarstone/icon-california-blitz-deck-wnqi/$1",
+   "permanent": false
+  },
+  {
+   "source": "/caesarstone-icon-california-blitz-3627/(.*)",
+   "destination": "/creative/caesarstone/icon-california-blitz-3627/$1",
+   "permanent": false
+  },
+  {
+   "source": "/caesarstone-je9j/(.*)",
+   "destination": "/proposals/caesarstone/nc26-28-je9j/$1",
+   "permanent": false
+  },
+  {
+   "source": "/caesarstone-jj2s/(.*)",
+   "destination": "/reports/caesarstone/competitive-landscape-jj2s/$1",
+   "permanent": false
+  },
+  {
+   "source": "/caesarstone-kbis-ideas-h8yh/(.*)",
+   "destination": "/creative/caesarstone/kbis-2027-ideas-h8yh/$1",
+   "permanent": false
+  },
+  {
+   "source": "/caesarstone-kol-partners-rnpi/(.*)",
+   "destination": "/proposals/caesarstone/kol-management-rnpi/$1",
+   "permanent": false
+  },
+  {
+   "source": "/caesarstone-n859/(.*)",
+   "destination": "/proposals/caesarstone/nc26-28-n859/$1",
+   "permanent": false
+  },
+  {
+   "source": "/caesarstone-n94p/(.*)",
+   "destination": "/proposals/caesarstone/services-capabilities-n94p/$1",
+   "permanent": false
+  },
+  {
+   "source": "/caesarstone-social-4ztw/(.*)",
+   "destination": "/creative/caesarstone/social-week-29-sep-4ztw/$1",
+   "permanent": false
+  },
+  {
+   "source": "/caesarstone-ud5k/(.*)",
+   "destination": "/reports/caesarstone/competitive-landscape-ud5k/$1",
+   "permanent": false
+  },
+  {
+   "source": "/caesarstone-ugc-creators-bznh/(.*)",
+   "destination": "/proposals/caesarstone/ugc-creators-bznh/$1",
+   "permanent": false
+  },
+  {
+   "source": "/cliganic-organic-social-e6lq/(.*)",
+   "destination": "/proposals/cliganic/organic-social-e6lq/$1",
+   "permanent": false
+  },
+  {
+   "source": "/docontrol-4q50/(.*)",
+   "destination": "/proposals/spinai/docontrol-recap-4q50/$1",
+   "permanent": false
+  },
+  {
+   "source": "/electreon-53uz/(.*)",
+   "destination": "/proposals/electreon/recap-capabilities-53uz/$1",
+   "permanent": false
+  },
+  {
+   "source": "/electreon-sh3k/(.*)",
+   "destination": "/proposals/electreon/recap-capabilities-sh3k/$1",
+   "permanent": false
+  },
+  {
+   "source": "/flexfactor-9cez/(.*)",
+   "destination": "/proposals/flexfactor/recap-capabilities-9cez/$1",
+   "permanent": false
+  },
+  {
+   "source": "/geneo-fake-alert-files-18v3/(.*)",
+   "destination": "/creative/pollogen/geneo-fake-alert-files-18v3/$1",
+   "permanent": false
+  },
+  {
+   "source": "/intentiq-2qxi/(.*)",
+   "destination": "/proposals/intentiq/recap-capabilities-2qxi/$1",
+   "permanent": false
+  },
+  {
+   "source": "/intentiq-bidpulse-umi7/(.*)",
+   "destination": "/proposals/intentiq/bidpulse-umi7/$1",
+   "permanent": false
+  },
+  {
+   "source": "/interlight-9hwq/(.*)",
+   "destination": "/reports/interlight/account-performance-9hwq/$1",
+   "permanent": false
+  },
+  {
+   "source": "/israir-9bsj/(.*)",
+   "destination": "/proposals/israir/capabilities-9bsj/$1",
+   "permanent": false
+  },
+  {
+   "source": "/israir-afu6/(.*)",
+   "destination": "/proposals/israir/capabilities-afu6/$1",
+   "permanent": false
+  },
+  {
+   "source": "/israir-assets-4sy8/(.*)",
+   "destination": "/creative/israir/assets-4sy8/$1",
+   "permanent": false
+  },
+  {
+   "source": "/israir-assets-hmv9/(.*)",
+   "destination": "/creative/israir/assets-hmv9/$1",
+   "permanent": false
+  },
+  {
+   "source": "/israir-assets-mp6b/(.*)",
+   "destination": "/creative/israir/assets-mp6b/$1",
+   "permanent": false
+  },
+  {
+   "source": "/israir-assets-q9z4/(.*)",
+   "destination": "/creative/israir/assets-q9z4/$1",
+   "permanent": false
+  },
+  {
+   "source": "/israir-assets-sb7p/(.*)",
+   "destination": "/creative/israir/assets-sb7p/$1",
+   "permanent": false
+  },
+  {
+   "source": "/israir-ex2v/(.*)",
+   "destination": "/proposals/israir/capabilities-ex2v/$1",
+   "permanent": false
+  },
+  {
+   "source": "/israir-gfb8/(.*)",
+   "destination": "/proposals/israir/capabilities-gfb8/$1",
+   "permanent": false
+  },
+  {
+   "source": "/israir-mt9m/(.*)",
+   "destination": "/proposals/israir/capabilities-mt9m/$1",
+   "permanent": false
+  },
+  {
+   "source": "/laboriq-gez9/(.*)",
+   "destination": "/reports/laboriq/performance-90-days-gez9/$1",
+   "permanent": false
+  },
+  {
+   "source": "/laboriq-meta-stories-9dla/(.*)",
+   "destination": "/creative/laboriq/meta-stories-files-9dla/$1",
+   "permanent": false
+  },
+  {
+   "source": "/laboriq-meta-stories-v2-45tk/(.*)",
+   "destination": "/creative/laboriq/meta-stories-files-45tk/$1",
+   "permanent": false
+  },
+  {
+   "source": "/laboriq-reactivation-brk8/(.*)",
+   "destination": "/proposals/laboriq/reactivation-brk8/$1",
+   "permanent": false
+  },
+  {
+   "source": "/laboriq-reactivation-full-d5eq/(.*)",
+   "destination": "/proposals/laboriq/reactivation-full-d5eq/$1",
+   "permanent": false
+  },
+  {
+   "source": "/laboriq-reactivation-h9yb/(.*)",
+   "destination": "/proposals/laboriq/reactivation-h9yb/$1",
+   "permanent": false
+  },
+  {
+   "source": "/laboriq-reactivation-report-r77r/(.*)",
+   "destination": "/reports/laboriq/reactivation-report-r77r/$1",
+   "permanent": false
+  },
+  {
+   "source": "/laboriq-reactivation-v2-3vqp/(.*)",
+   "destination": "/archive/laboriq-reactivation-v2-3vqp/$1",
+   "permanent": false
+  },
+  {
+   "source": "/lumenis-7cwq/(.*)",
+   "destination": "/proposals/lumenis/trilift-ugc-7cwq/$1",
+   "permanent": false
+  },
+  {
+   "source": "/lumenis-aesthetics-bb6j/(.*)",
+   "destination": "/proposals/lumenis/trilift-ugc-bb6j/$1",
+   "permanent": false
+  },
+  {
+   "source": "/lumenis-aesthetics-q3-deck-bcpy/(.*)",
+   "destination": "/reports/lumenis/aesthetics-q1-q3-deck-bcpy/$1",
+   "permanent": false
+  },
+  {
+   "source": "/lumenis-aesthetics-q3-report-el6e/(.*)",
+   "destination": "/reports/lumenis/aesthetics-q1-q3-report-el6e/$1",
+   "permanent": false
+  },
+  {
+   "source": "/lumenis-dear-santa-screens-jg14/(.*)",
+   "destination": "/creative/lumenis/dear-santa-screens-jg14/$1",
+   "permanent": false
+  },
+  {
+   "source": "/lumenis-gift-guide-lzfj/(.*)",
+   "destination": "/creative/lumenis/the-gift-guide-files-lzfj/$1",
+   "permanent": false
+  },
+  {
+   "source": "/lumenis-gift-guide-nhq0/(.*)",
+   "destination": "/creative/lumenis/the-gift-guide-files-nhq0/$1",
+   "permanent": false
+  },
+  {
+   "source": "/lumenis-h1-report-kstc/(.*)",
+   "destination": "/reports/lumenis/h1-2026-report-kstc/$1",
+   "permanent": false
+  },
+  {
+   "source": "/lumenis-qh78/(.*)",
+   "destination": "/proposals/lumenis/users-meeting-filming-qh78/$1",
+   "permanent": false
+  },
+  {
+   "source": "/lumenis-stellar-aey9/(.*)",
+   "destination": "/landing-pages/lumenis/stellar-practice-benchmark-aey9/$1",
+   "permanent": false
+  },
+  {
+   "source": "/lumenis-stellar-diagnostic-9u26/(.*)",
+   "destination": "/landing-pages/lumenis/stellar-practice-benchmark-9u26/$1",
+   "permanent": false
+  },
+  {
+   "source": "/lumenis-stellar-mvp-ads-1e45/(.*)",
+   "destination": "/creative/lumenis/stellar-mvp-ads-1e45/$1",
+   "permanent": false
+  },
+  {
+   "source": "/lumenis-stellar-mvp-ads-qk1i/(.*)",
+   "destination": "/creative/lumenis/stellar-mvp-ads-qk1i/$1",
+   "permanent": false
+  },
+  {
+   "source": "/lumenis-stellar-mvp-ads-r5-o3uy/(.*)",
+   "destination": "/creative/lumenis/stellar-mvp-ads-o3uy/$1",
+   "permanent": false
+  },
+  {
+   "source": "/lumenis-stellar-q6wv/(.*)",
+   "destination": "/archive/lumenis-stellar-q6wv/$1",
+   "permanent": false
+  },
+  {
+   "source": "/lumenis-the-gift-carousel1-37fu/(.*)",
+   "destination": "/creative/lumenis/the-gift-carousel-1-files-37fu/$1",
+   "permanent": false
+  },
+  {
+   "source": "/lumenis-v6m2/(.*)",
+   "destination": "/archive/lumenis-v6m2/$1",
+   "permanent": false
+  },
+  {
+   "source": "/lumenis-vision-grand-theft-quota-ivcr/(.*)",
+   "destination": "/creative/lumenis/vision-grand-theft-quota-ivcr/$1",
+   "permanent": false
+  },
+  {
+   "source": "/lumenis-vision-q3-deck-3bii/(.*)",
+   "destination": "/reports/lumenis/vision-q1-q3-deck-3bii/$1",
+   "permanent": false
+  },
+  {
+   "source": "/lumenis-vision-q3-report-y59q/(.*)",
+   "destination": "/reports/lumenis/vision-q1-q3-report-y59q/$1",
+   "permanent": false
+  },
+  {
+   "source": "/n2w-v282/(.*)",
+   "destination": "/proposals/n2w/recap-capabilities-v282/$1",
+   "permanent": false
+  },
+  {
+   "source": "/nayax-295c/(.*)",
+   "destination": "/proposals/nayax/recap-capabilities-295c/$1",
+   "permanent": false
+  },
+  {
+   "source": "/new-business-freelancers-bxlj/(.*)",
+   "destination": "/proposals/noetic/new-business-freelancers-bxlj/$1",
+   "permanent": false
+  },
+  {
+   "source": "/new-business-shz8/(.*)",
+   "destination": "/proposals/noetic/new-business-shz8/$1",
+   "permanent": false
+  },
+  {
+   "source": "/noetic-capabilities-f0ag/(.*)",
+   "destination": "/proposals/noetic/capabilities-f0ag/$1",
+   "permanent": false
+  },
+  {
+   "source": "/noetic-case-studies-3fs0/(.*)",
+   "destination": "/landing-pages/noetic/case-studies-3fs0/$1",
+   "permanent": false
+  },
+  {
+   "source": "/noetic-cases-kpi-v97y/(.*)",
+   "destination": "/landing-pages/noetic/cases-kpi-v97y/$1",
+   "permanent": false
+  },
+  {
+   "source": "/noetic-leads-dashboard-2v37/(.*)",
+   "destination": "/reports/noetic/paid-leads-2026-2v37/$1",
+   "permanent": false
+  },
+  {
+   "source": "/noetic-leads-dashboard-jg9b/(.*)",
+   "destination": "/reports/noetic/paid-leads-2026-jg9b/$1",
+   "permanent": false
+  },
+  {
+   "source": "/notch-9ypb/(.*)",
+   "destination": "/archive/notch-9ypb/$1",
+   "permanent": false
+  },
+  {
+   "source": "/notch-m1-2edq/(.*)",
+   "destination": "/proposals/notch/month-1-sprint-2edq/$1",
+   "permanent": false
+  },
+  {
+   "source": "/notch-s26-m8sp/(.*)",
+   "destination": "/proposals/notch/strategy-2026-m8sp/$1",
+   "permanent": false
+  },
+  {
+   "source": "/notch-s26-tn2b/(.*)",
+   "destination": "/proposals/notch/strategy-2026-tn2b/$1",
+   "permanent": false
+  },
+  {
+   "source": "/nurami-58px/(.*)",
+   "destination": "/proposals/nurami/webinar-operations-58px/$1",
+   "permanent": false
+  },
+  {
+   "source": "/nurami-7xc8/(.*)",
+   "destination": "/proposals/nurami/webinar-operations-7xc8/$1",
+   "permanent": false
+  },
+  {
+   "source": "/nurami-k2vm/(.*)",
+   "destination": "/archive/nurami-k2vm/$1",
+   "permanent": false
+  },
+  {
+   "source": "/nurami-r2a9/(.*)",
+   "destination": "/archive/nurami-r2a9/$1",
+   "permanent": false
+  },
+  {
+   "source": "/nurami-r5m3/(.*)",
+   "destination": "/archive/nurami-r5m3/$1",
+   "permanent": false
+  },
+  {
+   "source": "/nurami-vqj8/(.*)",
+   "destination": "/proposals/nurami/webinar-operations-vqj8/$1",
+   "permanent": false
+  },
+  {
+   "source": "/oasis-security-5sv8/(.*)",
+   "destination": "/reports/oasis-security/event-campaign-june-5sv8/$1",
+   "permanent": false
+  },
+  {
+   "source": "/opmed-9r4t-54s4/(.*)",
+   "destination": "/proposals/opmed/after-nurture-54s4/$1",
+   "permanent": false
+  },
+  {
+   "source": "/opmed-9r4t-cuj7/(.*)",
+   "destination": "/proposals/opmed/after-nurture-cuj7/$1",
+   "permanent": false
+  },
+  {
+   "source": "/opmed-9r4t-f57r/(.*)",
+   "destination": "/proposals/opmed/after-nurture-f57r/$1",
+   "permanent": false
+  },
+  {
+   "source": "/opmed-9r4t-f82c/(.*)",
+   "destination": "/archive/opmed-9r4t-f82c/$1",
+   "permanent": false
+  },
+  {
+   "source": "/opmed-9r4t-r8mt/(.*)",
+   "destination": "/proposals/opmed/after-nurture-r8mt/$1",
+   "permanent": false
+  },
+  {
+   "source": "/opmed-9r4t-s6e8/(.*)",
+   "destination": "/proposals/opmed/after-nurture-s6e8/$1",
+   "permanent": false
+  },
+  {
+   "source": "/opmed-case-study-vn39/(.*)",
+   "destination": "/landing-pages/opmed/case-study-meta-vn39/$1",
+   "permanent": false
+  },
+  {
+   "source": "/opmed-docuad3-v5-v7-z9fq/(.*)",
+   "destination": "/creative/opmed/docuad-3-v5-v7-files-z9fq/$1",
+   "permanent": false
+  },
+  {
+   "source": "/opmed-eng-video-5-8-w9sk/(.*)",
+   "destination": "/creative/opmed/eng-video-5-8-files-w9sk/$1",
+   "permanent": false
+  },
+  {
+   "source": "/opmed-eng-video-v2-5lh6/(.*)",
+   "destination": "/creative/opmed/eng-video-3-4-files-5lh6/$1",
+   "permanent": false
+  },
+  {
+   "source": "/opmed-t94d/(.*)",
+   "destination": "/proposals/opmed/after-nurture-t94d/$1",
+   "permanent": false
+  },
+  {
+   "source": "/opmed-x98k/(.*)",
+   "destination": "/proposals/opmed/website-launch-plan-x98k/$1",
+   "permanent": false
+  },
+  {
+   "source": "/optilight-uk-pq3n/(.*)",
+   "destination": "/creative/lumenis/optilight-uk-full-funnel-pq3n/$1",
+   "permanent": false
+  },
+  {
+   "source": "/opus-virtual-offices-h5vq/(.*)",
+   "destination": "/proposals/opus-virtual-offices/recap-capabilities-h5vq/$1",
+   "permanent": false
+  },
+  {
+   "source": "/package-ai-5zmv/(.*)",
+   "destination": "/proposals/package-ai/last-mile-brand-5zmv/$1",
+   "permanent": false
+  },
+  {
+   "source": "/partnerbrite-hlco/(.*)",
+   "destination": "/proposals/partnerbrite/inbound-marketing-hlco/$1",
+   "permanent": false
+  },
+  {
+   "source": "/pollogen-6tcc/(.*)",
+   "destination": "/proposals/pollogen/marketing-two-brands-6tcc/$1",
+   "permanent": false
+  },
+  {
+   "source": "/pollogen-7aaz/(.*)",
+   "destination": "/proposals/pollogen/marketing-two-brands-7aaz/$1",
+   "permanent": false
+  },
+  {
+   "source": "/pollogen-9gu9/(.*)",
+   "destination": "/proposals/pollogen/organic-social-9gu9/$1",
+   "permanent": false
+  },
+  {
+   "source": "/pollogen-bb4n/(.*)",
+   "destination": "/proposals/pollogen/abm-bb4n/$1",
+   "permanent": false
+  },
+  {
+   "source": "/pollogen-cb2q/(.*)",
+   "destination": "/proposals/pollogen/integrated-marketing-cb2q/$1",
+   "permanent": false
+  },
+  {
+   "source": "/pollogen-chatgpt-opportunity-tripollar-g-ucha/(.*)",
+   "destination": "/proposals/pollogen/chatgpt-opportunity-ucha/$1",
+   "permanent": false
+  },
+  {
+   "source": "/pollogen-geneo-b2c-lp-8ihj/(.*)",
+   "destination": "/landing-pages/pollogen/geneo-b2c-8ihj/$1",
+   "permanent": false
+  },
+  {
+   "source": "/pollogen-gss9/(.*)",
+   "destination": "/proposals/pollogen/social-media-management-gss9/$1",
+   "permanent": false
+  },
+  {
+   "source": "/pollogen-maximus-glp1-s77m/(.*)",
+   "destination": "/creative/pollogen/maximus-glp1-files-s77m/$1",
+   "permanent": false
+  },
+  {
+   "source": "/pollogen-maximus-glp1-v3-sy11/(.*)",
+   "destination": "/creative/pollogen/maximus-glp1-files-sy11/$1",
+   "permanent": false
+  },
+  {
+   "source": "/pollogen-media-plan-86t2/(.*)",
+   "destination": "/proposals/pollogen/media-plan-86t2/$1",
+   "permanent": false
+  },
+  {
+   "source": "/pollogen-tiktok-growth-plan-57ws/(.*)",
+   "destination": "/proposals/pollogen/tiktok-growth-plan-57ws/$1",
+   "permanent": false
+  },
+  {
+   "source": "/pollogen-tiktok-growth-plan-qr5t/(.*)",
+   "destination": "/proposals/pollogen/tiktok-growth-plan-qr5t/$1",
+   "permanent": false
+  },
+  {
+   "source": "/pollogen-tiktok-growth-plan-res2/(.*)",
+   "destination": "/proposals/pollogen/tiktok-growth-plan-res2/$1",
+   "permanent": false
+  },
+  {
+   "source": "/pollogen-tiktok-growth-plan-zd54/(.*)",
+   "destination": "/proposals/pollogen/tiktok-growth-plan-zd54/$1",
+   "permanent": false
+  },
+  {
+   "source": "/pollogen-tripollar-b2c-lp-bpmt/(.*)",
+   "destination": "/landing-pages/pollogen/tripollar-b2c-bpmt/$1",
+   "permanent": false
+  },
+  {
+   "source": "/pollogen-tripollar-hud-lp-rp9e/(.*)",
+   "destination": "/landing-pages/pollogen/tripollar-partnerships-rp9e/$1",
+   "permanent": false
+  },
+  {
+   "source": "/pollogen-tripollar-partnership-strategy-4k5k/(.*)",
+   "destination": "/proposals/pollogen/tripollar-partnership-strategy-4k5k/$1",
+   "permanent": false
+  },
+  {
+   "source": "/pollogen-zja8/(.*)",
+   "destination": "/proposals/pollogen/recap-capabilities-zja8/$1",
+   "permanent": false
+  },
+  {
+   "source": "/prueba-7jwr/(.*)",
+   "destination": "/archive/prueba-7jwr/$1",
+   "permanent": false
+  },
+  {
+   "source": "/prueba-nd5b/(.*)",
+   "destination": "/archive/prueba-nd5b/$1",
+   "permanent": false
+  },
+  {
+   "source": "/quantalx-2027-plan-9lqb/(.*)",
+   "destination": "/proposals/quantalx/2027-plan-9lqb/$1",
+   "permanent": false
+  },
+  {
+   "source": "/quantalx-dec-posts-64lc/(.*)",
+   "destination": "/creative/quantalx/dec-posts-files-64lc/$1",
+   "permanent": false
+  },
+  {
+   "source": "/quantalx-ef02-video-ipip/(.*)",
+   "destination": "/creative/quantalx/ef02-video-files-ipip/$1",
+   "permanent": false
+  },
+  {
+   "source": "/quantalx-ef02-video-music-2kn3/(.*)",
+   "destination": "/creative/quantalx/ef02-video-files-2kn3/$1",
+   "permanent": false
+  },
+  {
+   "source": "/quantalx-thanksgiving-li-gc79/(.*)",
+   "destination": "/creative/quantalx/thanksgiving-linkedin-files-gc79/$1",
+   "permanent": false
+  },
+  {
+   "source": "/rail-europe-3uem/(.*)",
+   "destination": "/proposals/rail-europe/swiss-bliss-2026-3uem/$1",
+   "permanent": false
+  },
+  {
+   "source": "/rail-europe-highlights-phi0/(.*)",
+   "destination": "/proposals/rail-europe/highlights-phi0/$1",
+   "permanent": false
+  },
+  {
+   "source": "/rail-europe-r4q2/(.*)",
+   "destination": "/proposals/rail-europe/built-to-grow-r4q2/$1",
+   "permanent": false
+  },
+  {
+   "source": "/rail-vision-28fe/(.*)",
+   "destination": "/proposals/rail-vision/recap-capabilities-28fe/$1",
+   "permanent": false
+  },
+  {
+   "source": "/rail-vision-rrm9/(.*)",
+   "destination": "/proposals/rail-vision/recap-capabilities-rrm9/$1",
+   "permanent": false
+  },
+  {
+   "source": "/refijet-bi3r/(.*)",
+   "destination": "/proposals/refijet/recap-capabilities-bi3r/$1",
+   "permanent": false
+  },
+  {
+   "source": "/refijet-ugc-pick-fdw9/(.*)",
+   "destination": "/creative/refijet/ugc-pick-fdw9/$1",
+   "permanent": false
+  },
+  {
+   "source": "/sapiens-25bb/(.*)",
+   "destination": "/reports/sapiens/webinar-reinsurance-premium-25bb/$1",
+   "permanent": false
+  },
+  {
+   "source": "/sapiens-hp6m/(.*)",
+   "destination": "/reports/sapiens/webinar-reinsurance-premium-hp6m/$1",
+   "permanent": false
+  },
+  {
+   "source": "/sapiens-qnw9/(.*)",
+   "destination": "/reports/sapiens/webinar-reinsurance-premium-qnw9/$1",
+   "permanent": false
+  },
+  {
+   "source": "/sapiens-reinsurance-premium-b4mg/(.*)",
+   "destination": "/archive/sapiens-reinsurance-premium-b4mg/$1",
+   "permanent": false
+  },
+  {
+   "source": "/sapiens-webinar-report-yukr/(.*)",
+   "destination": "/reports/sapiens/webinar-life-case-management-yukr/$1",
+   "permanent": false
+  },
+  {
+   "source": "/sauce-29xk/(.*)",
+   "destination": "/proposals/sauce/every-order-29xk/$1",
+   "permanent": false
+  },
+  {
+   "source": "/sauce-7shx/(.*)",
+   "destination": "/proposals/sauce/every-order-7shx/$1",
+   "permanent": false
+  },
+  {
+   "source": "/skill-library-3b3w/(.*)",
+   "destination": "/proposals/noetic/skill-library-3b3w/$1",
+   "permanent": false
+  },
+  {
+   "source": "/sleepare-67y7/(.*)",
+   "destination": "/proposals/sleepare/paid-social-plan-67y7/$1",
+   "permanent": false
+  },
+  {
+   "source": "/sleepare-91xj/(.*)",
+   "destination": "/creative/sleepare/24-7-routes-91xj/$1",
+   "permanent": false
+  },
+  {
+   "source": "/sleepare-9uzj/(.*)",
+   "destination": "/proposals/sleepare/6-month-media-plan-9uzj/$1",
+   "permanent": false
+  },
+  {
+   "source": "/sleepare-d2qv/(.*)",
+   "destination": "/proposals/sleepare/6-month-media-plan-d2qv/$1",
+   "permanent": false
+  },
+  {
+   "source": "/sleepare-files-6kpr/(.*)",
+   "destination": "/creative/sleepare/nyc-24h-carousel-files-6kpr/$1",
+   "permanent": false
+  },
+  {
+   "source": "/sleepare-files-fvy4/(.*)",
+   "destination": "/creative/sleepare/december-files-fvy4/$1",
+   "permanent": false
+  },
+  {
+   "source": "/sleepare-files-t7ns/(.*)",
+   "destination": "/creative/sleepare/black-friday-files-t7ns/$1",
+   "permanent": false
+  },
+  {
+   "source": "/sleepare-jej6/(.*)",
+   "destination": "/proposals/sleepare/6-month-media-plan-jej6/$1",
+   "permanent": false
+  },
+  {
+   "source": "/sleepare-kp9w/(.*)",
+   "destination": "/proposals/sleepare/6-month-media-plan-kp9w/$1",
+   "permanent": false
+  },
+  {
+   "source": "/sleepare-q2ng/(.*)",
+   "destination": "/proposals/sleepare/6-month-media-plan-q2ng/$1",
+   "permanent": false
+  },
+  {
+   "source": "/sleepare-review-a-66nk/(.*)",
+   "destination": "/creative/sleepare/24-7-routes-review-a-66nk/$1",
+   "permanent": false
+  },
+  {
+   "source": "/sleepare-review-b-bwrm/(.*)",
+   "destination": "/creative/sleepare/24-7-routes-review-b-bwrm/$1",
+   "permanent": false
+  },
+  {
+   "source": "/slice-ag4h/(.*)",
+   "destination": "/proposals/slice/six-month-engagement-ag4h/$1",
+   "permanent": false
+  },
+  {
+   "source": "/slice-landing/(.*)",
+   "destination": "/landing-pages/slice/signed-isnt-settled/$1",
+   "permanent": false
+  },
+  {
+   "source": "/slice-man6/(.*)",
+   "destination": "/creative/slice/four-directions-man6/$1",
+   "permanent": false
+  },
+  {
+   "source": "/slice-t44y/(.*)",
+   "destination": "/proposals/slice/recap-capabilities-t44y/$1",
+   "permanent": false
+  },
+  {
+   "source": "/spinai-backup-alternative-w70g/(.*)",
+   "destination": "/landing-pages/spinai/backup-alternative-w70g/$1",
+   "permanent": false
+  },
+  {
+   "source": "/spinai-docontrol-ghkh/(.*)",
+   "destination": "/proposals/spinai/docontrol-proposal-ghkh/$1",
+   "permanent": false
+  },
+  {
+   "source": "/spinai-spinbackup-lhyt/(.*)",
+   "destination": "/landing-pages/spinai/spinbackup-lhyt/$1",
+   "permanent": false
+  },
+  {
+   "source": "/squadron-nyc-ads-vs-crm-lciv/(.*)",
+   "destination": "/reports/squadron/ads-vs-crm-lciv/$1",
+   "permanent": false
+  },
+  {
+   "source": "/squadron-nyc-ugc-creator-proposal-a9vl/(.*)",
+   "destination": "/proposals/squadron/ugc-creators-q4-a9vl/$1",
+   "permanent": false
+  },
+  {
+   "source": "/stageone-7gxe/(.*)",
+   "destination": "/proposals/stageone/recap-capabilities-7gxe/$1",
+   "permanent": false
+  },
+  {
+   "source": "/stageone-9k6z/(.*)",
+   "destination": "/proposals/stageone/recap-capabilities-9k6z/$1",
+   "permanent": false
+  },
+  {
+   "source": "/stellar-3yv9/(.*)",
+   "destination": "/archive/stellar-3yv9/$1",
+   "permanent": false
+  },
+  {
+   "source": "/tadbik-pwu4/(.*)",
+   "destination": "/proposals/tadbik/recap-capabilities-pwu4/$1",
+   "permanent": false
+  },
+  {
+   "source": "/test-6pyr/(.*)",
+   "destination": "/archive/test-6pyr/$1",
+   "permanent": false
+  },
+  {
+   "source": "/test-7drp/(.*)",
+   "destination": "/archive/test-7drp/$1",
+   "permanent": false
+  },
+  {
+   "source": "/test-client-3-dcg5/(.*)",
+   "destination": "/archive/test-client-3-dcg5/$1",
+   "permanent": false
+  },
+  {
+   "source": "/test-client-4qnp/(.*)",
+   "destination": "/archive/test-client-4qnp/$1",
+   "permanent": false
+  },
+  {
+   "source": "/test-client-et5b/(.*)",
+   "destination": "/archive/test-client-et5b/$1",
+   "permanent": false
+  },
+  {
+   "source": "/test-client-r57r/(.*)",
+   "destination": "/archive/test-client-r57r/$1",
+   "permanent": false
+  },
+  {
+   "source": "/test-deploy-uvr9/(.*)",
+   "destination": "/archive/test-deploy-uvr9/$1",
+   "permanent": false
+  },
+  {
+   "source": "/test-eze6/(.*)",
+   "destination": "/archive/test-eze6/$1",
+   "permanent": false
+  },
+  {
+   "source": "/test-mcp-u8ag/(.*)",
+   "destination": "/archive/test-mcp-u8ag/$1",
+   "permanent": false
+  },
+  {
+   "source": "/tia-coffee-e59h/(.*)",
+   "destination": "/proposals/tia/two-channels-e59h/$1",
+   "permanent": false
+  },
+  {
+   "source": "/tia-coffee-t9ym/(.*)",
+   "destination": "/proposals/tia/two-channels-t9ym/$1",
+   "permanent": false
+  },
+  {
+   "source": "/tia-tqy9/(.*)",
+   "destination": "/proposals/tia/two-channels-tqy9/$1",
+   "permanent": false
+  },
+  {
+   "source": "/tripollar-aura-ba-files-5j6j/(.*)",
+   "destination": "/creative/pollogen/tripollar-aura-ba-files-5j6j/$1",
+   "permanent": false
+  },
+  {
+   "source": "/tripollar-cart-files-1130-miag/(.*)",
+   "destination": "/creative/pollogen/tripollar-cart-files-miag/$1",
+   "permanent": false
+  },
+  {
+   "source": "/tripollar-geneo-continue-home-xtyd/(.*)",
+   "destination": "/creative/pollogen/continue-at-home-files-xtyd/$1",
+   "permanent": false
+  },
+  {
+   "source": "/tsg-c2jg/(.*)",
+   "destination": "/proposals/tsg/google-ads-restructure-c2jg/$1",
+   "permanent": false
+  },
+  {
+   "source": "/tsg-google-restructure-w7wd/(.*)",
+   "destination": "/proposals/tsg/google-ads-restructure-w7wd/$1",
+   "permanent": false
+  },
+  {
+   "source": "/tsg-linkedin-outreach-ecpi/(.*)",
+   "destination": "/reports/tsg/linkedin-outreach-ecpi/$1",
+   "permanent": false
+  },
+  {
+   "source": "/tsg-prod-dr5f/(.*)",
+   "destination": "/proposals/tsg/build-it-then-sell-it-dr5f/$1",
+   "permanent": false
+  },
+  {
+   "source": "/tsg-prod-fx6z/(.*)",
+   "destination": "/proposals/tsg/build-it-then-sell-it-fx6z/$1",
+   "permanent": false
+  },
+  {
+   "source": "/tsg-prod-t7kn/(.*)",
+   "destination": "/proposals/tsg/build-it-then-sell-it-t7kn/$1",
+   "permanent": false
+  },
+  {
+   "source": "/tsg-robotics-abm-6qnv/(.*)",
+   "destination": "/archive/tsg-robotics-abm-6qnv/$1",
+   "permanent": false
+  },
+  {
+   "source": "/tsg-robotics-abm-788w/(.*)",
+   "destination": "/archive/tsg-robotics-abm-788w/$1",
+   "permanent": false
+  },
+  {
+   "source": "/viewz-ack3/(.*)",
+   "destination": "/reports/viewz/performance-weeks-1-3-ack3/$1",
+   "permanent": false
+  },
+  {
+   "source": "/viewz-j87y/(.*)",
+   "destination": "/reports/viewz/performance-weeks-1-3-j87y/$1",
+   "permanent": false
+  },
+  {
+   "source": "/viewz-sg93/(.*)",
+   "destination": "/reports/viewz/performance-weeks-1-3-sg93/$1",
+   "permanent": false
+  },
+  {
+   "source": "/visit-org-h3qz/(.*)",
+   "destination": "/proposals/visit-org/recap-capabilities-h3qz/$1",
+   "permanent": false
+  },
+  {
+   "source": "/visit-org-m4s4/(.*)",
+   "destination": "/archive/visit-org-m4s4/$1",
+   "permanent": false
+  },
+  {
+   "source": "/visit-org-t6u7/(.*)",
+   "destination": "/proposals/visit-org/recap-capabilities-t6u7/$1",
+   "permanent": false
+  },
+  {
+   "source": "/walkme-k3f9/(.*)",
+   "destination": "/proposals/walkme/organic-social-k3f9/$1",
+   "permanent": false
+  },
+  {
+   "source": "/wsc-brand-awareness-45c9/(.*)",
+   "destination": "/archive/wsc-brand-awareness-45c9/$1",
+   "permanent": false
+  },
+  {
+   "source": "/wsc-brand-awareness-b64r/(.*)",
+   "destination": "/proposals/wsc-sports/brand-awareness-media-plan-b64r/$1",
+   "permanent": false
+  },
+  {
+   "source": "/wsc-brand-awareness-z8cy/(.*)",
+   "destination": "/archive/wsc-brand-awareness-z8cy/$1",
+   "permanent": false
+  },
+  {
+   "source": "/wsc-dashboard-a7ka/(.*)",
+   "destination": "/reports/wsc-sports/lead-gen-dashboard-a7ka/$1",
+   "permanent": false
+  },
+  {
+   "source": "/wsc-lead-nurture-refresh-kxms/(.*)",
+   "destination": "/proposals/wsc-sports/lead-nurture-refresh-kxms/$1",
+   "permanent": false
+  },
+  {
+   "source": "/wsc-leads-9j82/(.*)",
+   "destination": "/reports/wsc-sports/live-mql-report-9j82/$1",
+   "permanent": false
+  },
+  {
+   "source": "/wsc-leads-fat6/(.*)",
+   "destination": "/reports/wsc-sports/lead-gen-dashboard-fat6/$1",
+   "permanent": false
+  },
+  {
+   "source": "/wsc-leads-ug8t/(.*)",
+   "destination": "/reports/wsc-sports/lead-gen-dashboard-ug8t/$1",
+   "permanent": false
+  },
+  {
+   "source": "/wsc-liga-mx-media-plan-00ab/(.*)",
+   "destination": "/proposals/wsc-sports/liga-mx-media-plan-00ab/$1",
+   "permanent": false
+  },
+  {
+   "source": "/wsc-liga-mx-media-plan-j6zl/(.*)",
+   "destination": "/proposals/wsc-sports/liga-mx-media-plan-j6zl/$1",
+   "permanent": false
+  },
+  {
+   "source": "/wsc-sports-lozl/(.*)",
+   "destination": "/proposals/wsc-sports/liga-mx-wsc-shows-lozl/$1",
+   "permanent": false
+  },
+  {
+   "source": "/wsc-sports-t7e6/(.*)",
+   "destination": "/proposals/wsc-sports/brand-awareness-t7e6/$1",
+   "permanent": false
+  }
+ ],
+ "headers": [
+  {
+   "source": "/(.*)",
+   "headers": [
     {
-      "source": "/",
-      "destination": "https://noetic.io",
-      "permanent": false
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow"
     }
-  ],
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
-    }
-  ]
+   ]
+  }
+ ]
 }
