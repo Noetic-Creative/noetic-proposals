@@ -5,9 +5,6 @@
 (() => {
   'use strict';
 
-  // "For Clinics" / "I'm a clinic or physician" target. Placeholder until POL
-  // confirms the B2B page the paid media points at.
-  const CLINIC_URL = 'https://pollogen.com/products/geneo-x/';
   // Lead form endpoint (HubSpot or POL's CRM). Empty = validate + thank-you only.
   const FORM_ENDPOINT = '';
 
@@ -88,7 +85,6 @@
     scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
   };
 
-  $$('[data-clinic-link]').forEach(a => { a.href = CLINIC_URL; });
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
     if (!a) return;
